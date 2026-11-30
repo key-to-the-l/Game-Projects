@@ -2,7 +2,7 @@
 
 一款浏览器刮刮乐游戏。每张票有 15 个格子，覆盖着不同材料。你可以用打火机烧、水枪浇、锤子砸，试出工具的组合；达到本关的目标奖金后，挑一个强化，带到下一张票。
 
-**怎么玩：** 下载 [index.html](./index.html)，用浏览器打开即可。支持鼠标和触屏，无需安装依赖。
+**怎么玩：** [在线试玩](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/809335c180b6f1c68805df53002c3a2e8afddadc/%E7%96%AF%E7%8B%82%E5%88%AE/index.html)，或下载 [index.html](./index.html)，用浏览器打开即可。支持鼠标和触屏，无需安装依赖。
 
 | 设计资料 | 内容 |
 | --- | --- |
