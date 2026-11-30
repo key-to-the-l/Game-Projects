@@ -1,0 +1,250 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>烛阴井 · 游戏设计思路</title><style>
+:root{--bg:#0e0d0b;--pan:#17150f;--ink:#e9e2d2;--mut:#a59c88;--gold:#f0c060;--line:#3a3324;--cy:#6fe0d0;--red:#ff7a5a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 120px}
+header.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;background:#000 center/cover no-repeat;border-bottom:1px solid var(--line)}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,11,.15),rgba(14,13,11,.96))}
+header.hero .in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:40px 28px;width:100%}
+h1{font:600 46px/1.2 "STKaiti","KaiTi","Microsoft YaHei",serif;letter-spacing:.12em;color:var(--gold);margin:0 0 8px}
+.sub{color:var(--mut);letter-spacing:.2em;font-size:14px}
+h2{font:600 28px/1.3 "STKaiti","KaiTi","Microsoft YaHei",serif;color:var(--gold);margin:64px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.06em}
+h3{font-size:19px;margin:34px 0 8px;color:#fff3d6}
+h4{font-size:16px;margin:20px 0 4px;color:var(--cy)}
+p{margin:10px 0}b,strong{color:#fff3d6}
+a{color:var(--cy)}
+nav.toc{background:var(--pan);border:1px solid var(--line);padding:18px 24px;margin:32px 0;columns:2;column-gap:36px;font-size:15px}
+nav.toc a{display:block;text-decoration:none;color:var(--ink);padding:2px 0}nav.toc a:hover{color:var(--gold)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;background:var(--pan)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#221e14;color:var(--gold);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:20px 0}figure img{width:100%;display:block;border:1px solid var(--line)}
+figcaption{color:var(--mut);font-size:13.5px;margin-top:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g2 figure,.g3 figure{margin:6px 0}
+.card{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 18px;margin:16px 0}
+.card.c{border-left-color:var(--cy)}.card.r{border-left-color:var(--red)}
+.pill{display:inline-block;border:1px solid var(--line);padding:0 9px;margin:2px 4px 2px 0;font-size:13px;color:var(--mut);border-radius:20px}
+.zone{border:1px solid var(--line);background:var(--pan);margin:22px 0;padding:0}
+.zone .zh{display:flex;align-items:baseline;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.zone .zh b{font:600 24px "STKaiti","KaiTi",serif;letter-spacing:.1em}.zone .zh span{color:var(--mut);font-size:13px;letter-spacing:.12em}
+.zone .zb{display:grid;grid-template-columns:44% 1fr;gap:0}.zone .zb img{width:100%;height:100%;object-fit:cover;display:block;min-height:230px}
+.zone .zt{padding:12px 18px;font-size:14.5px}.zone .zt p{margin:6px 0}
+.kv{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0}.kv span{background:#221e14;border:1px solid var(--line);padding:1px 9px;font-size:13px}
+.kv span i{font-style:normal;color:var(--mut);margin-right:6px}
+ul{margin:8px 0;padding-left:22px}li{margin:3px 0}
+.foot{color:var(--mut);font-size:13px;margin-top:60px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:820px){.g2,.g3,.zone .zb{grid-template-columns:1fr}nav.toc{columns:1}h1{font-size:34px}}
+@media print{body{background:#fff;color:#111}h1,h2,th{color:#8a5a00}table,.card,.zone,nav.toc{background:#fff}b,strong,h3{color:#000}}
+</style></head><body><header class="hero" style="background-image:url('图/g_center.jpg')"><div class="in"><div class="sub">GAME DESIGN · 第七层</div><h1>烛阴井 · 游戏设计思路</h1></div></header><div class="wrap">
+<nav class="toc">
+<a href="#s1">一 · 一句话与三根支柱</a><a href="#s2">二 · 它和别的搜打撤哪里不一样</a><a href="#s3">三 · 世界与美术方向</a><a href="#s4">四 · 一局怎么过：核心循环</a><a href="#s5">五 · 光的规则（全游戏的地基）</a><a href="#s6">六 · 3C：移动、镜头与操作</a><a href="#s7">七 · 三把枪</a><a href="#s8">八 · 道具与角色能力</a><a href="#s9">九 · 敌人：三种「蚀」</a><a href="#s10">十 · 对手：拾光人</a><a href="#s11">十一 · 两种模式</a><a href="#s12">十二 · 撤离与永夜</a><a href="#s13">十三 · 经济与成长</a><a href="#s14">十四 · 界面与声音</a><a href="#s15">十五 · 现状、局限与下一步</a>
+</nav>
+
+<h2 id="s1">一 · 一句话与三根支柱</h2>
+<div class="card"><b>《烛阴井》是一款"光就是一切"的第一人称搜打撤：你下到一口被巨眼照着的地下井城里捡"烬"，烬是钱，也是一盏关不掉的灯——背得越多，你自己越亮。</b></div>
+<p>整套设计只围着三件事转，其余系统都是它们的延伸：</p>
+<table>
+<tr><th style="width:150px">支柱</th><th>含义</th><th>落到游戏里</th></tr>
+<tr><td><b>光是货币</b></td><td>战利品本身会发光，贪心有看得见的代价。</td><td>"负光"：背的烬越值钱，显形条的底就越高，身边还会多出一圈关不掉的暖光；夜昙只在黑暗里开，日烬只在天光下凝结。</td></tr>
+<tr><td><b>光是情报</b></td><td>谁被照到，谁就被看见；没有小地图红点。</td><td>敌人的发现距离直接由你的"显形度"决定；灯芯弩把一盏灯钉到敌人脚边；叩壁声呐用回声看墙后。</td></tr>
+<tr><td><b>光是武器</b></td><td>光能伤害怪物，黑暗能保护人，两者都能被玩家改写。</td><td>每个分区一台灯闸、229 盏可以打碎的灯、会吞灯的怪、会灭灯的散弹、会开合的井顶巨眼。</td></tr>
+</table>
+<figure><img src="图/g_center.jpg" alt="瞳井，睁目时：天光从井顶的"烛阴之目"倾泻下来，中央光柱处是烛芯台，也是全图唯一常开的撤离点。" loading="lazy"><figcaption>瞳井，睁目时：天光从井顶的"烛阴之目"倾泻下来，中央光柱处是烛芯台，也是全图唯一常开的撤离点。</figcaption></figure>
+
+<h2 id="s2">二 · 它和别的搜打撤哪里不一样</h2>
+<p>常见的搜打撤，紧张感来自"装备会丢"和"不知道哪里有人"。《烛阴井》保留了"带出来才算数"这条底线，但把其余每一层都换成了自己的答案：</p>
+<table>
+<tr><th style="width:150px">环节</th><th>常见做法</th><th>《烛阴井》的做法</th></tr>
+<tr><td>战利品</td><td>格子背包，物品按稀有度分级，价值隐藏在包里。</td><td>只有一种东西：烬。它在你背上发光，价值越高越暴露。没有格子整理，只有"还背不背"的决定。</td></tr>
+<tr><td>隐蔽</td><td>靠听脚步、蹲草、消音器。</td><td>靠光。屏幕左下有一根"显形"条，站在灯下、开手提灯、背着烬、开火都会涨。拉掉灯闸，整个区一起变暗。</td></tr>
+<tr><td>地图</td><td>固定地形，变化靠随机刷新。</td><td>同一张图有四种"相位"：睁目/阖目 × 灯闸开/关。天光区在睁目时是怪物禁区，阖目后变成怪物走廊。</td></tr>
+<tr><td>撤离</td><td>固定点位或随机点位，限时开启。</td><td>三类撤离点跟着巨眼的节律轮换：睁目走上层的天光梯，阖目走地下的暗渠闸，中央直升梯常开但最吵。</td></tr>
+<tr><td>怪物</td><td>血厚的巡逻兵。</td><td>"蚀"怕光：灯光让它变慢，天光和手提灯直接灼烧它；另有专门吞灯的"噬灯者"，会把你的安全区一盏盏吃掉。</td></tr>
+<tr><td>局内成长</td><td>改枪、插板、带保险。</td><td>每局装备相同（三把枪 + 一盏灯），胜负取决于你怎么用光，而不是带了什么进来。局外只有四条朴素的强化。</td></tr>
+<tr><td>终局</td><td>毒圈或倒计时。</td><td>"永夜"：到点后巨眼不再睁开，天光梯永久收起，怪物每 22 秒追猎一波。任何人还可以拔走烛芯，让永夜立刻到来。</td></tr>
+</table>
+
+<h2 id="s3">三 · 世界与美术方向</h2>
+<p>井城建在一口深井的第七层。井顶有一只巨大的"眼"——烛阴，取自"睁眼为昼、闭眼为夜"的古老意象。它睁着的时候，天光穿过各区屋顶的天窗落下来；它阖上的时候，整层只剩人造的灯。住在这里的东西叫"蚀"，是光照不到的地方长出来的。下井捡烬的人叫"拾光人"。</p>
+<p>美术上走"暖光工业废墟 + 东方志怪"的路子：混凝土、铸铁、旧木、书架、水面；暖橙的钠灯、冷青的夜昙、猩红的地下应急灯，三种色温把"安全/诱惑/危险"分开。界面用楷体标题和铜色线条，尽量不挡画面。</p>
+<div class="g2"><figure><img src="图/s_c_open.jpg" alt="睁目：天光把瞳井照成暖白色。" loading="lazy"><figcaption>睁目：天光把瞳井照成暖白色。</figcaption></figure><figure><img src="图/s_c_closed.jpg" alt="阖目：同一个机位，只剩人造灯。" loading="lazy"><figcaption>阖目：同一个机位，只剩人造灯。</figcaption></figure></div>
+<div class="g3"><figure><img src="图/s_foundry.jpg" alt="长明炉：炉火永不熄。" loading="lazy"><figcaption>长明炉：炉火永不熄。</figcaption></figure><figure><img src="图/s_garden.jpg" alt="昙圃：夜昙只在暗处绽放。" loading="lazy"><figcaption>昙圃：夜昙只在暗处绽放。</figcaption></figure><figure><img src="图/s_roots.jpg" alt="根渠：地下暗网，红色应急灯。" loading="lazy"><figcaption>根渠：地下暗网，红色应急灯。</figcaption></figure></div>
+
+<h2 id="s4">四 · 一局怎么过：核心循环</h2>
+<table>
+<tr><th style="width:120px">阶段</th><th>你在做什么</th><th>游戏在逼你想什么</th></tr>
+<tr><td>下井 0:00</td><td>在外圈 8 个出生点之一醒来，巨眼睁着。</td><td>先看屏幕上方的眼和左上的撤离表：现在哪条路是开的？下一次阖目还有多久？</td></tr>
+<tr><td>搜 0:00–3:00</td><td>沿途拾烬。亮处的日烬趁睁目采，暗处的夜昙等阖目或自己拉闸。</td><td>每捡一块，显形条就涨一点。要不要开手提灯？要不要拉掉这个区的灯闸？</td></tr>
+<tr><td>打（随时）</td><td>遇到蚀：用光逼退或直接开火。遇到拾光人：抢先手，或者关灯溜走。</td><td>枪声会把 44–58 米内的蚀全叫醒，开枪本身就是一次下注。</td></tr>
+<tr><td>贪 3:00–6:00</td><td>去金库、长明炉坩埚、根渠这些高价值点，或者直奔中央的烛芯。</td><td>负光越来越重，蚀离你越来越近；永夜的倒计时在走。</td></tr>
+<tr><td>撤</td><td>按巨眼的相位选撤离点，站满 5 秒（直升梯 12 秒）。</td><td>睁目撤离要爬到上层的塔顶，阖目撤离要钻进蚀最多的地下。没有一条路是白给的。</td></tr>
+<tr><td>结算</td><td>带出的烬入库，可以买四条强化。</td><td>倒下则背囊留在井里，本局颗粒无收。</td></tr>
+</table>
+
+<h2 id="s5">五 · 光的规则（全游戏的地基）</h2>
+<h3>显形度</h3>
+<p>你身上每时每刻有一个 0–1 的"显形度"，显示在左下角。它由四样东西叠加：<b>环境光</b>（你站的地方有多亮）、<b>手提灯</b>（开着就大幅上涨）、<b>负光</b>（背的烬）、<b>开火</b>（枪口焰瞬间拉满）。敌人能在多远看见你，直接按它算：</p>
+<table>
+<tr><th>观察者</th><th>发现你的最远距离</th><th>隐匿时（显形 ≈ 0.05）</th><th>完全暴露时（显形 = 1）</th></tr>
+<tr><td>蚀</td><td>5 + 30 × 显形（米），沉睡时再打 55 折</td><td class="n">约 6 米</td><td class="n">35 米</td></tr>
+<tr><td>拾光人</td><td>9 + 50 × 显形（米）</td><td class="n">约 11 米</td><td class="n">59 米</td></tr>
+</table>
+<p>同一条规则反过来也约束对手：拾光人背的烬越多、站得越亮，你也越容易先看到他。他们背上的烬罐会随携带量发光。</p>
+<h3>负光</h3>
+<p>负光 = 背囊总价值 ÷ 520，上限 50%（背到 260 烬封顶）。封顶时，即使站在全黑里，显形条也会被垫高近三成，并且身边会真的出现一圈暖光把周围照亮。它让"再捡一块"永远不是免费的。</p>
+<h3>灯、灯闸与天窗</h3>
+<ul>
+<li>全图 <b>229 盏灯</b>，除少数应急灯外都能被子弹打碎，碎了本局不再亮。</li>
+<li>每个分区一台黄色<b>灯闸</b>（共 10 台）。拉下：全区灯灭，你更隐蔽、夜昙开放，但蚀在暗处更快更敢动。再拉一次可以恢复。</li>
+<li><b>17 处天窗</b>把天光引到各区地面。睁目时，天窗下的光斑是蚀不敢踏入的安全岛。</li>
+<li><b>32 个灯座</b>：把照明弹插上去，能点亮 120 秒，等于自己造一盏临时灯。</li>
+</ul>
+<div class="g2"><figure><img src="图/g_breaker_on.jpg" alt="不夜集的灯闸，拉下之前。" loading="lazy"><figcaption>不夜集的灯闸，拉下之前。</figcaption></figure><figure><img src="图/g_breaker_off.jpg" alt="拉下之后：全区熄灯。" loading="lazy"><figcaption>拉下之后：全区熄灯。</figcaption></figure></div>
+<h3>烛阴之目的节律</h3>
+<table>
+<tr><th>相位</th><th class="n">时长</th><th>发生什么</th></tr>
+<tr><td>睁目</td><td class="n">80 秒</td><td>天光落下；天光梯放下；日烬凝结；暴露在天光里的蚀被持续灼烧，没有猎物时会退回巢穴。</td></tr>
+<tr><td>阖目过渡</td><td class="n">8 秒</td><td>天色转暗，天光梯收起，日烬消散。</td></tr>
+<tr><td>阖目</td><td class="n">64 秒</td><td>暗渠闸开启；夜昙绽放；一半沉睡的蚀醒来，并从远处的巢穴补出一波。</td></tr>
+<tr><td>睁目过渡</td><td class="n">8 秒</td><td>暗渠闸落锁，天光回来。</td></tr>
+</table>
+
+<h2 id="s6">六 · 3C：移动、镜头与操作</h2>
+<p>手感目标是"重量感适中的现代 FPS"：能跑能滑，但每个动作都会发出声音。</p>
+<table>
+<tr><th style="width:130px">动作</th><th style="width:150px">按键</th><th>设计要点</th></tr>
+<tr><td>移动 / 冲刺</td><td>WASD / Shift</td><td>冲刺消耗体力；关卡的路程测算按 5.4 米/秒。</td></tr>
+<tr><td>蹲 / 滑铲</td><td>C</td><td>冲刺中按 C 滑铲 0.8 秒，会发出 12 米的噪声；蹲着时被命中的概率更低。</td></tr>
+<tr><td>跳 / 翻越</td><td>空格</td><td>贴近矮墙、箱子、栏杆时自动翻越，是屋顶和集装箱路线的基础。</td></tr>
+<tr><td>开火 / 机瞄</td><td>左键 / 右键</td><td>机瞄收紧散布并降低视角灵敏度；三把枪各有真实的照门。</td></tr>
+<tr><td>切枪 / 换弹</td><td>1 2 3 或滚轮 / R</td><td>三把枪全程都在身上，没有捡枪。</td></tr>
+<tr><td>交互</td><td>按住 E</td><td>拾烬、拉闸、开箱、插灯座都要读条，读条时你是脆弱的。</td></tr>
+<tr><td>手提灯</td><td>F</td><td>见下节。</td></tr>
+<tr><td>叩壁 / 照明弹 / 墨雾 / 治疗针</td><td>Q / G / X / H</td><td>四个能力各占一个键，不需要打开任何菜单。</td></tr>
+<tr><td>地图 / 暂停</td><td>Tab 或 M / Esc</td><td>地图分三层显示，被拉闸的分区会涂暗。</td></tr>
+</table>
+<p>镜头方面：走路有轻微的呼吸晃动，落地有下沉，受击有方向指示。除此之外，镜头<b>不应该有任何玩家没有预期的运动</b>——这是第一版没守住、返工时补上的底线：</p>
+<table>
+<tr><th style="width:150px">项目</th><th>规则</th></tr>
+<tr><td>台阶</td><td>全图踏步统一为每级 0.25 米。人一级一级地上，镜头高度另做平滑，每级的高差在约 0.2 秒里摊开，不再"咯噔"一下。</td></tr>
+<tr><td>鼠标</td><td>优先使用不经系统加速的原始输入。浏览器偶尔会报出一拍离谱的位移（镜头会猛地甩出去）：孤零零的一拍大位移先扣下，紧跟着同方向的移动才放行；另设单帧最大转角。帧率低时判断标准会自动放宽，不误吞真正的甩枪；鼠标停了一会儿再动的第一拍也要过同一道检查，不会因为"隔得久"就被放行。</td></tr>
+<tr><td>曝光</td><td>同时参考"人站的地方有多亮"和"眼前这一屏有多亮"。进亮处收得快，进暗处放得慢，像眼睛；从暗处望向天窗、炉口不会发白。枪口焰和爆闪<b>不会</b>带动曝光。</td></tr>
+<tr><td>枪口焰</td><td>只是一小簇火星加一团很弱的暖光，连射时稳定而不频闪。第一版里每一枪都会把半条走廊照成白色，在暗处连射时画面亮度每秒十次地在 5 倍之间来回跳；现在最暗的地方也只有 1.0–1.2 倍。</td></tr>
+<tr><td>看得清路</td><td>环境有一层分冷暖的底光，镜头周围有一圈随距离衰减的微弱补光（相当于眼睛适应了黑暗）。这些只改画面，不参与"显形度"的计算：你看得见路，不代表别人看得见你。主菜单另有「画面亮度」滑条，按各自的显示器微调。</td></tr>
+</table>
+<div class="g2"><figure><img src="图/cmp_fire.jpg" alt="根渠里连射的连续六帧。左：返工前，开火帧整屏发白。右：返工后，只有枪口多一簇火星。" loading="lazy"><figcaption>根渠里连射的连续六帧。左：返工前，开火帧整屏发白。右：返工后，只有枪口多一簇火星。</figcaption></figure><figure><img src="图/cmp_2.jpg" alt="同一条根渠辐道。左：返工前，路几乎看不见。右：返工后，暗处仍然是暗处，但砖缝、地面和岔口都看得清。" loading="lazy"><figcaption>同一条根渠辐道。左：返工前，路几乎看不见。右：返工后，暗处仍然是暗处，但砖缝、地面和岔口都看得清。</figcaption></figure></div>
+<p>玩法上的"开火暴露"没有变：开枪的一瞬间你仍然是显形的，枪声照样传出去。改掉的只是用强光惩罚开枪者自己眼睛的那部分。逐项的测量数字见<a href="关卡设计文档.html#s14">《关卡设计文档》第十四章</a>。</p>
+
+<h2 id="s7">七 · 三把枪</h2>
+<p>每局固定带这三把。它们不是"步枪/霰弹/狙击"的换皮，而是三种<b>对待光的态度</b>：一把不管光，一把制造黑，一把制造亮。</p>
+<figure><img src="图/g_weapons.jpg" alt="三把枪的第一人称视角、机瞄视角与侧视图。从左到右：栓雀、熄灯铳、灯芯弩；每把枪左侧都挂着那盏铜提灯。" loading="lazy"><figcaption>三把枪的第一人称视角、机瞄视角与侧视图。从左到右：栓雀、熄灯铳、灯芯弩；每把枪左侧都挂着那盏铜提灯。</figcaption></figure>
+<table>
+<tr><th>武器</th><th>定位</th><th class="n">弹匣 / 备弹</th><th class="n">伤害</th><th class="n">换弹</th><th class="n">枪声传播</th><th>独特之处</th></tr>
+<tr><td><b>栓雀</b><br>铆钉卡宾</td><td>中距离主力</td><td class="n">28 / 112</td><td class="n">21（头部 ×1.7）<br>每分钟 600 发</td><td class="n">1.9 秒</td><td class="n">44 米</td><td>把工业铆钉当子弹打。稳定可靠，但每一枪都在告诉全区你在哪。</td></tr>
+<tr><td><b>熄灯铳</b><br>双管散铳</td><td>近距离 + 造黑</td><td class="n">2 / 20</td><td class="n">13 × 9 颗弹丸</td><td class="n">2.2 秒</td><td class="n">58 米</td><td>弹丸掺了吸光的盐：命中点 6.5 米内的灯熄灭 14 秒。先开一枪关灯，再在黑暗里解决问题。</td></tr>
+<tr><td><b>灯芯弩</b><br>燃芯弩箭</td><td>远距离 + 造亮</td><td class="n">1 / 7</td><td class="n">95（头部 ×1.6）</td><td class="n">1.45 秒</td><td class="n">9 米</td><td>几乎无声。箭钉在哪里，哪里就亮 30 秒：照出躲在暗处的人，也灼烧靠近的蚀。</td></tr>
+</table>
+<div class="g2"><figure><img src="图/g_ads.jpg" alt="栓雀的机瞄画面。" loading="lazy"><figcaption>栓雀的机瞄画面。</figcaption></figure><figure><img src="图/g_bolt.jpg" alt="灯芯弩的箭钉在墙上，变成一盏临时的灯。" loading="lazy"><figcaption>灯芯弩的箭钉在墙上，变成一盏临时的灯。</figcaption></figure></div>
+
+<h2 id="s8">八 · 道具与角色能力</h2>
+<table>
+<tr><th style="width:120px">名称</th><th style="width:110px">初始数量</th><th>效果</th><th>代价</th></tr>
+<tr><td><b>手提灯</b></td><td>灯油 100</td><td>照亮前方；光锥内 17 米的蚀被灼烧并减速到四成（游蚀每秒 17 点、其余 8 点，越近越痛）。贴脸照东西时会自动收光，不会一片死白。</td><td>显形直接拉到八成以上；消耗灯油；光会让附近的夜昙合拢。</td></tr>
+<tr><td><b>叩壁</b></td><td>冷却 16 秒</td><td>敲一下墙，一圈回声向外扩散 46 米，把范围内的活物标在画面和地图上，蚀与拾光人用不同颜色区分。</td><td>敲击本身有 20 米的噪声，近处的蚀会被惊动。</td></tr>
+<tr><td><b>照明弹</b></td><td>3 枚</td><td>扔出去亮 28 秒；插到灯座上亮 120 秒。可以给自己铺一条怪物不敢走的路，或者照亮对手藏身的角落。</td><td>你自己也在光里。</td></tr>
+<tr><td><b>墨雾</b></td><td>2 枚</td><td>半径 5.6 米的黑雾持续 15 秒，同时熄掉 8 米内的灯。雾里雾外互相看不见（2.5 米内除外）。</td><td>蚀在黑暗里更快。</td></tr>
+<tr><td><b>治疗针</b></td><td>2 支</td><td>缓慢恢复 55 点生命。</td><td>恢复期间仍然会被打断节奏。</td></tr>
+</table>
+<p>补给来自地图上固定位置的<b>补给箱</b>（弹药、灯油、投掷物补满，共 20 个）和<b>药柜</b>（治疗针，共 12 个），每个一局只能用一次——它们本身就是兵家必争的点。</p>
+<div class="g3"><figure><img src="图/g_pulse.jpg" alt="叩壁：青色回声沿着墙面扩散。" loading="lazy"><figcaption>叩壁：青色回声沿着墙面扩散。</figcaption></figure><figure><img src="图/g_flare.jpg" alt="照明弹。" loading="lazy"><figcaption>照明弹。</figcaption></figure><figure><img src="图/g_ink.jpg" alt="墨雾：一次吞没了主街上的八盏灯笼。" loading="lazy"><figcaption>墨雾：一次吞没了主街上的八盏灯笼。</figcaption></figure></div>
+
+<h2 id="s9">九 · 敌人：三种「蚀」</h2>
+<p>蚀不是用来刷的经验包，它们是"黑暗"这条规则的执行者：你越亮它越早发现你，但它自己又怕光。于是玩家和怪物之间永远在做同一道题——<b>这块地方现在是亮的还是暗的？</b></p>
+<table>
+<tr><th>种类</th><th class="n">生命</th><th class="n">速度（暗 / 亮）</th><th class="n">攻击</th><th>与光的关系</th><th>设计用途</th></tr>
+<tr><td><b>游蚀</b></td><td class="n">62</td><td class="n">6.3 / 3.3 米每秒</td><td class="n">13</td><td>灯光下几乎减速一半；天光每秒灼烧 30；手提灯克制。</td><td>数量最多。在暗处比你跑得快，在亮处比你慢——逼你往光里退。</td></tr>
+<tr><td><b>噬灯者</b></td><td class="n">120</td><td class="n">3.3</td><td class="n">18</td><td>不怕灯：它会找最近亮着的灯，花 2.6 秒把它吞掉，吃得越多越亮。</td><td>缓慢但持续地把地图变暗。放着不管，安全区会消失。</td></tr>
+<tr><td><b>巨蚀</b></td><td class="n">430</td><td class="n">4.7 / 3.5</td><td class="n">34</td><td>灯光只能略微拖慢它；天光每秒灼烧 12。</td><td>只住在根渠的大巢里，是"值不值得下去"的门槛。</td></tr>
+</table>
+<p>行为上，蚀有沉睡、游荡、追声、攻击四种状态。枪声、滑铲、开箱、撤离直升梯都会发出不同半径的噪声把它们引来。被人击杀或被手提灯灼死的蚀会掉一小袋遗烬；被天光和环境灯烧死的不掉，避免"站着等怪自己死"成为刷钱办法。</p>
+<div class="g2"><figure><img src="图/g_crawler.jpg" alt="游蚀：六足，贴地疾行。" loading="lazy"><figcaption>游蚀：六足，贴地疾行。</figcaption></figure><figure><img src="图/g_eater.jpg" alt="噬灯者（后方立着的）与游蚀。" loading="lazy"><figcaption>噬灯者（后方立着的）与游蚀。</figcaption></figure></div>
+
+<h2 id="s10">十 · 对手：拾光人</h2>
+<p>争光模式里有 4 名拾光人同时在井里。他们遵守和你完全相同的规则：同样要拾烬、同样被负光暴露、同样要按巨眼的相位找撤离点、同样会被蚀咬死。</p>
+<ul>
+<li><b>目标</b>：每人有一个 190–340 烬的"心理价位"，背够了、背重了、受重伤了或者天快黑了，就转身去撤离。结算界面会列出谁带走了多少。</li>
+<li><b>交战</b>：看见人先停顿一下再点射 3–6 发，会横向走位；命中率随距离、目标的显形度、你是否在跑动和下蹲而变化。失去目标后，血多的会追到最后看见你的位置，血少的会放弃。</li>
+<li><b>用光</b>：在很暗的地方搜刮时会点起自己的灯（于是暴露）；其中一部分是"灭灯客"，进到亮着的区会先去把灯闸拉掉。</li>
+<li><b>贪心</b>：约三成的个体会在一局过了 5 分钟后去拔烛芯，提前触发永夜。</li>
+<li><b>补位</b>：有人撤走或倒下后，隔 40–60 秒会有新的拾光人从离你和其他人最远的出生点下井（一局最多 7 人次，永夜前 100 秒停止），保证整局都有对手压力。</li>
+<li><b>遗物</b>：倒下的拾光人会留下一袋遗烬，里面是他背的全部家当再加 25。</li>
+</ul>
+<div class="g2"><figure><img src="图/g_rival.jpg" alt="镜池里的一名拾光人：兜帽、面罩、发光目镜，背上是烬罐。" loading="lazy"><figcaption>镜池里的一名拾光人：兜帽、面罩、发光目镜，背上是烬罐。</figcaption></figure><figure><img src="图/g_rival_fight.jpg" alt="不夜集的屋里，近距离撞见另一名拾光人。" loading="lazy"><figcaption>不夜集的屋里，近距离撞见另一名拾光人。</figcaption></figure></div>
+
+<h2 id="s11">十一 · 两种模式</h2>
+<table>
+<tr><th style="width:110px"></th><th>争光（人与人与怪）</th><th>独行（人与怪）</th></tr>
+<tr><td>对手</td><td>4 名拾光人，中途会补位。</td><td>没有拾光人。</td></tr>
+<tr><td>蚀</td><td>开局约 40 只，3 只噬灯者，最多 2 只巨蚀；同时存活上限 48。</td><td>开局约 60 只，5 只噬灯者，最多 3 只巨蚀；上限 58；阖目补怪更多。</td></tr>
+<tr><td>永夜</td><td>第 7 分钟。</td><td>第 6 分钟。</td></tr>
+<tr><td>压力来源</td><td>"那边的灯怎么灭了？"——信息战。别人拉闸、别人的枪声、别人点起的灯都是线索。</td><td>资源战。子弹、灯油和照明弹都不够把怪清完，必须靠光来省。</td></tr>
+<tr><td>难度</td><td colspan="2">初探 / 老手 / 噩梦：调整蚀的数量、对手的命中率和伤害。</td></tr>
+</table>
+
+<h2 id="s12">十二 · 撤离与永夜</h2>
+<table>
+<tr><th>撤离点</th><th>位置</th><th>何时可用</th><th class="n">读条</th><th>风险</th></tr>
+<tr><td><b>天光梯 · 甲 / 乙</b></td><td>寒塔、昙圃的塔顶（上层）</td><td>仅睁目</td><td class="n">5 秒</td><td>要爬到全区最高、最亮的地方，站在天光里读条，所有人都看得见。</td></tr>
+<tr><td><b>暗渠闸 · 甲 / 乙</b></td><td>根渠的东北角、西南角（地下）</td><td>仅阖目</td><td class="n">5 秒</td><td>要穿过蚀最密的地下，而且阖目正是它们苏醒的时候。</td></tr>
+<tr><td><b>烛芯直升</b></td><td>瞳井正中</td><td>始终</td><td class="n">12 秒</td><td>每秒发出一次 46 米的噪声，全图的东西都会往这里来。</td></tr>
+</table>
+<p><b>永夜</b>是这局的终点线：到点后巨眼不再睁开，天光梯永久收起，每 22 秒有一波蚀朝你追猎。<b>烛芯</b>是全图最值钱的单件（130 烬，读条 4 秒），但拔走它会让永夜立刻降临、整口井的蚀同时醒来——这是留给最贪心的人的选项，也是争光模式里用来"掀桌子"的手段。</p>
+<div class="g3"><figure><img src="图/g_wick.jpg" alt="烛芯台：光柱里就是烛芯。" loading="lazy"><figcaption>烛芯台：光柱里就是烛芯。</figcaption></figure><figure><img src="图/g_night.jpg" alt="烛芯被拔走之后：巨眼阖上，永夜降临。" loading="lazy"><figcaption>烛芯被拔走之后：巨眼阖上，永夜降临。</figcaption></figure><figure><img src="图/g_sluice.jpg" alt="阖目时开启的暗渠闸。" loading="lazy"><figcaption>阖目时开启的暗渠闸。</figcaption></figure></div>
+
+<h2 id="s13">十三 · 经济与成长</h2>
+<table>
+<tr><th>烬的种类</th><th class="n">价值</th><th class="n">负重</th><th>怎么拿</th></tr>
+<tr><td>烬堆</td><td class="n">12</td><td class="n">1</td><td>到处都有，垫底收入。</td></tr>
+<tr><td>烬脉</td><td class="n">26</td><td class="n">2</td><td>墙角、管道旁。</td></tr>
+<tr><td>日烬</td><td class="n">42</td><td class="n">2</td><td>只在睁目时、天窗下凝结。</td></tr>
+<tr><td>夜昙</td><td class="n">42</td><td class="n">2</td><td>只在足够暗的地方绽放：等阖目、拉灯闸或者打灭旁边的灯。</td></tr>
+<tr><td>烬匣</td><td class="n">60</td><td class="n">3</td><td>开启有噪声。</td></tr>
+<tr><td>坩埚余烬</td><td class="n">70</td><td class="n">4</td><td>长明炉的炉心。</td></tr>
+<tr><td>烛芯</td><td class="n">130</td><td class="n">5</td><td>瞳井正中，拔走即永夜。</td></tr>
+</table>
+<p>背囊容量 12 格负重，全图烬的总价值约 3700——一个人一局最多带走其中的一小部分，所以"去哪、拿什么"比"拿多少"重要。</p>
+<p>局外成长刻意做得很薄，避免老玩家靠数值碾压：四条强化各三级，费用 150 / 320 / 600 烬。</p>
+<table>
+<tr><th>强化</th><th>每级效果</th><th>它改变的决定</th></tr>
+<tr><td>厚衬</td><td>生命 +15</td><td>多扛一口咬。</td></tr>
+<tr><td>宽囊</td><td>背囊 +3</td><td>能多背，但负光也跟着涨。</td></tr>
+<tr><td>深油壶</td><td>灯油 +40</td><td>手提灯能开更久。</td></tr>
+<tr><td>灵耳</td><td>叩壁冷却 −2.5 秒</td><td>情报更密。</td></tr>
+</table>
+<figure><img src="图/g_menu.jpg" alt="主菜单：左侧选模式、难度和画质，右侧是库存、强化、玩法提要和按键表。" loading="lazy"><figcaption>主菜单：左侧选模式、难度和画质，右侧是库存、强化、玩法提要和按键表。</figcaption></figure>
+
+<h2 id="s14">十四 · 界面与声音</h2>
+<ul>
+<li><b>上方</b>：烛阴之目的图标与倒计时，一眼看出现在是哪种相位、还剩多久；下面是带方位标记的罗盘。</li>
+<li><b>左上</b>：所在分区、灯闸状态、五个撤离点的开关与距离、距永夜的时间。</li>
+<li><b>左下</b>：显形、灯油、体力、生命四根条。显形条旁会直接写"隐匿 / 可见 / 暴露"。</li>
+<li><b>中下</b>：背囊价值、负重和负光百分比。</li>
+<li><b>右下</b>：当前武器、弹药和五个能力的余量。</li>
+<li><b>声音</b>：枪声、脚步、蚀的低吼与尖啸、灯闸、巨眼开合都有方位感，全部由程序实时合成，不依赖外部音频文件。</li>
+</ul>
+<figure><img src="图/g_map.jpg" alt="Tab 地图：下层根渠、主层、上层三张并排，标出撤离点、灯闸和叩壁探到的活物。" loading="lazy"><figcaption>Tab 地图：下层根渠、主层、上层三张并排，标出撤离点、灯闸和叩壁探到的活物。</figcaption></figure>
+
+<h2 id="s15">十五 · 现状、局限与下一步</h2>
+<div class="card c"><b>已经做到的</b>：一张完整的三层关卡、两种模式、三把枪、五种能力、三种怪物、会搜刮会交战会撤离的电脑对手、昼夜相位、永夜与烛芯、存档与强化、地图与结算、三档画质。从打开到结算可以完整玩通。</div>
+<div class="card"><b>第二轮返工（针对试玩反馈）</b>：第一版"能跑通"，但体验不过关。这一轮没有加新系统，只修体验：开枪不再晃眼；任何相位下都看得清路；全图 4870 个构件逐一核对，面与面打架、细缝、悬空、小错台清零；台阶统一模数、镜头高度平滑、鼠标异常位移过滤；补了天花、格栅、炉口、车架等一批原先露馅的细部；主菜单加了画面亮度滑条。每一项都有返工前后的测量数字，记在《关卡设计文档》第十四章。</div>
+<div class="card r"><b>需要如实说明的</b>
+<ul>
+<li><b>没有真正的联网对战。</b>争光模式里的拾光人由电脑扮演。他们遵守和玩家相同的规则，足以验证关卡在"人打人"压力下是否成立，但不能代替真人。</li>
+<li><b>画面没有达到商业 AAA。</b>这是在浏览器里实时渲染的程序化美术：贴图、模型、音效全部由代码生成，没有美术团队手工制作的资产、动作捕捉和过场。光照、体积光、泛光、反射和材质已尽量做足，但场景仍是规则拼出来的方盒子加程序贴图，角色和怪物的造型仍然偏简，离商业大作手工雕出来的画面有明显差距。</li>
+<li><b>帧率没有可靠的实测数字。</b>自动测试环境本身刷新不稳定，只量到了每帧画面提交约 4 毫秒的计算耗时；实际帧率取决于你的显卡，卡顿时请把画质改成「中」或「低」。</li>
+<li>只有一张地图；没有局内组队、语音和反作弊这类联网游戏才需要的系统。</li>
+</ul></div>
+<p><b>如果继续做，优先级是</b>：① 接入真人联机，验证灯闸与负光在真人博弈里的强度；② 请美术重做角色与怪物；③ 第二张以"水位涨落"为相位的地图；④ 给拾光人加上小队配合。</p>
+<div class="foot">《烛阴井 · 第七层》原型 · 文档中的数值均取自当前可玩版本；截图均为游戏内实时画面。</div></div></body></html>

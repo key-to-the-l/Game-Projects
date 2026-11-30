@@ -1,0 +1,292 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>烛阴井 · 关卡设计文档</title><style>
+:root{--bg:#0e0d0b;--pan:#17150f;--ink:#e9e2d2;--mut:#a59c88;--gold:#f0c060;--line:#3a3324;--cy:#6fe0d0;--red:#ff7a5a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px 120px}
+header.hero{position:relative;min-height:440px;display:flex;align-items:flex-end;background:#000 center/cover no-repeat;border-bottom:1px solid var(--line)}
+header.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,13,11,.15),rgba(14,13,11,.96))}
+header.hero .in{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:40px 28px;width:100%}
+h1{font:600 46px/1.2 "STKaiti","KaiTi","Microsoft YaHei",serif;letter-spacing:.12em;color:var(--gold);margin:0 0 8px}
+.sub{color:var(--mut);letter-spacing:.2em;font-size:14px}
+h2{font:600 28px/1.3 "STKaiti","KaiTi","Microsoft YaHei",serif;color:var(--gold);margin:64px 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.06em}
+h3{font-size:19px;margin:34px 0 8px;color:#fff3d6}
+h4{font-size:16px;margin:20px 0 4px;color:var(--cy)}
+p{margin:10px 0}b,strong{color:#fff3d6}
+a{color:var(--cy)}
+nav.toc{background:var(--pan);border:1px solid var(--line);padding:18px 24px;margin:32px 0;columns:2;column-gap:36px;font-size:15px}
+nav.toc a{display:block;text-decoration:none;color:var(--ink);padding:2px 0}nav.toc a:hover{color:var(--gold)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14.5px;background:var(--pan)}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:#221e14;color:var(--gold);font-weight:600;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:20px 0}figure img{width:100%;display:block;border:1px solid var(--line)}
+figcaption{color:var(--mut);font-size:13.5px;margin-top:6px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.g2 figure,.g3 figure{margin:6px 0}
+.card{background:var(--pan);border:1px solid var(--line);border-left:3px solid var(--gold);padding:14px 18px;margin:16px 0}
+.card.c{border-left-color:var(--cy)}.card.r{border-left-color:var(--red)}
+.pill{display:inline-block;border:1px solid var(--line);padding:0 9px;margin:2px 4px 2px 0;font-size:13px;color:var(--mut);border-radius:20px}
+.zone{border:1px solid var(--line);background:var(--pan);margin:22px 0;padding:0}
+.zone .zh{display:flex;align-items:baseline;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.zone .zh b{font:600 24px "STKaiti","KaiTi",serif;letter-spacing:.1em}.zone .zh span{color:var(--mut);font-size:13px;letter-spacing:.12em}
+.zone .zb{display:grid;grid-template-columns:44% 1fr;gap:0}.zone .zb img{width:100%;height:100%;object-fit:cover;display:block;min-height:230px}
+.zone .zt{padding:12px 18px;font-size:14.5px}.zone .zt p{margin:6px 0}
+.kv{display:flex;flex-wrap:wrap;gap:6px 8px;margin:8px 0}.kv span{background:#221e14;border:1px solid var(--line);padding:1px 9px;font-size:13px}
+.kv span i{font-style:normal;color:var(--mut);margin-right:6px}
+ul{margin:8px 0;padding-left:22px}li{margin:3px 0}
+.foot{color:var(--mut);font-size:13px;margin-top:60px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:820px){.g2,.g3,.zone .zb{grid-template-columns:1fr}nav.toc{columns:1}h1{font-size:34px}}
+@media print{body{background:#fff;color:#111}h1,h2,th{color:#8a5a00}table,.card,.zone,nav.toc{background:#fff}b,strong,h3{color:#000}}
+
+.lg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 18px;background:var(--pan);border:1px solid var(--line);padding:14px 18px;font-size:14px;margin:14px 0}
+.lg div{display:flex;align-items:center;gap:10px}.lg i{flex:0 0 22px;height:22px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px}
+.route{background:var(--pan);border:1px solid var(--line);margin:18px 0;padding:14px 20px}
+.route h4{margin:0 0 6px;color:var(--gold);font-size:17px}.route ol{margin:6px 0;padding-left:22px}.route li{margin:5px 0}
+.route .t{display:inline-block;min-width:96px;color:var(--cy);font-variant-numeric:tabular-nums}
+td.hi{background:#2a2414;color:#fff3d6}td.lo{color:#8f866f}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two .card{margin:0}
+@media(max-width:820px){.lg{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+</style></head><body><header class="hero" style="background-image:url('图/s_c_open.jpg')"><div class="in"><div class="sub">LEVEL DESIGN · 第七层 · THE SEVENTH RING</div><h1>烛阴井 · 关卡设计文档</h1></div></header><div class="wrap">
+<nav class="toc"><a href="#s1">一 · 这张图要回答的问题</a><a href="#s2">二 · 总体结构：九宫格、三层、一只眼</a><a href="#s3">三 · 三张俯视图</a><a href="#s4">四 · 十个分区</a><a href="#s5">五 · 动线与上下连接</a><a href="#s6">六 · 视线与交战距离</a><a href="#s7">七 · 战利品与风险梯度</a><a href="#s8">八 · 出生点与撤离点的公平性</a><a href="#s9">九 · 灯闸、天窗、灯座、巢穴放在哪</a><a href="#s10">十 · 四种相位怎样改写同一张图</a><a href="#s11">十一 · 人打人时它为什么成立</a><a href="#s12">十二 · 人打怪时它为什么成立</a><a href="#s13">十三 · 三条典型路线</a><a href="#s14">十四 · 拼接、亮度与镜头：验收标准</a><a href="#s15">十五 · 已知不足与迭代方向</a></nav>
+<h2 id="s1">一 · 这张图要回答的问题</h2>
+
+<div class="card"><b>一张图，两种玩法都要站得住：有人的时候，它得让"先看见谁"比"谁枪法好"更重要；没人的时候，它得让怪物和黑暗本身就够你忙的。</b></div>
+<p>搜打撤的关卡最容易出两种毛病：为人打人设计的图，没有对手时空旷无聊；为打怪设计的图，一有对手就变成蹲点。《烛阴井》的办法是不把这两件事分开做，而是让它们共用同一套"光"的规则，再让关卡的每一处结构都对这套规则有话说。落到具体目标上是六条：</p>
+<table><tr><th style="width:190px">目标</th><th style="width:270px">怎么衡量</th><th>这张图的答案</th></tr><tr><td><b>没有一条路是唯一的</b></td><td>任意两个相邻分区之间至少两条主层通路；全图三层互通。</td><td>主层 24 道门、上层 8 座廊桥、14 部上行楼梯、6 部下行楼梯、6 处单向坠口。</td></tr><tr><td><b>每个区只擅长一种打法</b></td><td>各区视线长度的中位数要拉开差距。</td><td>从万卷窟的 4.6 米到昙圃塔上的 25.5 米，三把枪各有主场。</td></tr><tr><td><b>中心必争但不必死</b></td><td>所有出生点到中心的时间接近；中心有多个逃生方向。</td><td>到烛芯台 13.9–20.6 秒；瞳井有四门、四廊桥、四楼梯、两坠口。</td></tr><tr><td><b>高回报必须高暴露</b></td><td>最值钱的东西放在最亮、最吵或最深的地方。</td><td>烛芯在天光正中，坩埚在炉腰走道上，金库要拉开关，根渠是怪物老巢。</td></tr><tr><td><b>同一个位置在不同时间意义不同</b></td><td>关卡状态可以被时间和玩家改变。</td><td>巨眼开合 × 灯闸开关 = 四种相位；撤离点随相位轮换。</td></tr><tr><td><b>怪物有自己的地形</b></td><td>怪从哪来、不敢去哪，都能从地图上读出来。</td><td>29 个巢穴、17 处天窗光斑、229 盏灯，共同画出"蚀的通行图"。</td></tr></table>
+<p>下面所有数字都是从当前可玩版本里量出来的：路程按每秒 5.4 米的奔跑速度沿实际可走路线计算，视线长度是在每个区随机取几百个站位、向四周看能看多远的统计。</p>
+<h2 id="s2">二 · 总体结构：九宫格、三层、一只眼</h2>
+
+<p>整层是一个 168 × 168 米的方形地下城，可走面积约 2.84 万平方米，分成三层：</p>
+<table><tr><th style="width:210px">层</th><th style="width:80px">标高</th><th style="width:110px">可走面积</th><th>性格</th></tr><tr><td>上层：回廊 / 屋顶 / 夹层</td><td>+5 米</td><td>约 4980 ㎡</td><td>窄、长、看得远。占住它能俯视主层，但栏杆挡不住子弹，退路只有楼梯和跳下去。</td></tr><tr><td>主层</td><td>0 米</td><td>约 15810 ㎡</td><td>九个分区排成九宫格。掩体最多，灯最多，绝大部分搜刮发生在这里。</td></tr><tr><td>下层：根渠</td><td>−6 米</td><td>约 7620 ㎡</td><td>一整张地下暗网，连着所有分区。最暗、最窄、巢穴最密，也是阖目时唯二的出口所在。</td></tr></table>
+<p>九宫格的排法有讲究：<b>正中是瞳井</b>，一口 34 米高的竖井，井顶就是那只会开合的巨眼；<b>东南西北四个大区</b>各有一个鲜明的战斗性格；<b>四个角区</b>两两成对——西北和东南是"高角"，各有一座通向天光梯的塔；东北和西南是"低角"，没有上层，但脚下就是暗渠闸。于是白天的出口在一条对角线上，夜里的出口在另一条对角线上，巨眼每开合一次，全图的人流方向就要转九十度。</p>
+<figure><img src="图/d_section.svg" alt="稿 A：东西向剖面。巨眼的光从竖井直落到烛芯台；各区天窗把光漏到主层地面；根渠在所有分区脚下连成一片。" loading="lazy"><figcaption>稿 A：东西向剖面。巨眼的光从竖井直落到烛芯台；各区天窗把光漏到主层地面；根渠在所有分区脚下连成一片。</figcaption></figure>
+<figure><img src="图/d_graph.svg" alt="稿 B：分区连接图。任何一个分区都至少有四条主层通路；有上层的分区还有空中通路；每个分区都有办法下到根渠。" loading="lazy"><figcaption>稿 B：分区连接图。任何一个分区都至少有四条主层通路；有上层的分区还有空中通路；每个分区都有办法下到根渠。</figcaption></figure>
+<div class="g2"><figure><img src="图/s_c_open.jpg" alt="睁目：天光把瞳井照成暖白色。" loading="lazy"><figcaption>睁目：天光把瞳井照成暖白色。</figcaption></figure><figure><img src="图/s_c_closed.jpg" alt="阖目：同一个机位，只剩人造灯。" loading="lazy"><figcaption>阖目：同一个机位，只剩人造灯。</figcaption></figure></div>
+<p>全图的规模：4870 个建筑构件（其中 2094 个参与碰撞，其余是栏杆、梁、门套、天花这类只管好看的细件）、229 盏灯（其中 49 盏是打不灭也拉不掉的应急灯）、127 处烬、29 个巢穴、32 个灯座、10 台灯闸、17 处天窗、20 个补给箱、12 个药柜、8 个出生点、5 个撤离点、1 座金库。三层之间全部连通，已用程序逐格检查过没有走不到的孤岛。</p>
+<h2 id="s3">三 · 三张俯视图</h2>
+
+<p>三张图是同一比例、同一朝向（上北），左下角有 20 米比例尺。它们直接由关卡数据画出来，和游戏里按 Tab 看到的地图是同一份底稿。</p>
+<div class="lg">
+<div><i style="border:2px solid #4ade80;border-radius:50%;color:#4ade80">1</i>出生点（编号 1–8）</div>
+<div><i style="color:#a855f7;font-size:18px">▲</i>巢穴（蚀从这里出来）</div>
+<div><i style="color:#38bdf8;font-size:16px">◆</i>灯座（可插照明弹）</div>
+<div><i style="border:1px solid #4ade80;color:#4ade80">闸</i>灯闸（一区一台）</div>
+<div><i style="border:1px dashed #f5e6a8"></i>天窗在地面的光斑</div>
+<div><i style="border:2px solid #f472b6;background:#f472b633"></i>坠口（只下不上）；粉色短线是可以跳下去的边沿</div>
+<div><i><span style="display:inline-block;width:18px;height:12px;background:repeating-linear-gradient(90deg,#d6a23c 0 2px,transparent 2px 4px)"></span></i>楼梯</div>
+<div><i style="color:#ef6a6a;font-size:18px">+</i>药柜　<span style="display:inline-block;width:9px;height:9px;background:#ccc;margin:0 6px 0 10px"></span>补给箱</div>
+<div><i><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b"></span></i>各色圆点：各类烬</div>
+</div>
+<figure><img src="图/map_L1.png" alt="主层（0 米）。九宫格一目了然：正中瞳井，四边四个大区，四角四个角区。金色圆环是常开的烛芯直升。" loading="lazy"><figcaption>主层（0 米）。九宫格一目了然：正中瞳井，四边四个大区，四角四个角区。金色圆环是常开的烛芯直升。</figcaption></figure>
+<div class="g2"><figure><img src="图/map_L2.png" alt="上层（+5 米）。回廊、屋顶、夹层和塔。寒塔与昙圃塔顶的圆环是天光梯。" loading="lazy"><figcaption>上层（+5 米）。回廊、屋顶、夹层和塔。寒塔与昙圃塔顶的圆环是天光梯。</figcaption></figure><figure><img src="图/map_L0.png" alt="下层 · 根渠（−6 米）。井底、内外两环、四条辐道、四座窖室；东北和西南角的圆环是暗渠闸。" loading="lazy"><figcaption>下层 · 根渠（−6 米）。井底、内外两环、四条辐道、四座窖室；东北和西南角的圆环是暗渠闸。</figcaption></figure></div>
+<h2 id="s4">四 · 十个分区</h2>
+
+<p>每张卡片先说这个区"是干什么用的"，再说人打人和人打怪时各自怎么读它。数据条里的"视线"是站在主层随机位置能看出去的距离的中位数——数字越小越贴脸，越大越适合架枪。</p>
+<h3>中心</h3>
+<div class="zone"><div class="zh"><b>瞳井</b><span>THE PUPIL · 枢纽 · 高风险高回报</span></div><div class="zb"><img src="图/g_center.jpg" alt="瞳井" loading="lazy"><div class="zt"><p>48 米见方、34 米高的竖井。地面正中挖空成一口 22 米见方的井，<b>烛芯台</b>是悬在井口正中的孤岛，只有东西两座 3 米宽的桥能走上去；井沿是 1 米高的矮墙，南北各留一个缺口——那是"坠口"，可以直接跳到根渠的井底。</p><p>5 米高处有一圈<b>上环回廊</b>，南北各伸出一截跳台探向井心（每截跳台尽头凝着一块日烬），四面各有一座廊桥通向四个大区的上层。地面有八组掩体绕井排成一圈。</p><p><b>人打人</b>：全图最值钱的单件（烛芯，130）和唯一常开的撤离点都在台上，而台子在天光正中、四面受敌。回廊上的人看得见台上的一切，但自己也被对面回廊看着。<b>人打怪</b>：这里没有巢穴，睁目时天光把蚀挡在外面，是白天的安全屋；阖目后四门洞开，它变成四个方向的怪物汇合点。</p><div class="kv"><span><i>范围</i>48 × 48 米</span><span><i>可走</i>主层 1491 / 上层 858 ㎡</span><span><i>视线</i>15.6 米（上层 21.5）</span><span><i>灯</i>13</span><span><i>巢穴</i>0</span><span><i>烬</i>276 / 7 处</span><span><i>灯闸</i>西南角地面</span><span><i>上下</i>上行楼梯 2、下行楼梯 2、坠口 2</span></div></div></div></div>
+<h3>四个大区</h3>
+<div class="zone"><div class="zh"><b>长明炉</b><span>EVERBURN FOUNDRY · 北 · 中距离 · 立体交叉火力</span></div><div class="zb"><img src="图/s_foundry.jpg" alt="长明炉" loading="lazy"><div class="zt"><p>正中一座永不熄灭的熔炉，炉火是全区的主光源——拉掉灯闸也灭不了它，所以这个区永远有一面是亮的。炉腰一圈走道（+5 米）由南北两座廊桥接到瞳井回廊和北端的<b>炉控室</b>；东、西、北三面还有夹层。</p><p>地面西侧是三台锻压机（高掩体），东侧是一片锭架（矮掩体阵），南侧门内是浇注场。一条传送带穿过货运门直通铁驿。<b>坩埚余烬</b>（70）就摆在炉腰走道的南侧——全区每个角落都看得见的位置。</p><p><b>人打人</b>：上下两层互相看得见，典型的中距离对枪场；灯闸在楼上的炉控室，想让全区变暗得先暴露在走道上。<b>人打怪</b>：两个巢穴一北一南，炉火形成一块天然亮区，背靠炉子打是最省子弹的站位。</p><div class="kv"><span><i>范围</i>48 × 54 米</span><span><i>可走</i>主层 1943 / 上层 639 ㎡</span><span><i>视线</i>10.5 米（上层 11.5）</span><span><i>灯</i>18</span><span><i>巢穴</i>2</span><span><i>天窗</i>2</span><span><i>烬</i>326 / 11 处</span><span><i>灯闸</i>上层炉控室</span><span><i>坠口</i>东北角渣道</span></div></div></div></div>
+<div class="zone"><div class="zh"><b>不夜集</b><span>NIGHTLESS BAZAAR · 东 · 近距离 · 巷战与屋顶</span></div><div class="zb"><img src="图/s_bazaar.jpg" alt="不夜集" loading="lazy"><div class="zt"><p>一座地下夜市：八间铺子加一座三面敞开的<b>戏台</b>，围着中央的<b>灯树广场</b>。铺子之间是挂满灯笼串的窄巷，铺内有柜台和货架。这是全图灯最多的区（36 盏），也因此是拉闸前后反差最大的区。</p><p>铺子的屋顶连成第二层：屋顶之间靠跳板相接，中间一条廊道通回瞳井。屋顶有女儿墙可以蹲，但往下打的同时，自己在灯笼光里是个剪影。</p><p><b>人打人</b>：主层视线中位数只有 6.1 米，拐角就是脸；屋顶却能看出去 21 米。经典的"巷里的人怕屋顶，屋顶的人怕巷里钻上来"。<b>人打怪</b>：三个巢穴藏在铺子里，灯一灭，每间铺子都可能钻出东西；广场上的天窗光斑是白天的集合点。</p><div class="kv"><span><i>范围</i>54 × 48 米</span><span><i>可走</i>主层 1975 / 上层 1121 ㎡</span><span><i>视线</i>6.1 米（屋顶 21.2）</span><span><i>灯</i>36</span><span><i>巢穴</i>3</span><span><i>天窗</i>4</span><span><i>烬</i>336 / 13 处</span><span><i>灯闸</i>灯闸所（主层）</span><span><i>坠口</i>广场枯井</span></div></div></div></div>
+<div class="zone"><div class="zh"><b>镜池</b><span>MIRROR CISTERN · 南 · 远距离 · 柱林与水面</span></div><div class="zb"><img src="图/s_cistern.jpg" alt="镜池" loading="lazy"><div class="zt"><p>一座巨大的蓄水池：四周是走道，中间是比走道低近一米的浅水池，十字形的堤把水面分成四块，交点是<b>泵岛</b>（灯闸在岛上）。十六根巨柱立在水里，是这个区唯一可靠的掩体；水里还有几处残骸。</p><p>泵岛上方盖着一层阀台（+5 米），一道脊桥向北接瞳井回廊、向南通到<b>南闸廊</b>——横贯全区南端的一条高廊，是全图最好的远射位。东侧另有一条高廊通往昙圃。</p><p><b>人打人</b>：开阔、水面反光、柱子成排，是灯芯弩和卡宾的主场；但人在水里速度打八折、脚步声传出去的距离是平时的一倍半，从柱子到柱子的每一步都是赌。三块日烬都在天窗下的水里。<b>人打怪</b>：蚀在水里不减速，而你会；堤和走道是"高速路"，离开它就要付代价。</p><div class="kv"><span><i>范围</i>48 × 54 米</span><span><i>可走</i>主层 2178 / 上层 475 ㎡</span><span><i>视线</i>12.6 米（上层 15.2）</span><span><i>灯</i>16</span><span><i>巢穴</i>2</span><span><i>天窗</i>3</span><span><i>烬</i>340 / 12 处</span><span><i>灯闸</i>泵岛（主层）</span><span><i>坠口</i>东南角泄水口</span></div></div></div></div>
+<div class="zone"><div class="zh"><b>万卷窟</b><span>THE ARCHIVE · 西 · 长巷对枪 · 金库</span></div><div class="zb"><img src="图/s_archive.jpg" alt="万卷窟" loading="lazy"><div class="zt"><p>八排五米高的书架把整个区切成一条条长巷，主层视线中位数只有 4.6 米，是全图最闷的地方；只有两道细长的天窗光带沿中轴落下来。书架顶上铺着栈道，中间一道脊桥，西端是<b>阅览廊</b>和一间带玻璃窗的办公室。</p><p>正中是<b>金库</b>：里面两只烬匣（合计 120）。卷帘门的开关和灯闸都在楼上办公室里，拉一次只开 75 秒；北墙另有一条只能蹲着钻的通风道；金库地板上还有一个坠口，直通根渠的藏经窖。</p><p><b>人打人</b>：开金库是一件"全区都知道"的事——卷帘门有声音、开关在最西端、门在正中。开门的人、蹲通风道的人、等在坠口下面的人，是三种不同的赌法。<b>人打怪</b>：三个巢穴加上没有日烬，这个区几乎只在夜里才有的赚；长巷里被蚀堵住两头是最常见的死法，上栈道是解法。</p><div class="kv"><span><i>范围</i>54 × 48 米</span><span><i>可走</i>主层 1635 / 上层 1129 ㎡</span><span><i>视线</i>4.6 米（栈道 18.1）</span><span><i>灯</i>26</span><span><i>巢穴</i>3</span><span><i>天窗</i>2</span><span><i>烬</i>382 / 14 处</span><span><i>灯闸</i>上层办公室</span><span><i>坠口</i>金库内</span></div></div></div></div>
+<h3>四个角区</h3>
+<div class="zone"><div class="zh"><b>寒塔</b><span>COLD STACK · 西北 · 高角 · 天光梯 · 甲</span></div><div class="zb"><img src="图/s_stack.jpg" alt="寒塔" loading="lazy"><div class="zt"><p>一座冷却塔立在正中，塔顶整个就是一扇 18 米见方的天窗，塔底是巨扇格栅。塔内 5 米高处有一圈环台，一道小桥伸到塔心——<b>天光梯 · 甲</b>就在桥头。塔外有露台，分别接到长明炉的夹层和万卷窟的阅览廊。</p><p><b>人打人</b>：全图最穷的区（烬总值 170），没人为了搜刮来这里——来的人都是要走的。所以这里的战斗几乎全是"堵梯子"和"抢梯子"；塔内的环台是一整圈，守的人和攻的人只能互相绕。<b>人打怪</b>：塔内睁目时满是天光，是整张图最安全的五秒；这里只有一个巢穴，白天很清静；但一阖目梯子就收起，留在这里没有意义，必须离开。</p><div class="kv"><span><i>范围</i>46 × 46 米</span><span><i>可走</i>主层 1738 / 上层 469 ㎡</span><span><i>视线</i>8.7 米（塔上 9.8）</span><span><i>灯</i>12</span><span><i>巢穴</i>1</span><span><i>天窗</i>1（塔顶）</span><span><i>烬</i>170 / 8 处</span><span><i>撤离</i>天光梯 · 甲</span><span><i>下行</i>楼梯 1</span></div></div></div></div>
+<div class="zone"><div class="zh"><b>铁驿</b><span>IRON DEPOT · 东北 · 低角 · 集装箱跑酷</span></div><div class="zb"><img src="图/s_depot.jpg" alt="铁驿" loading="lazy"><div class="zt"><p>货运站：从长明炉过来的传送带在这里接上轨道和矿车，四周是高低错落的集装箱阵，角上一间调度室（灯闸）。没有正式的上层，但箱顶可以翻上去，形成一张不在地图上的"半层"。</p><p><b>人打人</b>：补给最足的区——三个补给箱（别处一般两个）。箱阵里视线忽长忽短，翻箱顶是这里特有的打法。它的楼梯下去不远就是<b>暗渠闸 · 甲</b>，所以阖目前后，这里是往地下走的人流入口。<b>人打怪</b>：两个巢穴，两块天窗光斑各占一头，白天可以在两块光斑之间跳着搜。</p><div class="kv"><span><i>范围</i>46 × 46 米</span><span><i>可走</i>主层 1551 ㎡</span><span><i>视线</i>8.3 米</span><span><i>灯</i>12</span><span><i>巢穴</i>2</span><span><i>天窗</i>2</span><span><i>烬</i>250 / 11 处</span><span><i>补给箱</i>3</span><span><i>下行</i>楼梯 1（近暗渠闸甲）</span></div></div></div></div>
+<div class="zone"><div class="zh"><b>昙圃</b><span>NIGHTBLOOM GARDEN · 东南 · 高角 · 天光梯 · 乙</span></div><div class="zb"><img src="图/s_garden.jpg" alt="昙圃" loading="lazy"><div class="zt"><p>一座玻璃花房立在正中，四周是花床、发光的菌树和一片玻璃隔成的迷阵。玻璃<b>看得穿、打不穿</b>——你能看见对面的人，但得绕过去才能开枪。花房顶上是天窗，<b>天光梯 · 乙</b>在花房二层；外面一道楼梯和两条连廊分别通往不夜集的屋顶和镜池的东廊。</p><p>这个区有全图最多的夜昙（6 朵），所以它是一个故意自相矛盾的地方：<b>花只在暗里开，梯子只在亮时放</b>。想两头都要，就得在阖目时来采、熬到睁目再走，或者自己拉闸造一段黑。</p><p><b>人打人</b>：玻璃让"情报"和"火力"脱钩——看见不等于打得到，绕路的几秒钟就是全部博弈。<b>人打怪</b>：两个巢穴都在外围，花房里白天是天光安全岛；夜里采花时手提灯会让花合拢，只能摸黑。</p><div class="kv"><span><i>范围</i>46 × 46 米</span><span><i>可走</i>主层 1634 / 上层 291 ㎡</span><span><i>视线</i>15.9 米（塔上 25.5）</span><span><i>灯</i>25</span><span><i>巢穴</i>2</span><span><i>天窗</i>1（花房顶）</span><span><i>烬</i>368 / 12 处</span><span><i>撤离</i>天光梯 · 乙</span><span><i>下行</i>楼梯 1</span></div></div></div></div>
+<div class="zone"><div class="zh"><b>泵房</b><span>PUMP HOUSE · 西南 · 低角 · 壕沟暗线</span></div><div class="zb"><img src="图/s_pump.jpg" alt="泵房" loading="lazy"><div class="zt"><p>储罐、泵机和满地的矮管。一条<b>壕沟</b>纵贯全区，两端有台阶下去，沟上架着几座拱桥——桥面略高，桥下可以直立通过。沟底比地面低一米多，蹲在里面，地面上的人看不到你。角上是泵控棚（灯闸）。</p><p><b>人打人</b>：壕沟是一条贯穿全区的暗线，适合背着重货的人悄悄过境；但沟里有一个巢穴，而且两头的台阶都是伏击点。楼梯下去就是<b>暗渠闸 · 乙</b>。<b>人打怪</b>：矮管只挡得住蹲着的人；两块小天窗光斑是白天仅有的喘息处。</p><div class="kv"><span><i>范围</i>46 × 46 米</span><span><i>可走</i>主层 1668 ㎡</span><span><i>视线</i>9.2 米</span><span><i>灯</i>12</span><span><i>巢穴</i>2（一个在沟里）</span><span><i>天窗</i>2</span><span><i>烬</i>280 / 11 处</span><span><i>灯闸</i>泵控棚</span><span><i>下行</i>楼梯 1（近暗渠闸乙）</span></div></div></div></div>
+<h3>地下</h3>
+<div class="zone"><div class="zh"><b>根渠</b><span>THE ROOTS · 地下暗网 · 蚀的老巢</span></div><div class="zb"><img src="图/s_roots.jpg" alt="根渠" loading="lazy"><div class="zt"><p>一张铺满全图脚下的渠网：正中是<b>井底</b>（烛泪池，抬头能看见烛芯台的底），向外依次是内环渠、四条辐道、四座<b>窖室</b>和外环渠，四角各有一座梯厅通回地面。四座窖室各在一个大区的正下方——熔渣窖、枯井窖、泄水窖、藏经窖——每座窖里都有一个大巢，巨蚀只住在这里。</p><p>渠道沿途是壁龛、小巢和死胡同。照明只有稀疏的红色应急灯和菌光，根渠自己的灯闸在内环渠北侧。两座<b>暗渠闸</b>在东北和西南的尽头，只在阖目时开。</p><p>这里的烬占全图四分之一强（968），而且密度不低——但 12 个巢穴也在这里。<b>人打人</b>：通道窄、岔路多、回声大，叩壁在这里最好用也最危险；从坠口跳下来的人会带着约一成的落地伤和一声巨响。<b>人打怪</b>：根渠是"值不值得下去"这道题本身。阖目时出口开了，怪也醒了。</p><div class="kv"><span><i>可走</i>7623 ㎡</span><span><i>视线</i>6.2 米</span><span><i>灯</i>59（多为应急灯）</span><span><i>巢穴</i>12（含 4 个大巢）</span><span><i>烬</i>968 / 28 处</span><span><i>药柜</i>2</span><span><i>撤离</i>暗渠闸 甲 / 乙</span><span><i>入口</i>楼梯 6、坠口 6</span></div></div></div></div>
+
+<h2 id="s5">五 · 动线与上下连接</h2>
+
+<p>连接的原则只有一句：<b>进任何一个地方都至少有两条路，其中一条比另一条快、但更亮或更吵。</b></p>
+<table><tr><th style="width:210px">连接</th><th style="width:90px">数量</th><th>细节</th><th>给玩家的选择</th></tr><tr><td>瞳井 ↔ 四个大区（主层）</td><td>各 2</td><td>正中一道带中柱的大门，旁边再开一道 2.4 米的窄门。</td><td>大门快，但正对天光和对面的大门；窄门偏在角上，贴墙进出。</td></tr><tr><td>大区 ↔ 角区（主层）</td><td>各 2</td><td>一宽一窄两道门，位置一近一远。</td><td>角区因此各有 4 道门，不可能被一个人堵死。</td></tr><tr><td>瞳井回廊 ↔ 四个大区上层</td><td>各 1</td><td>从回廊四边伸出的廊桥，接到炉腰走道、集市屋顶、镜池脊桥、书库脊桥。</td><td>上层可以不落地横穿全图的十字，但廊桥窄、无掩体。</td></tr><tr><td>高角 ↔ 相邻大区上层</td><td>各 1</td><td>寒塔露台接长明炉夹层和万卷窟阅览廊；昙圃连廊接不夜集屋顶和镜池东廊。</td><td>去天光梯可以全程走上层，不必穿过角区的地面。</td></tr><tr><td>主层 ↔ 上层</td><td>14 部楼梯</td><td>瞳井 2、长明炉 2、不夜集 2、镜池 3、万卷窟 2、寒塔 2、昙圃 1。</td><td>此外贴近矮墙、箱子、栏杆可以翻越（最高约 2.5 米），从上层跳下主层只掉一点血。</td></tr><tr><td>主层 ↔ 根渠（双向）</td><td>6 部楼梯</td><td>瞳井西北、东南各一；四个角区各一。</td><td>楼梯安静、安全，但位置固定，容易被预判。</td></tr><tr><td>主层 → 根渠（单向）</td><td>6 处坠口</td><td>瞳井井沿南北；长明炉渣道、不夜集枯井、镜池泄水口、万卷窟金库。</td><td>不到一秒到底，代价是约一成生命和一声 20 米的落地响，而且上不来。</td></tr></table>
+<p>把这些连起来看，全图有三个互相嵌套的环：<b>主层外环</b>（沿八个外圈分区绕一周，不经过瞳井）、<b>上层十字</b>（以瞳井回廊为中心的空中通路）和<b>根渠双环</b>（地下的内环和外环）。三个环之间靠楼梯和坠口换乘。被追的人永远可以"换一层"，追的人永远要猜他换去了哪一层——这是这张图在人打人时不会沦为蹲点的根本原因。</p>
+<div class="card c"><b>坠口是给胆子大的人的捷径。</b>四个大区的坠口各自落在正下方的窖室里——而每座窖室都有一个大巢。金库里的那个坠口尤其有意思：卷帘门 75 秒后会落下，被关在里面的人只有两条路，蹲着钻通风道，或者跳下去面对藏经窖。</div>
+<h2 id="s6">六 · 视线与交战距离</h2>
+
+<p>三把枪各有一段"舒服的距离"：熄灯铳 6 米内满伤害，到 24 米只剩两成；栓雀的伤害从 22 米开始衰减，到 60 米降到五成半；灯芯弩能打到 120 米。关卡要做的是让每一段距离都有明确的主场，并且主场之间挨得足够近，逼人换枪。</p>
+<table><tr><th>分区</th><th class="n">主层 · 中位数</th><th class="n">主层 · 较长（九成以内）</th><th class="n">上层 · 中位数</th><th class="n">上层 · 较长</th><th>读法</th></tr><tr><td><b>瞳井</b></td><td class="n">15.6 米</td><td class="n">44.1 米</td><td class="n hi">21.5 米</td><td class="n">44.4 米</td><td>开阔；大门连线是全图最长的枪线</td></tr><tr><td><b>长明炉</b></td><td class="n">10.5 米</td><td class="n">32.2 米</td><td class="n">11.5 米</td><td class="n">32.4 米</td><td>上下一致的中距离</td></tr><tr><td><b>不夜集</b></td><td class="n hi">6.1 米</td><td class="n">22.4 米</td><td class="n hi">21.2 米</td><td class="n">47.9 米</td><td>地面贴脸、屋顶看远，反差最大</td></tr><tr><td><b>镜池</b></td><td class="n">12.6 米</td><td class="n">33.9 米</td><td class="n">15.2 米</td><td class="n">42.0 米</td><td>柱林压低了中位数，但堤上和高廊能看很远</td></tr><tr><td><b>万卷窟</b></td><td class="n hi">4.6 米</td><td class="n">18.1 米</td><td class="n hi">18.1 米</td><td class="n">41.2 米</td><td>全图最闷的地面，栈道却能俯瞰长巷</td></tr><tr><td><b>寒塔</b></td><td class="n">8.7 米</td><td class="n">25.6 米</td><td class="n">9.8 米</td><td class="n">19.0 米</td><td>塔身挡住一切，只能绕着塔打</td></tr><tr><td><b>铁驿</b></td><td class="n">8.3 米</td><td class="n">27.1 米</td><td class="n lo">—</td><td class="n lo">—</td><td>箱阵里忽长忽短，没有上层</td></tr><tr><td><b>昙圃</b></td><td class="n">15.9 米</td><td class="n">40.8 米</td><td class="n hi">25.5 米</td><td class="n">37.0 米</td><td>开阔，但常常隔着玻璃</td></tr><tr><td><b>泵房</b></td><td class="n">9.2 米</td><td class="n">29.7 米</td><td class="n lo">—</td><td class="n lo">—</td><td>储罐之间中近距离，没有上层</td></tr><tr><td><b>根渠</b></td><td class="n hi">6.2 米</td><td class="n">21.0 米</td><td class="n lo">—</td><td class="n lo">—</td><td>窄渠贴脸，直渠偶有长线</td></tr></table>
+<p>从表里能读出三条设计意图：</p>
+<ul>
+<li><b>两个"上下反差"最大的区放在东西两侧。</b>不夜集（6.1 对 21.2）和万卷窟（4.6 对 18.1）：地面是散铳的天下，屋顶和栈道是弩的天下。谁占了上层，谁就把地面的人压回巷子里；但上层面积只有主层的六成上下，没有多少地方可躲。</li>
+<li><b>南北两个区上下一致。</b>长明炉和镜池不靠高低差制造优势，而靠掩体类型：一个是机器和锭架，一个是柱子和水。它们是最"公平"的对枪场。</li>
+<li><b>瞳井的远视线是故意的。</b>中位数 15.6 米，但有一成的站位能看出去 44 米以上，最长近百米——穿过大门可以一眼看进对面的大区。站在大门连线上的人，等于站在全图最长的枪线上。</li>
+</ul>
+<p>昙圃是个特例：它的视线很长（15.9 米），但花房和迷阵的隔断都是玻璃——很多时候看得见、打不着。视线在这里先提供情报，火力要绕路才到。</p>
+<div class="g3"><figure><img src="图/g_ads.jpg" alt="栓雀机瞄：中距离的主力。" loading="lazy"><figcaption>栓雀机瞄：中距离的主力。</figcaption></figure><figure><img src="图/g_w2.jpg" alt="熄灯铳：巷子和书架间的答案。" loading="lazy"><figcaption>熄灯铳：巷子和书架间的答案。</figcaption></figure><figure><img src="图/g_w3.jpg" alt="灯芯弩：给上层和长廊准备的。" loading="lazy"><figcaption>灯芯弩：给上层和长廊准备的。</figcaption></figure></div>
+<h2 id="s7">七 · 战利品与风险梯度</h2>
+
+<p>全图烬的总价值约 3700，而一个背囊只装 12 格、背到 260 就把"负光"顶到上限。所以关卡不需要让人"搜不完"，而要让人<b>明确知道好东西在哪、并且知道去拿要付什么</b>。</p>
+<table><tr><th>分区</th><th class="n">烬总值</th><th class="n">件数</th><th class="n">每百平米</th><th class="n">巢穴</th><th>值钱的是什么</th><th>代价</th></tr><tr><td><b>瞳井</b></td><td class="n">276</td><td class="n">7</td><td class="n">11.7</td><td class="n">0</td><td>烛芯 1、日烬 2</td><td>全图最亮、四面受敌；拔烛芯即永夜。</td></tr><tr><td><b>长明炉</b></td><td class="n">326</td><td class="n">11</td><td class="n">12.6</td><td class="n">2</td><td>坩埚 1、烬匣 1、日烬 2</td><td>坩埚在炉腰走道上，全区可见。</td></tr><tr><td><b>不夜集</b></td><td class="n">336</td><td class="n">13</td><td class="n">10.9</td><td class="n">3</td><td>烬匣 1、夜昙 2、日烬 1</td><td>件数多而散，要一间间铺子搜。</td></tr><tr><td><b>镜池</b></td><td class="n">340</td><td class="n">12</td><td class="n">12.8</td><td class="n">2</td><td>日烬 3、夜昙 1、烬匣 1</td><td>好东西在水里，下水就慢、就响。</td></tr><tr><td><b>万卷窟</b></td><td class="n hi">382</td><td class="n">14</td><td class="n">13.8</td><td class="n">3</td><td>烬匣 2（金库）、夜昙 3</td><td>没有日烬：白天穷，夜里富；金库要拉开关。</td></tr><tr><td><b>寒塔</b></td><td class="n lo">170</td><td class="n">8</td><td class="n lo">7.7</td><td class="n">1</td><td>日烬 1、夜昙 1</td><td>最穷——它卖的是出口，不是货。</td></tr><tr><td><b>铁驿</b></td><td class="n">250</td><td class="n">11</td><td class="n hi">16.1</td><td class="n">2</td><td>日烬 2、夜昙 1</td><td>货一般，但补给箱最多（3 个）。</td></tr><tr><td><b>昙圃</b></td><td class="n hi">368</td><td class="n">12</td><td class="n hi">19.1</td><td class="n">2</td><td>夜昙 6、日烬 1</td><td>花要等黑，梯子要等亮。</td></tr><tr><td><b>泵房</b></td><td class="n">280</td><td class="n">11</td><td class="n hi">16.8</td><td class="n">2</td><td>夜昙 2、日烬 2</td><td>昼夜均衡的小富区，离暗渠闸乙最近。</td></tr><tr><td><b>根渠</b></td><td class="n hi">968</td><td class="n">28</td><td class="n">12.7</td><td class="n">12</td><td>烬脉 10、夜昙 10、烬匣 4</td><td>12 个巢穴，巨蚀只在这里。</td></tr></table>
+<p>几条刻意做出来的梯度：</p>
+<ul>
+<li><b>单件价值向中心和高处集中。</b>烛芯（130）在井口正中；坩埚余烬（70）在长明炉 5 米高的走道上；金库的两只烬匣（合 120）在万卷窟正中。三样东西都在"所有人都知道、所有人都看得见"的位置。</li>
+<li><b>总量向地下集中。</b>根渠一层就占了全图四分之一强，而且以烬脉和夜昙为主——不需要等、不需要开关，只需要你敢下去。</li>
+<li><b>昼夜把分区分成两类。</b>日烬只在睁目时的天窗下凝结，夜昙只在暗处开。镜池（日烬 3）、铁驿（日烬 2）是"白天区"；昙圃（夜昙 6）、万卷窟（夜昙 3、没有日烬）是"夜里区"。同一个出生点，赶上睁目和赶上阖目，最优路线不一样。</li>
+<li><b>角区密度高、总量低。</b>铁驿、昙圃、泵房每百平米的价值是全图最高的一档（16–19），因为它们面积小；适合"进门搜一圈就走"的短线。寒塔是唯一的例外，它被故意做穷，免得"出生在出口旁边"变成白捡。</li>
+<li><b>补给也是战利品。</b>20 个补给箱、12 个药柜每个一局只能用一次。瞳井只有 1 个补给箱，铁驿有 3 个——想在中心打持久战，子弹得从别处带来。</li>
+</ul>
+<div class="g3"><figure><img src="图/g_wick.jpg" alt="烛芯：130 烬，拔走即永夜。" loading="lazy"><figcaption>烛芯：130 烬，拔走即永夜。</figcaption></figure><figure><img src="图/g_vault.jpg" alt="金库：卷帘门只开 75 秒。" loading="lazy"><figcaption>金库：卷帘门只开 75 秒。</figcaption></figure><figure><img src="图/g_bloom.jpg" alt="夜昙：只在足够暗的地方绽放。" loading="lazy"><figcaption>夜昙：只在足够暗的地方绽放。</figcaption></figure></div>
+<h2 id="s8">八 · 出生点与撤离点的公平性</h2>
+
+<p>八个出生点全部在外圈：四个大区的外墙边各一个，四个角区各一个。每局随机抽取——争光模式下你和四名拾光人各占一个，后来补位的拾光人从离所有人最远的那个下井。出生点 17 米内的巢穴开局不刷怪。</p>
+<h3>出生点之间：多久会遇到人</h3>
+<p>下表是任意两个出生点之间沿最短路线奔跑的秒数。</p>
+<table><tr><th></th><th class="n">①</th><th class="n">②</th><th class="n">③</th><th class="n">④</th><th class="n">⑤</th><th class="n">⑥</th><th class="n">⑦</th><th class="n">⑧</th></tr><tr><td><b>① 长明炉</b></td><td class="n lo">·</td><td class="n">22.2</td><td class="n">31.2</td><td class="n">20.1</td><td class="n hi">12.8</td><td class="n">16.4</td><td class="n">33.4</td><td class="n">25.9</td></tr><tr><td><b>② 不夜集</b></td><td class="n">22.2</td><td class="n lo">·</td><td class="n">27.9</td><td class="n">29.6</td><td class="n">29.6</td><td class="n hi">12.8</td><td class="n">17.8</td><td class="n">30.4</td></tr><tr><td><b>③ 镜池</b></td><td class="n">31.2</td><td class="n">27.8</td><td class="n lo">·</td><td class="n">22.6</td><td class="n">29.2</td><td class="n">34.1</td><td class="n">16.7</td><td class="n">15.8</td></tr><tr><td><b>④ 万卷窟</b></td><td class="n">20.1</td><td class="n">29.6</td><td class="n">22.6</td><td class="n lo">·</td><td class="n hi">12.8</td><td class="n">31.5</td><td class="n">32.5</td><td class="n hi">11.5</td></tr><tr><td><b>⑤ 寒塔</b></td><td class="n hi">12.8</td><td class="n">29.6</td><td class="n">29.2</td><td class="n hi">12.8</td><td class="n lo">·</td><td class="n">26.5</td><td class="n">36.8</td><td class="n">20.4</td></tr><tr><td><b>⑥ 铁驿</b></td><td class="n">16.4</td><td class="n hi">12.8</td><td class="n">34.1</td><td class="n">31.5</td><td class="n">26.5</td><td class="n lo">·</td><td class="n">27.1</td><td class="n">34.5</td></tr><tr><td><b>⑦ 昙圃</b></td><td class="n">33.4</td><td class="n">17.8</td><td class="n">16.7</td><td class="n">32.5</td><td class="n">36.8</td><td class="n">27.1</td><td class="n lo">·</td><td class="n">28.6</td></tr><tr><td><b>⑧ 泵房</b></td><td class="n">25.9</td><td class="n">30.4</td><td class="n">15.9</td><td class="n hi">11.5</td><td class="n">20.4</td><td class="n">34.5</td><td class="n">28.6</td><td class="n lo">·</td></tr></table>
+<p>最近的一对是万卷窟与泵房（11.5 秒），最远的是寒塔与昙圃（36.8 秒）；相邻的出生点在 12–18 秒，隔着瞳井相对的在 30 秒上下或更久。也就是说，即使两个人一落地就迎面对冲，最快也要将近 6 秒才碰面；正常情况下 10 秒左右会听到邻区的动静——足够捡第一块烬，不够发呆。</p>
+<h3>出生点到关键位置：谁离什么近</h3>
+<table><tr><th>出生点</th><th class="n">烛芯台</th><th class="n">坩埚</th><th class="n">灯树</th><th class="n">泵岛</th><th class="n">金库门</th><th class="n">天光梯甲</th><th class="n">天光梯乙</th><th class="n">暗渠闸甲</th><th class="n">暗渠闸乙</th><th class="n">井底</th></tr><tr><td><b>① 长明炉</b></td><td class="n hi">17.3</td><td class="n">22.2</td><td class="n">21.1</td><td class="n">26.7</td><td class="n">17.4</td><td class="n">15.0</td><td class="n">29.9</td><td class="n">24.4</td><td class="n lo">34.6</td><td class="n">24.2</td></tr><tr><td><b>② 不夜集</b></td><td class="n hi">16.0</td><td class="n">25.7</td><td class="n hi">7.4</td><td class="n">22.5</td><td class="n">25.4</td><td class="n">27.9</td><td class="n">15.7</td><td class="n">15.1</td><td class="n lo">39.1</td><td class="n">21.8</td></tr><tr><td><b>③ 镜池</b></td><td class="n hi">18.9</td><td class="n">28.9</td><td class="n">21.2</td><td class="n hi">5.3</td><td class="n">17.7</td><td class="n">27.6</td><td class="n">15.6</td><td class="n lo">37.6</td><td class="n">23.7</td><td class="n">25.4</td></tr><tr><td><b>④ 万卷窟</b></td><td class="n hi">13.9</td><td class="n">21.6</td><td class="n">22.7</td><td class="n">21.2</td><td class="n hi">6.2</td><td class="n">12.1</td><td class="n">28.9</td><td class="n lo">36.0</td><td class="n">20.2</td><td class="n">20.2</td></tr><tr><td><b>⑤ 寒塔</b></td><td class="n hi">18.1</td><td class="n">26.7</td><td class="n">25.3</td><td class="n">26.5</td><td class="n">12.0</td><td class="n hi">4.9</td><td class="n lo">33.2</td><td class="n lo">34.0</td><td class="n">29.1</td><td class="n">24.4</td></tr><tr><td><b>⑥ 铁驿</b></td><td class="n hi">19.9</td><td class="n">27.9</td><td class="n">14.7</td><td class="n">28.8</td><td class="n">27.5</td><td class="n">27.2</td><td class="n">24.0</td><td class="n">13.0</td><td class="n lo">43.2</td><td class="n">27.1</td></tr><tr><td><b>⑦ 昙圃</b></td><td class="n hi">20.6</td><td class="n">30.2</td><td class="n">14.6</td><td class="n">13.6</td><td class="n">27.8</td><td class="n lo">35.2</td><td class="n hi">6.8</td><td class="n">29.4</td><td class="n lo">33.5</td><td class="n">26.2</td></tr><tr><td><b>⑧ 泵房</b></td><td class="n hi">15.2</td><td class="n">24.3</td><td class="n">23.2</td><td class="n">15.1</td><td class="n hi">8.5</td><td class="n">19.5</td><td class="n">25.4</td><td class="n lo">38.6</td><td class="n hi">9.5</td><td class="n">23.0</td></tr></table>
+<ul>
+<li><b>到烛芯台：13.9–20.6 秒。</b>最快和最慢只差不到 7 秒，而拔烛芯要读条 4 秒、直升梯要读条 12 秒——没有谁能靠出生位置白拿中心。</li>
+<li><b>每个出生点都有一个"家门口的目标"</b>：不夜集到灯树 7.4 秒，镜池到泵岛 5.3 秒，万卷窟到金库门 6.2 秒，寒塔到天光梯甲 4.9 秒，昙圃到天光梯乙 6.8 秒，泵房到暗渠闸乙 9.5 秒，铁驿到暗渠闸甲 13 秒，长明炉到天光梯甲 15 秒。</li>
+<li><b>离出口近的，离货远。</b>寒塔出门就是天光梯，但它是最穷的区，到任何一个高价值点都要 12 秒以上；铁驿、泵房离暗渠闸近，但暗渠闸开局是锁着的（开局必为睁目，80 秒后才阖）。</li>
+</ul>
+<h3>撤离点：五个出口，三种时间</h3>
+<figure><img src="图/d_cycle.svg" alt="稿 C：巨眼的节律与撤离点的开合。白天的出口在西北—东南对角线的塔顶，夜里的出口在东北—西南对角线的地下，中央直升梯始终可用。" loading="lazy"><figcaption>稿 C：巨眼的节律与撤离点的开合。白天的出口在西北—东南对角线的塔顶，夜里的出口在东北—西南对角线的地下，中央直升梯始终可用。</figcaption></figure>
+<table><tr><th>撤离点</th><th>位置</th><th>何时开</th><th>读条</th><th>这个位置为什么难</th></tr><tr><td>天光梯 · 甲 / 乙</td><td>寒塔、昙圃塔内（上层）</td><td>仅睁目</td><td>5 秒</td><td>必须上到 5 米高、站在天窗正下方——全区最亮、最容易被看见的一点。</td></tr><tr><td>暗渠闸 · 甲 / 乙</td><td>根渠东北角、西南角</td><td>仅阖目</td><td>5 秒</td><td>在死胡同尽头；要穿过外环渠，而阖目正是蚀苏醒的时候。</td></tr><tr><td>烛芯直升</td><td>瞳井正中</td><td>始终</td><td>12 秒</td><td>每秒发出一次 46 米的噪声；四门、回廊都能看到台上。</td></tr></table>
+<p>从烛芯台出发，到两座天光梯约 18–19 秒，到两座暗渠闸约 23.5–24 秒——四个限时出口对中心几乎等距。两座暗渠闸之间相距 45 秒路程，两座天光梯之间 33 秒：<b>一旦选了一个出口，中途改主意的代价很高</b>，这逼着人在动身前就读好巨眼的倒计时。</p>
+<div class="g3"><figure><img src="图/g_sky.jpg" alt="天光梯：站在光柱里读条。" loading="lazy"><figcaption>天光梯：站在光柱里读条。</figcaption></figure><figure><img src="图/g_sluice.jpg" alt="暗渠闸：阖目才开。" loading="lazy"><figcaption>暗渠闸：阖目才开。</figcaption></figure><figure><img src="图/g_dock.jpg" alt="灯座：插上照明弹，给自己守一块亮地。" loading="lazy"><figcaption>灯座：插上照明弹，给自己守一块亮地。</figcaption></figure></div>
+<h2 id="s9">九 · 灯闸、天窗、灯座、巢穴放在哪</h2>
+
+<p>这四样东西是"光的规则"在关卡里的把手。它们的位置不是装饰，每一类都有一条摆放规矩。</p>
+<table><tr><th style="width:110px">元素</th><th style="width:90px">数量</th><th>摆放规矩</th><th>这样摆的原因</th></tr><tr><td><b>灯闸</b></td><td>10（每区 1）</td><td>从不放在门口。大区的要么在楼上尽头（长明炉炉控室、万卷窟办公室），要么在正中（镜池泵岛、不夜集灯闸所、瞳井廊柱旁）；角区的在小棚屋里（调度室、花匠棚、泵控棚）；根渠的在内环。</td><td>拉闸是改变整个区的大动作，必须先深入、先暴露。楼上的闸要爬楼，正中的闸四面受敌，棚屋里的闸进去就可能被堵门。</td></tr><tr><td><b>天窗</b></td><td>17</td><td>瞳井是巨眼本身（光斑半径约 16 米）；寒塔和昙圃各一整块 18 米见方的塔顶；其余各区 2–4 块小光斑。万卷窟的是两道 30 米长的细光带，正好夹着金库；镜池的三块都落在水里。</td><td>睁目时光斑是蚀不敢进的安全岛，也是日烬凝结的地方。光斑之间的距离决定了白天"跳岛"的节奏；把光斑放在水里、放在金库两侧，是为了让安全的地方同时也是显眼的地方。</td></tr><tr><td><b>灯座</b></td><td>32</td><td>五个地面大区各 4 个，四个角区各 3 个；多在门内侧和上层要点（瞳井回廊两个对角、金库顶上、寒塔露台）。<b>根渠一个也没有。</b></td><td>插上照明弹能亮 120 秒，等于自己造一盏灯：守门、守高点、给撤离读条撑一块亮地。地下故意不给——那里没有可以久守的地方。</td></tr><tr><td><b>巢穴</b></td><td>29</td><td>瞳井 0；地面八个区各 1–3 个，放在角落、铺子里、壕沟里，避开天窗；根渠 12 个，其中 4 个大巢在四座窖室。</td><td>怪从哪来必须能读出来。出生点 17 米内的巢开局不出怪；阖目时的援军只从离你 24 米以外的巢里出，所以"身后突然刷怪"不会发生，但"远处有东西过来了"一定会发生。</td></tr><tr><td>应急灯与菌光</td><td>49</td><td>不受灯闸控制，也打不灭。根渠的照明大半是这一类。</td><td>保证拉闸之后不是纯黑：看得见轮廓，看不清细节。长明炉的炉火也属于这一类。</td></tr></table>
+<div class="g2"><figure><img src="图/g_breaker_on.jpg" alt="不夜集的灯闸：拉之前。" loading="lazy"><figcaption>不夜集的灯闸：拉之前。</figcaption></figure><figure><img src="图/g_breaker_off.jpg" alt="拉之后：同一个位置，只剩应急光。" loading="lazy"><figcaption>拉之后：同一个位置，只剩应急光。</figcaption></figure></div>
+<h2 id="s10">十 · 四种相位怎样改写同一张图</h2>
+
+<p>巨眼有睁、阖两态，每个分区的灯闸有开、关两态，于是任何一个分区在任何时刻都处在四种"相位"之一。十个分区各自独立，全图就是一张随时在变的拼图。</p>
+<table><tr><th style="width:130px">相位</th><th>这个区看起来</th><th>蚀</th><th>人</th><th>值钱的东西</th></tr><tr><td><b>睁目 · 灯亮</b><br>（开局默认）</td><td>最亮。天窗落光，灯全开。</td><td>最弱：进不了光斑，在灯下减速近半；没有猎物时退回巢里。</td><td>最暴露：发现距离拉到最长，但看别人也最清楚。</td><td>日烬凝结；夜昙合拢；天光梯放下。</td></tr><tr><td><b>睁目 · 灯灭</b><br>（有人白天拉了闸）</td><td>一片暗里立着几块刺眼的光斑。</td><td>暗处恢复全速，但仍然不敢踏进光斑。</td><td>暗处的人看光斑里的人一清二楚，反过来几乎看不见——站在光斑里采日烬的人成了靶子。</td><td>日烬和夜昙同时存在，是一个区"产量"最高的时刻。</td></tr><tr><td><b>阖目 · 灯亮</b></td><td>天光没了，人造灯成为唯一的亮处。</td><td>一半沉睡的醒来，远处巢穴补出一波；噬灯者照旧一盏盏吃灯。白天的光斑安全岛消失。</td><td>必须在"站在灯下防怪"和"躲进暗处防人"之间选。</td><td>日烬消散；暗处的夜昙开放；暗渠闸开启。</td></tr><tr><td><b>阖目 · 灯灭</b></td><td>只剩应急灯和菌光的轮廓。</td><td>最强：游蚀每秒 6.3 米，比人跑得快。</td><td>最隐蔽：蚀要到 6 米、人要到 11 米才发现你——除非你开了手提灯，或者背了一身烬。</td><td>夜昙全开。最赚，也最容易死。</td></tr></table>
+<p>玩家手里还有一套"小相位"工具，可以只改一小块地方：打碎一盏灯（本局不再亮）、熄灯铳（命中点 6.5 米内的灯灭 14 秒）、墨雾（8 米内的灯灭掉）是<b>造黑</b>；照明弹（28 秒）、灯座（120 秒）、灯芯弩的箭（30 秒）、手提灯是<b>造亮</b>。关卡给这些工具留了位置：巷口的灯笼、书架间的吊灯、门楣上的壁灯，都是"打掉它，这条路就是你的"。</p>
+<p>永夜是第五种、也是最后一种状态：巨眼不再睁开，全图锁在"阖目"，天光梯永久收起，蚀每 22 秒朝活人追猎一波。这时候地图上只剩三个出口——两座暗渠闸和中央直升梯。</p>
+<div class="g3"><figure><img src="图/g_night.jpg" alt="永夜降临后的瞳井。" loading="lazy"><figcaption>永夜降临后的瞳井。</figcaption></figure><figure><img src="图/g_flare.jpg" alt="照明弹：28 秒的一小块白天。" loading="lazy"><figcaption>照明弹：28 秒的一小块白天。</figcaption></figure><figure><img src="图/g_ink.jpg" alt="墨雾：15 秒的一小块黑夜。" loading="lazy"><figcaption>墨雾：15 秒的一小块黑夜。</figcaption></figure></div>
+<h2 id="s11">十一 · 人打人时它为什么成立</h2>
+
+<p>争光模式里，你和四名拾光人（中途有人补位，一局最多 7 人次）抢同一张图。关卡要保证的不是"打得激烈"，而是<b>每一次交火之前，双方都有机会靠读图取得先手</b>。</p>
+<div class="two">
+<div class="card"><b>情报写在环境里。</b>没有小地图红点。邻区的灯突然全灭、远处有人提着灯、某条巷子的灯笼被打掉了一串、金库卷帘响了——都是别人留下的痕迹。分区之间的门洞又宽又多，正是为了让这些痕迹能被隔壁看到。</div>
+<div class="card"><b>没有能蹲一整局的点。</b>每个强点至少两个入口外加一条上下通路；守在亮处会被人拉闸，守在暗处会被照明弹和弩箭照出来；而且待得越久，枪声和阖目引来的蚀越多。</div>
+<div class="card"><b>领先的人自动变显眼。</b>负光让背得多的人更亮。关卡把高价值点放在中心和高处，于是"最富的人"和"最容易被看见的位置"天然重合，后来者永远有翻盘的目标。</div>
+<div class="card"><b>出口会转，但堵不完。</b>五个出口分三种开放时间，白天和夜里的出口在两条不同的对角线上，四个限时出口到中心几乎等距。想堵人，只能赌一个；被堵的人，可以等下一次开合。</div>
+<div class="card"><b>开枪要付钱。</b>枪声传 44–58 米，而相邻分区的中心相距约 50 米——在任何地方开火，至少一个邻区听得见，蚀也听得见。于是"打不打"本身成了要看地形决定的事：背后有没有巢，退路上有没有光。</div>
+<div class="card"><b>有人可以掀桌子。</b>烛芯在所有人都够得着的正中。落后的人、被堵住出口的人，都可以选择拔掉它，让永夜立刻降临，把一场对峙变成一场逃亡。</div>
+</div>
+<div class="g2"><figure><img src="图/g_rival.jpg" alt="拾光人：背上的烬罐会随携带量发光。" loading="lazy"><figcaption>拾光人：背上的烬罐会随携带量发光。</figcaption></figure><figure><img src="图/g_rival_fight.jpg" alt="屋内的近距离遭遇：谁先开枪，谁先显形。" loading="lazy"><figcaption>屋内的近距离遭遇：谁先开枪，谁先显形。</figcaption></figure></div>
+<div class="card r"><b>需要如实说明：</b>以上结论目前是用电脑扮演的拾光人验证的。他们和玩家遵守同一套规则——会搜刮、会拉闸、会交火、会按巨眼的相位找出口、会被蚀咬死。最终版本上跑的两次三分钟自动对局里，先后有 6–7 人次下井，蚀从 42 只被消耗到 26–28 只，各有 1 人带着两百多烬撤离，也都有人死在别人枪下或蚀的嘴里，没有出现"人把怪清空"或"人很快死光"的失衡。不过每局之间波动不小：调整前的版本里，同样的三分钟最少剩过 14 只，为此把争光模式每次阖目补出的蚀从 5 只加到了 7 只。但真人会找到设计者想不到的蹲点和路线，这张图还没有经过真人对战的检验。</div>
+<h2 id="s12">十二 · 人打怪时它为什么成立</h2>
+
+<p>独行模式没有拾光人，蚀更多（开局约 60 只、5 只噬灯者、最多 3 只巨蚀），永夜提前到第 6 分钟。这时关卡要回答的是：<b>没有人和你抢，为什么还紧张？</b></p>
+<div class="two">
+<div class="card c"><b>怪物的地盘是"画"出来的。</b>蚀怕光：进不了天光，在灯下减速。所以同一条走廊，白天是你的，夜里是它的；拉了闸是它的，插了灯座又是你的。打怪的过程就是不断重画这张图的过程。</div>
+<div class="card c"><b>子弹不够清场。</b>开局 140 发铆钉、22 发散弹、8 支弩箭，全图 20 个补给箱每个只能用一次。六十多只蚀靠打是打不完的，必须靠光来省——背靠炉火、站在灯下、卡在天窗光斑边上。</div>
+<div class="card c"><b>地图自己在变坏。</b>噬灯者不追你，它追灯。放着不管，你熟悉的安全区会一盏一盏消失；去杀它，又要开枪。每次阖目还会从远处的巢穴补出一波。</div>
+<div class="card c"><b>来路是读得出来的。</b>29 个巢穴都画在图上，援军只从 24 米以外来。你可以预判"下一波从哪个门进来"，然后决定是堵门、绕开，还是先在那扇门内的灯座上插一枚照明弹。</div>
+<div class="card c"><b>深处有一道选做题。</b>根渠占了全图四分之一强的烬，也占了 12 个巢穴和全部巨蚀。不下去也能背满回家，只是要多跑几个区、多过几道门；下去，一条渠就能装满。</div>
+<div class="card c"><b>终点线一直在走。</b>第 6 分钟永夜，之后每 22 秒一波追猎。无论多谨慎，最后都得在"蚀苏醒的地下"和"全图最吵的直升梯"之间选一个出口。</div>
+</div>
+<div class="g3"><figure><img src="图/g_crawler.jpg" alt="游蚀：数量最多，怕光。" loading="lazy"><figcaption>游蚀：数量最多，怕光。</figcaption></figure><figure><img src="图/g_eater.jpg" alt="噬灯者：它在吃你的安全区。" loading="lazy"><figcaption>噬灯者：它在吃你的安全区。</figcaption></figure><figure><img src="图/g_lantern.jpg" alt="手提灯：既是武器，也是招牌。" loading="lazy"><figcaption>手提灯：既是武器，也是招牌。</figcaption></figure></div>
+<h2 id="s13">十三 · 三条典型路线</h2>
+
+<p>下面三条路线都能在当前版本里走通，时间取自上面的路程表。它们不是"最优解"，而是用来说明：同一张图可以被三种完全不同的性格读成三张图。巨眼的时刻表是：0:00 睁目，1:20 开始阖，1:28–2:32 阖目，2:40 再睁，如此往复。</p>
+<div class="route"><h4>路线一 ·「日班」——一个睁目之内进出（稳）</h4>
+<ol>
+<li><span class="t">0:00</span>出生在 ③ 镜池南端。巨眼睁着，三块日烬正在天窗下的水里发光。</li>
+<li><span class="t">0:05</span>上十字堤到泵岛。不拉闸——白天的蚀本来就不敢进光斑。</li>
+<li><span class="t">0:10–0:50</span>下水采三块日烬（合 126）。水里慢、响，所以一块一块来，每次从柱子后面出发。顺手带走泵岛边的一条烬脉（26）。</li>
+<li><span class="t">0:50</span>上岸往东，从东侧走道的楼梯上东廊，过连廊进昙圃的花房二层——后半段全在上层（泵岛到天光梯乙 16 秒）。</li>
+<li><span class="t">1:06</span>站进天光梯读条 5 秒。1:20 梯子收起之前离开。</li>
+</ol>
+<p><b>带走约 150 烬，负光不到三成。</b>这条路几乎不用开枪，考的是对 80 秒的掐算：在水里多贪一块，就可能在塔下眼睁睁看着梯子收上去。</p></div>
+<div class="route"><h4>路线二 ·「夜班」——自己造一段黑，开金库，走地下（贪）</h4>
+<ol>
+<li><span class="t">0:00</span>出生在 ④ 万卷窟西侧。这个区没有日烬，白天按理没什么可采——除非你自己把它变成夜里。</li>
+<li><span class="t">0:10</span>从北侧的楼梯上阅览廊，进办公室。灯闸和金库开关在同一面墙上。</li>
+<li><span class="t">0:20</span>两个一起拉。灯闸落下，全区只剩两道天窗光带和应急灯，书架间的夜昙不必等天黑就开了；金库卷帘升起 75 秒，声音传 38 米。</li>
+<li><span class="t">0:25–1:00</span>摸黑采三朵夜昙（合 126）。不开手提灯——光会让花合拢，也会让你显形。暗处的蚀此刻是全速的。</li>
+<li><span class="t">1:00–1:25</span>从东侧的门进金库，开两只烬匣（合 120，开启有噪声）。背囊满了：12 格、246 烬，负光 47%，接近上限。</li>
+<li><span class="t">1:28</span>巨眼阖上，暗渠闸开启。卷帘 1:35 落下之前，从金库地板上的坠口跳进藏经窖——那里有大巢，落地掉约一成血——沿外环渠奔西南。</li>
+<li><span class="t">1:55</span>暗渠闸乙，读条 5 秒。</li>
+</ol>
+<p><b>带走 246 烬。</b>这条路每一步都在制造痕迹：全区灭灯、卷帘声、开匣声、落地声，再加上一身的光。它在人打人时是一场"整个西半图都知道我在干什么"的豪赌，在人打怪时是一次穿过巢穴的冲刺。不敢跳坠口的话，可以蹲着钻金库北墙的通风道出来，走泵房的楼梯下去，多花十来秒。</p></div>
+<div class="route"><h4>路线三 ·「掀桌」——拔烛芯（狠）</h4>
+<ol>
+<li><span class="t">0:00</span>出生在 ② 不夜集东街。出生点旁边就是上屋顶的楼梯。</li>
+<li><span class="t">0:25</span>踩着跳板横穿屋顶，沿中央廊道过廊桥，进瞳井上环回廊。先不下去——在回廊上看清台上和对面回廊有没有人。</li>
+<li><span class="t">0:40</span>走上南北两截跳台，各采一块日烬（合 84）。此刻你悬在井口上方，四面都看得见你。</li>
+<li><span class="t">1:00</span>走楼梯（或者直接翻栏杆跳下，掉一点血）到主层，过桥上烛芯台。拔烛芯读条 4 秒（130 烬）。</li>
+<li><span class="t">1:05</span><b>永夜立刻降临</b>：天光熄灭，天光梯永久收起，全井的蚀同时醒来，所有还在井里的人都得改计划。</li>
+<li><span class="t">之后</span>两个选择。原地坐直升梯：再守 12 秒，每秒一声 46 米的巨响。或者从井沿的坠口跳下井底，沿辐道跑 22 秒到暗渠闸——永夜里它一直开着。</li>
+</ol>
+<p><b>带走 214 烬以上，并且改写了所有人的这一局。</b>在争光模式里这是进攻手段：别人背着一身烬正往天光梯赶，梯子没了。在独行模式里这是自我挑战：用最短的时间换最凶的撤离。</p></div>
+<h2 id="s14">十四 · 拼接、亮度与镜头：验收标准</h2>
+
+<p>第一版只做到了"流程能跑通"。试玩反馈集中在体验上：开枪晃眼、地图太黑、构件对不齐、镜头会跳。这一章记录返工时定下的硬标准，以及每一条是怎么量出来的。标准都写成了检查程序，以后每次改关卡都要重跑。</p>
+
+<h3>搭建模数</h3>
+<table>
+<tr><th style="width:150px">项目</th><th style="width:300px">标准</th><th>为什么</th></tr>
+<tr><td>踏步</td><td>每级高 0.25 米、进深 0.5 米</td><td>原先有不少 0.47–0.5 米的"硬坎"，人走上去镜头会猛地一顿。现在楼梯、池沿、桥头、壕沟端头都按同一个模数。</td></tr>
+<tr><td>可走面的高差</td><td>相邻两块要么齐平，要么差一整级</td><td>几厘米的小错台，看着像没对齐，走上去还会抖。</td></tr>
+<tr><td>净高</td><td>凡是让人直立通过的地方，净高不低于 1.78 米</td><td>人高 1.75 米。泵房壕沟上的四座桥原先桥底偏低，沟里的人会被卡住；这次把桥底抬到 0.38 米，寻路用的身高也同步改成了 1.76 米。</td></tr>
+<tr><td>面与面</td><td>两个构件的表面不能在同一个平面上叠着</td><td>叠着的两张面会抢着显示，一动镜头就闪。</td></tr>
+<tr><td>缝与悬空</td><td>构件之间不留 1–12 厘米的细缝；箱子、机器、书架、木板必须落在实处或挂在实处</td><td>细缝会漏光，悬空会穿帮。</td></tr>
+</table>
+
+<h3>拼接审计：返工前后</h3>
+<p>检查程序对全图 4870 个构件两两核对，数出每一类问题有多少处。</p>
+<table>
+<tr><th>问题</th><th class="n">返工前</th><th class="n">现在</th><th>说明</th></tr>
+<tr><td>不同材质的面叠在同一平面</td><td class="n">334</td><td class="n">0</td><td rowspan="2">主要靠"自动收口"：发现两张面重合，就把装饰件或较小的那一张内收 6 毫米。肉眼看不出，但不再闪。</td></tr>
+<tr><td>同材质的面叠在同一平面</td><td class="n">163</td><td class="n">0</td></tr>
+<tr><td>相邻可走面的小错台</td><td class="n">2</td><td class="n">0</td><td>改成齐平。</td></tr>
+<tr><td>叠放可走面的小高差</td><td class="n">38</td><td class="n">24</td><td>剩下的全是有意的：22 处是屋顶跳板和书库栈道的木板比楼面高出 8 厘米，2 处是根渠梯顶 10 厘米的收边。</td></tr>
+<tr><td>细缝</td><td class="n">15</td><td class="n">0</td><td>桥面与踏步之间补了支座，铺子的木天花顶到屋面，锭架下层抬高。</td></tr>
+<tr><td>悬空</td><td class="n">39</td><td class="n">0</td><td>铁驿的矿车补了平板车架；两端搭在支座上的跳板、吊在行车下的集装箱、嵌进墙里的夹层属于正常构造，检查程序会识别并放行。</td></tr>
+</table>
+<p>除了自动收口，还手工补了一批原先"露馅"的地方：根渠顶板在两座楼梯井处开了洞并补上侧壁（原先下楼梯会穿过一层楼板）；寒塔的巨扇沉进地坑，上面盖真正镂空的钢格栅（原先扇叶浮在一块实心板上转）；铺子和戏台加了木望板与木梁（原先抬头看到的是屋瓦的背面）；长明炉的炉口加了铁栅和内部层次（原先是一块平涂的橙色发光板）；锭架从一整块发亮的黄方块改成钢架上一排排码好的金属锭。</p>
+
+<h3>看得清路</h3>
+<p>黑暗是这个游戏的玩法，但"暗"不等于"看不见"。标准是：<b>正常游戏中，站在任何一个分区，画面里接近全黑的部分不超过四分之一。</b>做法有三层：给环境加一层分冷暖的底光；以镜头为中心加一圈随距离衰减的微弱补光，相当于眼睛适应了黑暗；曝光同时参考"人站的地方有多亮"和"眼前这一屏有多亮"，从暗处望向天窗或炉口时不会发白。这三样都只改画面，<b>不参与显形度的计算</b>——你看得见路，不代表别人看得见你。</p>
+<p>下表是在十二个固定站位自动巡检的结果。每格两个数：画面平均亮度（0–255）和接近全黑的面积占比。</p>
+<table><tr><th>站位</th><th class="n">睁目</th><th class="n">阖目</th><th class="n">全图拉闸</th></tr><tr><td>瞳井</td><td class="n">77 · 2%</td><td class="n">73 · 7%</td><td class="n">41 · 11%</td></tr><tr><td>长明炉</td><td class="n">42 · 18%</td><td class="n">51 · 19%</td><td class="n">42 · 19%</td></tr><tr><td>不夜集</td><td class="n">65 · 5%</td><td class="n">62 · 6%</td><td class="n">39 · 6%</td></tr><tr><td>镜池</td><td class="n">50 · 14%</td><td class="n">57 · 11%</td><td class="n">50 · 12%</td></tr><tr><td>万卷窟</td><td class="n">59 · 2%</td><td class="n">54 · 2%</td><td class="n">44 · 3%</td></tr><tr><td>寒塔</td><td class="n">65 · 0%</td><td class="n">40 · 11%</td><td class="n">52 · 3%</td></tr><tr><td>铁驿</td><td class="n">47 · 7%</td><td class="n">52 · 4%</td><td class="n">48 · 4%</td></tr><tr><td>昙圃</td><td class="n">57 · 25%</td><td class="n">39 · 13%</td><td class="n">24 · 42%</td></tr><tr><td>泵房</td><td class="n">54 · 5%</td><td class="n">55 · 2%</td><td class="n">51 · 3%</td></tr><tr><td>根渠（东辐道）</td><td class="n">39 · 3%</td><td class="n">43 · 3%</td><td class="n">38 · 3%</td></tr><tr><td>根渠（藏经窖）</td><td class="n">41 · 5%</td><td class="n">40 · 5%</td><td class="n">36 · 5%</td></tr><tr><td>上层回廊</td><td class="n">62 · 1%</td><td class="n">33 · 10%</td><td class="n">31 · 11%</td></tr></table>
+<p>"全图拉闸"是十台灯闸全部被人拉掉的极端情况，正常对局里很难出现；即便如此，只有昙圃一处超过四分之一（那里本来就靠夜昙的冷光照明）。返工前同样的测量：不夜集平均亮度 21、近黑 54%；根渠 21、56%；全图拉闸时各区 13–23、60–80%。</p>
+<div class="g2"><figure><img src="图/cmp_2.jpg" alt="根渠东辐道，阖目。左：返工前，除了应急灯下一小圈红光，两侧和脚下全黑。右：返工后，砖缝、地面裂纹和远处的岔口都看得见，红灯仍然是红灯。" loading="lazy"><figcaption>根渠东辐道，阖目。左：返工前，除了应急灯下一小圈红光，两侧和脚下全黑。右：返工后，砖缝、地面裂纹和远处的岔口都看得见，红灯仍然是红灯。</figcaption></figure><figure><img src="图/cmp_1.jpg" alt="不夜集主街，阖目。左：返工前，灯笼糊成一团光晕，暗处一片死黑。右：返工后，灯笼有了形状，铺面、地砖和屋檐层次分明。" loading="lazy"><figcaption>不夜集主街，阖目。左：返工前，灯笼糊成一团光晕，暗处一片死黑。右：返工后，灯笼有了形状，铺面、地砖和屋檐层次分明。</figcaption></figure></div>
+<div class="g2"><figure><img src="图/cmp_5.jpg" alt="镜池，阖目。" loading="lazy"><figcaption>镜池，阖目。</figcaption></figure><figure><img src="图/cmp_6.jpg" alt="瞳井上层回廊，阖目。" loading="lazy"><figcaption>瞳井上层回廊，阖目。</figcaption></figure></div>
+<div class="g2"><figure><img src="图/cmp_4.jpg" alt="万卷窟书架巷，阖目。" loading="lazy"><figcaption>万卷窟书架巷，阖目。</figcaption></figure><figure><img src="图/cmp_3.jpg" alt="长明炉正面，阖目。炉口从一块发光板变成了带铁栅的炉膛。" loading="lazy"><figcaption>长明炉正面，阖目。炉口从一块发光板变成了带铁栅的炉膛。</figcaption></figure></div>
+
+<h3>开枪不晃眼</h3>
+<p>原先每开一枪，枪口会放出一道照亮半条走廊的强光，再叠上泛光和自动曝光的放大——在根渠里连射，画面亮度在 21 和 103 之间来回跳，每一枪都像被闪光灯晃了一下。现在枪口焰只是枪口处一小簇火星，外加一团很弱的暖光：连射时它是稳定的、微微起伏的火光，不再频闪；曝光也不会被枪口焰带动。</p>
+<table>
+<tr><th>测量位置（阖目，连射 1.5 秒）</th><th class="n">返工前：开火瞬间 / 平时</th><th class="n">现在：开火瞬间 / 平时</th><th class="n">现在：相邻两帧最大变化</th></tr>
+<tr><td>根渠东辐道</td><td class="n">103 / 21（4.9 倍）</td><td class="n">44 / 41（1.1 倍）</td><td class="n">0.9</td></tr>
+<tr><td>根渠藏经窖</td><td class="n">—</td><td class="n">46 / 44（1.04 倍）</td><td class="n">0.7</td></tr>
+<tr><td>不夜集主街</td><td class="n">约 2 倍</td><td class="n">53 / 52（1.03 倍）</td><td class="n">1.1</td></tr>
+<tr><td>万卷窟书架巷（贴着书架开火）</td><td class="n">—</td><td class="n">51 / 41（1.23 倍）</td><td class="n">4.2</td></tr>
+</table>
+<figure><img src="图/cmp_fire.jpg" alt="同一条辐道里连射时的连续六帧。左：返工前，开火帧整屏发白，间隔帧又掉回全黑。右：返工后，六帧几乎一样亮，只有枪口多一簇火星。" loading="lazy"><figcaption>同一条辐道里连射时的连续六帧。左：返工前，开火帧整屏发白，间隔帧又掉回全黑。右：返工后，六帧几乎一样亮，只有枪口多一簇火星。</figcaption></figure>
+<p>玩法上的"开火暴露"没有变：开枪的一瞬间你仍然是显形的，枪声仍然传 44–58 米。变的只是画面不再用强光来惩罚开枪的人自己的眼睛。</p>
+
+<h3>镜头不跳</h3>
+<ul>
+<li><b>上下台阶</b>：人的位置照常一级一级地上，镜头高度单独做了平滑，每一级的高差在大约 0.2 秒里摊开。按每秒 60 帧算，冲刺上楼时镜头每帧升降不超过 8 厘米；原先是踩上一级就整屏瞬间跳 25 厘米以上。</li>
+<li><b>突然甩镜头</b>：浏览器在锁定鼠标时偶尔会报出一拍离谱的位移，镜头会猛地甩出去。现在孤零零的一拍大位移会被扣下，只有紧跟着同方向的移动才算数（真正的甩枪一定是连续的）；同时优先使用不经系统加速的原始鼠标输入，并限制单帧最大转角。收尾复查时还补了一个漏洞：鼠标停了一会儿再动时，旧规则会把"隔了很久"误当成"攒了很多位移"，于是停手后的第一拍假位移反而被放行——镜头会在你没碰鼠标的时候自己跳一下。现在放宽幅度按一帧的实际长度封顶，停多久都不会放水；而正在加速的连续甩枪直接放行，不会顿一拍。用十三种模拟手法核对过（每秒 20、30、60、144 帧下的静止后假位移、转动中夹假位移、甩枪中夹反向假位移、真甩枪、急停反甩、慢速瞄准）：假位移全部拦下，真实移动一格不丢。</li>
+<li><b>突然快速移动</b>：自动试玩沿十二条路线走遍三层（含全部类型的楼梯、桥和壕沟），逐帧记录水平速度，没有出现超过冲刺速度的帧；壕沟桥下原先会把人卡住的位置已经修掉。</li>
+<li><b>近处穿帮</b>：镜头的近裁切面从 6 厘米调到 10 厘米，贴墙时不再看穿墙角。</li>
+</ul>
+
+<h2 id="s15">十五 · 已知不足与迭代方向</h2>
+
+<div class="card r"><b>这张图现在还不够好的地方</b>
+<ul>
+<li><b>人打人只用电脑对手验证过。</b>蹲点、卡视角、利用规则漏洞这类问题，只有真人才试得出来。</li>
+<li><b>个别出生点偏近。</b>万卷窟与泵房只隔 11.5 秒，另有三对是 12.8 秒。目前出生点是纯随机抽取，没有"相邻不同时出人"的规则。</li>
+<li><b>两个低角比高角单薄。</b>铁驿和泵房没有正式的上层，立体变化靠箱顶和壕沟撑着，层次不如寒塔和昙圃。</li>
+<li><b>寒塔可能过于冷清。</b>把它做穷是为了公平，但副作用是除了撤离没有理由去那里。</li>
+<li><b>根渠容易迷路。</b>渠道样子接近，目前主要靠红色应急灯、窖室名牌和 Tab 地图认路，地标不够。</li>
+<li><b>永夜后只剩三个出口。</b>两座暗渠闸都在死胡同尽头，理论上可以被真人堵住；中央直升梯又太吵。这是有意的压力，但可能需要第四条路。</li>
+<li><b>美术仍是程序生成的。</b>这一轮把拼接、亮度和镜头修到了"不出戏"，但墙面、地面、道具都还是由规则拼出来的方盒子加程序贴图，离商业大作手工雕出来的场景有明显差距。</li>
+<li><b>帧率没有可靠的实测数字。</b>自动测试环境本身刷新不稳定，只能量到每帧的计算耗时（高画质约 4 毫秒的画面提交），无法代替在各档真实电脑上的帧率测试。</li>
+<li><b>只有这一张图。</b></li>
+</ul></div>
+<p><b>如果继续做，关卡方面的优先级是</b>：① 真人对战测试，收集交火位置和死亡位置的分布图，据此增删掩体和门；② 给出生点加上互斥规则；③ 给铁驿加一层龙门吊走道、给泵房加一条高架管廊通路；④ 在寒塔放一件"只能白天拿"的高价值物，让它值得绕路；⑤ 给根渠的四条辐道各做一个一眼能认出的地标；⑥ 第二张图，以"水位涨落"作为相位。</p>
+<div class="foot">《烛阴井 · 第七层》关卡设计文档 · 文中的面积、路程、视线、数量均由程序从当前可玩版本的关卡数据中测得；场景图与游戏内截图均为实时画面，三张示意稿（稿 A / B / C）为设计示意。配套阅读：<a href="游戏设计思路.html">《游戏设计思路》</a>。</div>
+</div></body></html>

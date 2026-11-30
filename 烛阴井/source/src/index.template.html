@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>烛阴井 · 第七层</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--amber:#f2b45a;--amber2:#ffd89a;--ink:#07090c;--line:rgba(242,180,90,.28);--teal:#6fe6c4;--red:#ff5a4a;--violet:#b98cff;--txt:#e9e2d2;--dim:#9a917e;
+--kai:"STKaiti","KaiTi","Kaiti SC","楷体",serif;--sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;--num:"Bahnschrift","DIN Alternate","Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:var(--txt);font-family:var(--sans);user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.layer{position:fixed;inset:0;display:none}
+.on{display:block}
+button{font-family:inherit;color:inherit}
+/* ———— 加载 ———— */
+#loading{display:flex;background:radial-gradient(ellipse at 50% 38%,#1a130a 0%,#060607 62%);align-items:center;justify-content:center;flex-direction:column;z-index:50}
+#loading.off{display:none}
+.bigTitle{font-family:var(--kai);font-size:92px;letter-spacing:.22em;color:var(--amber2);text-shadow:0 0 34px rgba(255,170,60,.55),0 0 2px #fff;margin-left:.22em}
+.subTitle{letter-spacing:.6em;color:var(--dim);font-size:13px;margin-top:6px}
+#loadEye{width:150px;height:74px;margin:34px 0 22px}
+#loadBar{width:360px;height:2px;background:rgba(255,255,255,.1)}#loadBar i{display:block;height:100%;width:0;background:var(--amber);box-shadow:0 0 12px var(--amber)}
+#loadTxt{margin-top:12px;color:var(--dim);font-size:13px;letter-spacing:.3em;min-height:18px}
+/* ———— 菜单 ———— */
+#menu{background:linear-gradient(90deg,rgba(4,5,7,.93) 0%,rgba(4,5,7,.78) 38%,rgba(4,5,7,.25) 66%,rgba(4,5,7,.6) 100%);z-index:40;overflow:auto}
+.mwrap{display:grid;grid-template-columns:minmax(480px,560px) 1fr minmax(330px,380px);gap:28px;min-height:100%;padding:44px 52px 30px}
+.mleft .bigTitle{font-size:84px}
+.tag{font-family:var(--kai);font-size:21px;color:var(--amber);margin:16px 0 22px;letter-spacing:.12em}
+.sect{font-size:12px;letter-spacing:.42em;color:var(--dim);margin:20px 0 9px;display:flex;align-items:center;gap:10px}.sect:after{content:"";flex:1;height:1px;background:var(--line)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border:1px solid rgba(255,255,255,.14);background:rgba(10,12,16,.72);padding:13px 15px;cursor:pointer;transition:.15s;position:relative}
+.card:hover{border-color:var(--amber);background:rgba(30,22,10,.8)}
+.card.sel{border-color:var(--amber);background:linear-gradient(180deg,rgba(70,44,10,.75),rgba(18,14,10,.82));box-shadow:0 0 22px rgba(242,180,90,.18) inset}
+.card h3{margin:0 0 5px;font-family:var(--kai);font-size:25px;font-weight:400;color:var(--amber2);letter-spacing:.1em}.card h3 small{font-family:var(--num);font-size:11px;color:var(--dim);letter-spacing:.2em;margin-left:8px}
+.card p{margin:0;font-size:12.5px;line-height:1.65;color:#c9c1af}
+.opts{display:grid;grid-template-columns:76px 1fr;gap:9px 12px;align-items:center;font-size:13px}
+.seg{display:flex;gap:6px}.seg b{font-weight:400;flex:1;text-align:center;padding:6px 0;border:1px solid rgba(255,255,255,.14);cursor:pointer;background:rgba(10,12,16,.6);font-size:13px}
+.seg b:hover{border-color:var(--amber)}.seg b.sel{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:rgba(255,255,255,.22);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;background:var(--amber);border-radius:50%;cursor:pointer;box-shadow:0 0 10px var(--amber)}
+#go{margin-top:24px;width:100%;padding:17px 0;font-family:var(--kai);font-size:31px;letter-spacing:.7em;text-indent:.7em;background:linear-gradient(180deg,#ffd590,#e09a35);color:#1c1204;border:0;cursor:pointer;box-shadow:0 0 34px rgba(255,170,60,.35);transition:.15s}
+#go:hover{filter:brightness(1.12);box-shadow:0 0 54px rgba(255,170,60,.6)}
+.note{font-size:11.5px;color:var(--dim);line-height:1.7;margin-top:11px}
+.mright{align-self:start;background:rgba(6,8,11,.78);border:1px solid rgba(255,255,255,.1);padding:18px 20px 16px}
+.stash{display:flex;align-items:baseline;gap:10px}.stash b{font-family:var(--num);font-size:46px;color:var(--amber2);text-shadow:0 0 18px rgba(255,170,60,.5);font-weight:500}.stash span{color:var(--dim);font-size:13px;letter-spacing:.2em}
+.rec{display:flex;gap:16px;font-size:12px;color:var(--dim);margin-top:2px}.rec b{color:var(--txt);font-family:var(--num);font-weight:500;font-size:14px}
+.up{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.08);align-items:center}
+.up h4{margin:0;font-size:14px;font-weight:500}.up p{margin:0;font-size:11.5px;color:var(--dim);grid-column:1}
+.up .pips{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}.up .pips i{width:13px;height:4px;background:rgba(255,255,255,.16)}.up .pips i.f{background:var(--amber);box-shadow:0 0 6px var(--amber)}
+.up button{grid-row:1/3;grid-column:2;border:1px solid var(--line);background:rgba(40,28,10,.6);padding:7px 10px;font-size:12.5px;cursor:pointer;min-width:84px;font-family:var(--num)}
+.up button:hover:not(:disabled){background:var(--amber);color:#1a1206}.up button:disabled{opacity:.35;cursor:default}
+.rules{margin:0;padding:0;list-style:none;font-size:12.5px;line-height:1.75;color:#cbc3b0}.rules li{padding-left:15px;position:relative}.rules li:before{content:"";position:absolute;left:1px;top:9px;width:5px;height:5px;background:var(--amber);transform:rotate(45deg)}
+.rules b{color:var(--amber2);font-weight:500}
+.keys{display:grid;grid-template-columns:repeat(2,auto 1fr);gap:5px 9px;font-size:12px;color:#cbc3b0;align-items:center}
+kbd{font-family:var(--num);font-size:11px;border:1px solid rgba(255,255,255,.3);border-bottom-width:2px;border-radius:3px;padding:1px 6px;color:var(--txt);background:rgba(255,255,255,.05);white-space:nowrap;display:inline-block;text-align:center}
+/* ———— HUD ———— */
+#hud{z-index:10;pointer-events:none;font-size:13px}
+#hc{position:absolute;inset:0;width:100%;height:100%}
+.panel{position:absolute;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.8)}
+#eyebox{top:14px;left:50%;transform:translateX(-50%);text-align:center;width:300px}
+#eyeC{width:96px;height:46px;display:block;margin:0 auto}
+#eyeRow{display:flex;justify-content:center;gap:10px;align-items:baseline;margin-top:-2px}
+#eyeLabel{font-family:var(--kai);font-size:20px;color:var(--amber2);letter-spacing:.2em}#eyeTime{font-family:var(--num);font-size:17px;color:var(--txt)}
+#eyeHint{font-size:11.5px;color:var(--dim);letter-spacing:.1em;margin-top:1px}
+#topleft{top:16px;left:20px;width:290px}
+#zone{font-family:var(--kai);font-size:25px;color:var(--amber2);letter-spacing:.14em}#zone small{font-family:var(--sans);font-size:12px;color:var(--dim);letter-spacing:.1em;margin-left:9px}
+#zoneSt{font-size:12px;margin:1px 0 9px;color:var(--dim)}#zoneSt b{font-weight:500}
+.exr{display:grid;grid-template-columns:13px 1fr auto auto;gap:7px;align-items:center;font-size:12.5px;padding:2.5px 0;color:#bdb5a3}
+.exr i{width:8px;height:8px;transform:rotate(45deg);background:#5a2a24;display:block}.exr.open i{background:var(--teal);box-shadow:0 0 8px var(--teal)}.exr.open{color:var(--txt)}
+.exr em{font-style:normal;font-family:var(--num);color:var(--dim);font-size:12px}.exr.open em{color:var(--teal)}.exr u{text-decoration:none;font-family:var(--num);font-size:12px;color:var(--dim);min-width:38px;text-align:right}
+#feed{top:16px;right:20px;width:340px;text-align:right}
+#feed div{font-size:12.5px;padding:3px 0;color:#d6cebc;animation:fin .25s}#feed .warn{color:#ffb38a}#feed .good{color:var(--teal)}
+#msgs{left:50%;top:22%;transform:translateX(-50%);width:640px;text-align:center}
+#msgs div{font-size:15px;padding:4px 0;letter-spacing:.06em;animation:fin .2s;transition:opacity .5s}
+#msgs .warn{color:#ffb070}#msgs .loot{color:var(--amber2);font-family:var(--num);font-size:16px}#msgs .info{color:#d8eee6}#msgs .big{font-family:var(--kai);font-size:30px;color:var(--amber2);letter-spacing:.3em;padding:8px 0}#msgs .tip{color:#bfe0ff;font-size:13.5px}
+@keyframes fin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#prompt{left:50%;top:58%;transform:translateX(-50%);text-align:center;min-width:300px;display:none}
+#promptText{font-size:14px;letter-spacing:.04em}#promptText kbd{margin-right:8px;font-size:12px}
+#prompt.no #promptText{color:#c9a58c}
+#promptBar,#exBar{height:3px;background:rgba(255,255,255,.14);margin:7px auto 0;width:230px}#promptBar i,#exBar i{display:block;height:100%;width:0;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+#exbox{left:50%;top:67%;transform:translateX(-50%);text-align:center;display:none}
+#exText{font-family:var(--kai);font-size:23px;letter-spacing:.2em;color:var(--teal)}#exbox.no #exText{color:#ff9a80;font-size:17px;font-family:var(--sans);letter-spacing:.06em}
+#exBar{width:320px}#exBar i{background:var(--teal);box-shadow:0 0 10px var(--teal)}
+#vitals{left:22px;bottom:20px;width:300px}
+.bar{height:7px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.14);position:relative;margin:5px 0}.bar i{display:block;height:100%;width:50%}
+.brow{display:grid;grid-template-columns:38px 1fr 44px;gap:8px;align-items:center;font-size:12px;color:var(--dim)}.brow b{font-family:var(--num);font-weight:500;color:var(--txt);text-align:right;font-size:14px}
+#hpFill{background:linear-gradient(90deg,#c0392b,#ff7a5a)}#stFill{background:#d8d2c2}#oilFill{background:linear-gradient(90deg,#c98a2a,#ffd27a)}
+#visFill{background:linear-gradient(90deg,#3a5a78 0%,#8ad0ff 35%,#ffd27a 62%,#ff5a4a 100%);background-size:300px 100%}
+#visTxt{font-family:var(--sans)!important;font-size:12px!important}
+#bagbox{left:50%;bottom:18px;transform:translateX(-50%);text-align:center;width:300px}
+#bagVal{font-family:var(--num);font-size:30px;color:var(--amber2);text-shadow:0 0 16px rgba(255,170,60,.6),0 1px 3px #000}#bagVal small{font-size:13px;color:var(--dim);margin-left:6px;font-family:var(--sans)}
+#bagW{font-size:12px;color:var(--dim)}#bagbox .bar{width:190px;margin:5px auto 0;height:5px}#bagFill{background:var(--amber)}
+#weapon{right:22px;bottom:20px;text-align:right;width:330px}
+#wName{font-family:var(--kai);font-size:27px;color:var(--amber2);letter-spacing:.12em}#wSub{font-size:11.5px;color:var(--dim);margin-top:-2px}
+#wAmmo{font-family:var(--num);margin:3px 0 7px}#wMag{font-size:42px;color:var(--txt);font-weight:500}#wRes{font-size:19px;color:var(--dim);margin-left:6px}
+#wMag.low{color:var(--red)}
+.slots,.items{display:flex;justify-content:flex-end;gap:6px}
+.slot{border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);padding:3px 8px;font-size:12px;color:var(--dim)}.slot.sel{border-color:var(--amber);color:var(--amber2)}.slot kbd{border:0;padding:0;margin-right:5px;background:none;color:inherit;opacity:.7}
+.items{margin-top:6px}.item{white-space:nowrap;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.4);padding:3px 8px;font-size:12px;color:#d6cebc;position:relative;overflow:hidden;min-width:70px;text-align:center}
+.item kbd{border:0;padding:0;margin-right:5px;background:none;color:var(--amber);font-size:11px}.item b{font-family:var(--num);font-weight:500;margin-left:4px}.item.zero{opacity:.38}.item i{position:absolute;left:0;bottom:0;height:2px;background:var(--teal);width:0}
+#clock{margin-top:9px;font-family:var(--num);font-size:12.5px;color:var(--dim);letter-spacing:.04em}
+#clickhint{left:50%;top:40%;transform:translateX(-50%);font-size:17px;letter-spacing:.2em;color:var(--amber2);display:none;background:rgba(0,0,0,.55);padding:10px 22px;border:1px solid var(--line)}
+/* ———— 地图 ———— */
+#map{z-index:20;background:rgba(3,4,6,.86);display:none;align-items:center;justify-content:center;flex-direction:column;pointer-events:none}
+#map.on{display:flex}
+#mapRow{display:flex;gap:14px;align-items:flex-start}
+.mapc{position:relative}.mapc canvas{display:block;border:1px solid rgba(255,255,255,.14)}.mapc.cur canvas{border-color:var(--amber);box-shadow:0 0 24px rgba(242,180,90,.25)}
+.mapc span{position:absolute;left:8px;top:6px;font-size:12.5px;color:var(--amber2);letter-spacing:.1em;text-shadow:0 1px 3px #000}
+#mapLegend{margin-top:12px;font-size:12px;color:#bdb5a3;display:flex;gap:18px;flex-wrap:wrap;justify-content:center}#mapLegend i{display:inline-block;width:9px;height:9px;margin-right:5px;vertical-align:-1px}
+/* ———— 暂停 / 结算 ———— */
+#pause,#result{z-index:45;background:rgba(3,4,6,.82);display:none;align-items:center;justify-content:center;flex-direction:column}
+#pause.on,#result.on{display:flex}
+.box{width:min(760px,92vw);background:rgba(8,10,13,.9);border:1px solid var(--line);padding:26px 34px 24px}
+.box h2{font-family:var(--kai);font-size:50px;font-weight:400;margin:0;letter-spacing:.3em;color:var(--amber2);text-shadow:0 0 24px rgba(255,170,60,.45)}
+.box.fail h2{color:#ff8a70;text-shadow:0 0 24px rgba(255,80,50,.4)}
+.box .why{color:var(--dim);margin:4px 0 16px;font-size:13.5px;letter-spacing:.08em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.grid div{border:1px solid rgba(255,255,255,.1);padding:9px 12px}.grid b{display:block;font-family:var(--num);font-size:27px;font-weight:500;color:var(--txt)}.grid span{font-size:11.5px;color:var(--dim);letter-spacing:.14em}
+.grid .hl b{color:var(--amber2)}
+.lst{font-size:12.5px;color:#cbc3b0;line-height:1.8;columns:2;column-gap:26px;margin-bottom:14px}.lst b{font-family:var(--num);color:var(--amber2);font-weight:500;float:right}
+.btns{display:flex;gap:12px;margin-top:6px}.btn{flex:1;padding:12px 0;font-size:16px;letter-spacing:.3em;border:1px solid var(--line);background:rgba(40,28,10,.6);cursor:pointer}.btn:hover{background:var(--amber);color:#1a1206}.btn.pri{background:var(--amber);color:#1a1206;font-weight:600}
+#fade{z-index:60;background:#000;opacity:0;pointer-events:none;display:block;transition:opacity .5s}
+#err{position:fixed;left:0;right:0;bottom:0;z-index:99;background:#400;color:#fff;font:12px monospace;padding:6px 10px;display:none;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="layer">
+  <canvas id="hc"></canvas>
+  <div id="topleft" class="panel">
+    <div id="zone">瞳井<small>THE PUPIL</small></div>
+    <div id="zoneSt"></div>
+    <div id="exlist"></div>
+    <div id="clock"></div>
+  </div>
+  <div id="eyebox" class="panel">
+    <canvas id="eyeC" width="192" height="92"></canvas>
+    <div id="eyeRow"><span id="eyeLabel">睁目</span><span id="eyeTime">1:20</span></div>
+    <div id="eyeHint"></div>
+  </div>
+  <div id="feed" class="panel"></div>
+  <div id="msgs" class="panel"></div>
+  <div id="clickhint" class="panel">点击画面，继续操作</div>
+  <div id="prompt" class="panel"><div id="promptText"></div><div id="promptBar"><i></i></div></div>
+  <div id="exbox" class="panel"><div id="exText"></div><div id="exBar"><i></i></div></div>
+  <div id="vitals" class="panel">
+    <div class="brow"><span>显形</span><div class="bar"><i id="visFill"></i></div><b id="visTxt">隐匿</b></div>
+    <div class="brow"><span>灯油</span><div class="bar"><i id="oilFill"></i></div><b id="oilNum">100</b></div>
+    <div class="brow"><span>体力</span><div class="bar"><i id="stFill"></i></div><b></b></div>
+    <div class="brow"><span>生命</span><div class="bar" style="height:10px"><i id="hpFill"></i></div><b id="hpNum">100</b></div>
+  </div>
+  <div id="bagbox" class="panel">
+    <div id="bagVal">0<small>烬</small></div>
+    <div id="bagW">背囊 0 / 12 · 负光 0%</div>
+    <div class="bar"><i id="bagFill"></i></div>
+  </div>
+  <div id="weapon" class="panel">
+    <div id="wName">栓雀</div><div id="wSub"></div>
+    <div id="wAmmo"><span id="wMag">28</span><span id="wRes">/ 112</span></div>
+    <div class="slots"><div class="slot" id="s0"><kbd>1</kbd>栓雀</div><div class="slot" id="s1"><kbd>2</kbd>熄灯铳</div><div class="slot" id="s2"><kbd>3</kbd>灯芯弩</div></div>
+    <div class="items"><div class="item" id="iLan"><kbd>F</kbd>提灯</div><div class="item" id="iPulse"><kbd>Q</kbd>叩壁<i></i></div><div class="item" id="iFlare"><kbd>G</kbd>照明弹<b>3</b></div><div class="item" id="iInk"><kbd>X</kbd>墨雾<b>2</b></div><div class="item" id="iStim"><kbd>H</kbd>针<b>2</b></div></div>
+  </div>
+</div>
+
+<div id="map" class="layer">
+  <div id="mapRow">
+    <div class="mapc" id="mc0"><canvas></canvas><span>下层 · 根渠 −6m</span></div>
+    <div class="mapc" id="mc1"><canvas></canvas><span>主层 0m</span></div>
+    <div class="mapc" id="mc2"><canvas></canvas><span>上层 · 回廊与屋顶 +5m</span></div>
+  </div>
+  <div id="mapLegend">
+    <span><i style="background:#6fe6c4;transform:rotate(45deg)"></i>撤离点（开）</span><span><i style="background:#8a3a30;transform:rotate(45deg)"></i>撤离点（关）</span>
+    <span><i style="background:#58e070"></i>灯闸（亮）</span><span><i style="background:#ff5040"></i>灯闸（灭）</span>
+    <span><i style="background:#f2b45a;border-radius:50%"></i>你</span><span><i style="background:#b98cff;border-radius:50%"></i>叩壁回声：蚀</span><span><i style="background:#ff7a50;border-radius:50%"></i>叩壁回声：拾光人</span>
+    <span>被涂暗的分区 = 灯闸已拉下</span>
+  </div>
+</div>
+
+<div id="menu" class="layer">
+  <div class="mwrap">
+    <div class="mleft">
+      <div class="bigTitle">烛阴井</div>
+      <div class="subTitle">第七层 · THE SEVENTH RING</div>
+      <div class="tag">光是货币，是情报，也是武器。</div>
+      <div class="sect">下井方式</div>
+      <div class="modes">
+        <div class="card" data-mode="pvpve"><h3>争光<small>PVPVE</small></h3><p>4 名拾光人与你同时下井，抢同一批烬，抢同一批撤离点。蚀群不站队。</p></div>
+        <div class="card" data-mode="pve"><h3>独行<small>PVE</small></h3><p>井里只有你和蚀。蚀更多、噬灯者更多，永夜来得更早。练图与刷烬的首选。</p></div>
+      </div>
+      <div class="sect">设定</div>
+      <div class="opts">
+        <span>难度</span><div class="seg" id="oDiff"><b data-v="easy">初探</b><b data-v="normal">老手</b><b data-v="hard">噩梦</b></div>
+        <span>画质</span><div class="seg" id="oQ"><b data-v="high">高</b><b data-v="mid">中</b><b data-v="low">低</b></div>
+        <span>灵敏度</span><input type="range" id="oSens" min="0.3" max="2.5" step="0.05">
+        <span>音量</span><input type="range" id="oVol" min="0" max="1" step="0.02">
+        <span>画面亮度</span><input type="range" id="oBri" min="0.7" max="1.5" step="0.05">
+      </div>
+      <button id="go">下井</button>
+      <div class="note">点击「下井」后鼠标会被锁定用于瞄准；按 <kbd>Esc</kbd> 暂停。更换画质会重新载入；觉得暗或刺眼就拖「画面亮度」。本作为单机版本：「争光」模式里的对手由电脑扮演。</div>
+    </div>
+    <div class="mmid"></div>
+    <div class="mright">
+      <div class="sect" style="margin-top:0">烬库</div>
+      <div class="stash"><b id="stashN">0</b><span>烬</span></div>
+      <div class="rec"><span>下井 <b id="recRuns">0</b></span><span>生还 <b id="recWins">0</b></span><span>单局最高 <b id="recBest">0</b></span></div>
+      <div class="sect">淬炼（永久）</div>
+      <div id="ups"></div>
+      <div class="sect">井规</div>
+      <ul class="rules">
+        <li><b>负光</b>：背的烬越多，你自己越亮，越藏不住。</li>
+        <li><b>灯闸</b>：亮处你显形、蚀被灼；暗处你隐匿、蚀狂奔。每区一闸，谁都能拉。</li>
+        <li><b>烛阴之目</b>：睁目时天光梯可撤、日烬凝结；阖目时暗渠闸可撤、夜昙绽放、蚀群增援。</li>
+        <li><b>烛芯直升</b>随时可用，但要 12 秒，而且整口井都听得见。</li>
+        <li><b>永夜</b>：拖得太久，目不再睁开。</li>
+      </ul>
+      <div class="sect">操作</div>
+      <div class="keys">
+        <kbd>W A S D</kbd><span>移动</span><kbd>Shift</kbd><span>奔跑</span>
+        <kbd>C</kbd><span>蹲 / 跑动中滑铲</span><kbd>空格</kbd><span>跳 / 翻越</span>
+        <kbd>左键</kbd><span>开火</span><kbd>右键</kbd><span>机瞄</span>
+        <kbd>1 2 3</kbd><span>切枪（滚轮）</span><kbd>R</kbd><span>换弹</span>
+        <kbd>E</kbd><span>长按交互 / 拾取</span><kbd>F</kbd><span>手提灯</span>
+        <kbd>Q</kbd><span>叩壁声呐</span><kbd>G</kbd><span>照明弹</span>
+        <kbd>X</kbd><span>墨雾</span><kbd>H</kbd><span>治疗针</span>
+        <kbd>Tab</kbd><span>三层地图</span><kbd>Esc</kbd><span>暂停</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="pause" class="layer"><div class="box"><h2>暂歇</h2><div class="why">井下的时间停住了。</div><div class="btns"><button class="btn pri" id="pResume">继续</button><button class="btn" id="pQuit">放弃本局（失去背囊）</button></div></div></div>
+<div id="result" class="layer"><div class="box" id="resBox"><h2 id="resTitle">生还</h2><div class="why" id="resWhy"></div><div class="grid" id="resGrid"></div><div class="lst" id="resList"></div><div class="btns"><button class="btn pri" id="resAgain">再下一趟</button><button class="btn" id="resMenu">回到井口</button></div></div></div>
+
+<div id="loading" class="layer on"><div class="bigTitle">烛阴井</div><div class="subTitle">第七层 · THE SEVENTH RING</div><canvas id="loadEye" width="300" height="148"></canvas><div id="loadBar"><i></i></div><div id="loadTxt">点灯</div></div>
+<div id="fade" class="layer"></div>
+<div id="err"></div>
+<script src="GAMEJS"></script>
+</body>
+</html>
