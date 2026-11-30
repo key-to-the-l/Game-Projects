@@ -1,0 +1,5 @@
+.godot/
+*.tmp
+.testlogs/
+__pycache__/
+*.pyc

@@ -1,0 +1,5 @@
+{"id": "1796025014796284100", "frames": 14, "events": [[2, "click", 300, 530]], "label": "lan", "film": true, "quit": false}
+{"id": "1796025021802045700", "frames": 12, "events": [[2, "click", 202, 431]], "label": "join", "film": true, "quit": false}
+{"id": "1796025023098783100", "frames": 15, "events": [], "label": "room-full", "film": true, "quit": false}
+{"id": "1796025116147949700", "frames": 60, "events": [[1, "click", 120, 620], [27, "click", 146, 395]], "label": "solo-fixed", "film": true, "quit": false}
+{"id": "1796025151702842600", "frames": 8, "events": [], "label": "", "film": true, "quit": true}

@@ -1,0 +1,4809 @@
+{
+ "instances": 607,
+ "triangles": 310216,
+ "hidden": 363,
+ "broad": 2714,
+ "results": [
+  {
+   "a": "Pad-1/Dress_part_Padminus1/Workshop/Fit_Pad-1",
+   "b": "Dress_game/Workshop/Fit_GameTable",
+   "overlap": [
+    0.16,
+    0,
+    0.1
+   ],
+   "cross": [
+    9.2564,
+    0.45,
+    8.7106
+   ],
+   "reason": "物品放置／插接"
+  },
+  {
+   "a": "Pad1/Dress_part_Pad1/Workshop/Fit_Pad1",
+   "b": "Dress_game/Workshop/Fit_GameTable",
+   "overlap": [
+    0.16,
+    0,
+    0.1
+   ],
+   "cross": [
+    9.8413,
+    0.45,
+    8.7106
+   ],
+   "reason": "物品放置／插接"
+  },
+  {
+   "a": "RawEgg0",
+   "b": "Dress_cook/Workshop/Fit_EggCarton",
+   "overlap": [
+    0.042346,
+    0.016,
+    0.042346
+   ],
+   "cross": [
+    -0.8677,
+    0.94,
+    -3.7012
+   ],
+   "reason": "蛋托托住鸡蛋"
+  },
+  {
+   "a": "RawEgg1",
+   "b": "Dress_cook/Workshop/Fit_EggCarton",
+   "overlap": [
+    0.042346,
+    0.016,
+    0.042346
+   ],
+   "cross": [
+    -0.8677,
+    0.94,
+    -3.7512
+   ],
+   "reason": "蛋托托住鸡蛋"
+  },
+  {
+   "a": "RawEgg2",
+   "b": "Dress_cook/Workshop/Fit_EggCarton",
+   "overlap": [
+    0.042346,
+    0.016,
+    0.042346
+   ],
+   "cross": [
+    -0.8677,
+    0.94,
+    -3.8012
+   ],
+   "reason": "蛋托托住鸡蛋"
+  },
+  {
+   "a": "RawEgg3",
+   "b": "Dress_cook/Workshop/Fit_EggCarton",
+   "overlap": [
+    0.042346,
+    0.016,
+    0.042346
+   ],
+   "cross": [
+    -0.8177,
+    0.94,
+    -3.7012
+   ],
+   "reason": "蛋托托住鸡蛋"
+  },
+  {
+   "a": "RawEgg4",
+   "b": "Dress_cook/Workshop/Fit_EggCarton",
+   "overlap": [
+    0.042346,
+    0.016,
+    0.042346
+   ],
+   "cross": [
+    -0.8177,
+    0.94,
+    -3.7512
+   ],
+   "reason": "蛋托托住鸡蛋"
+  },
+  {
+   "a": "RawEgg5",
+   "b": "Dress_cook/Workshop/Fit_EggCarton",
+   "overlap": [
+    0.042346,
+    0.016,
+    0.042346
+   ],
+   "cross": [
+    -0.8177,
+    0.94,
+    -3.8012
+   ],
+   "reason": "蛋托托住鸡蛋"
+  },
+  {
+   "a": "FridgeDoor0/Dress_part_FridgeDoor0/Workshop/Fit_FridgeDoor0",
+   "b": "FridgePull0/Dress_part_FridgePull0/Workshop/Fit_FridgePull0",
+   "overlap": [
+    0.0332,
+    0.1792,
+    0.0286
+   ],
+   "cross": [
+    -0.5446,
+    1.2282,
+    0.4382
+   ],
+   "reason": "冰箱拉手固定"
+  },
+  {
+   "a": "Dress_bed/Workshop/Fit_Mattress",
+   "b": "Dress_bed/Workshop/Fit_Quilt",
+   "overlap": [
+    1.300005,
+    0.01,
+    1.500006
+   ],
+   "cross": [
+    -0.4159,
+    0.492,
+    9.1514
+   ],
+   "reason": "床面受压"
+  },
+  {
+   "a": "Dress_bed/Workshop/Fit_Mattress",
+   "b": "Dress_bed/Workshop/Fit_Pillow-1",
+   "overlap": [
+    0.360002,
+    0.02,
+    0.580001
+   ],
+   "cross": [
+    -0.9591,
+    0.4882,
+    7.8364
+   ],
+   "reason": "床面受压"
+  },
+  {
+   "a": "Dress_bed/Workshop/Fit_Mattress",
+   "b": "Dress_bed/Workshop/Fit_Pillow1",
+   "overlap": [
+    0.360002,
+    0.02,
+    0.580001
+   ],
+   "cross": [
+    -0.9591,
+    0.4882,
+    8.5564
+   ],
+   "reason": "床面受压"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningTop",
+   "b": "Dress_dining/Workshop/Fit_DiningLeg0",
+   "overlap": [
+    0.05,
+    0.005,
+    0.05
+   ],
+   "cross": [
+    3.41,
+    0.715,
+    -1.6834
+   ],
+   "reason": "桌腿入榫"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningTop",
+   "b": "Dress_dining/Workshop/Fit_DiningLeg1",
+   "overlap": [
+    0.05,
+    0.005,
+    0.05
+   ],
+   "cross": [
+    3.3873,
+    0.715,
+    -3.1572
+   ],
+   "reason": "桌腿入榫"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningTop",
+   "b": "Dress_dining/Workshop/Fit_DiningLeg2",
+   "overlap": [
+    0.05,
+    0.005,
+    0.05
+   ],
+   "cross": [
+    4.1673,
+    0.715,
+    -1.6772
+   ],
+   "reason": "桌腿入榫"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningTop",
+   "b": "Dress_dining/Workshop/Fit_DiningLeg3",
+   "overlap": [
+    0.05,
+    0.005,
+    0.05
+   ],
+   "cross": [
+    4.19,
+    0.715,
+    -3.1166
+   ],
+   "reason": "桌腿入榫"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningSeat0",
+   "b": "Dress_dining/Workshop/Fit_DiningStem0",
+   "overlap": [
+    0.348001,
+    0.003,
+    0.367801
+   ],
+   "cross": [
+    2.9716,
+    0.38,
+    -2.1503
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningStem0",
+   "b": "Decor_floors/Workshop/Dining",
+   "overlap": [
+    0.348001,
+    0,
+    0.367801
+   ],
+   "cross": [
+    2.9714,
+    0,
+    -1.8523
+   ],
+   "reason": "椅脚着地"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningSeat1",
+   "b": "Dress_dining/Workshop/Fit_DiningStem1",
+   "overlap": [
+    0.348001,
+    0.003,
+    0.367801
+   ],
+   "cross": [
+    2.9716,
+    0.38,
+    -2.9903
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningStem1",
+   "b": "Decor_floors/Workshop/Dining",
+   "overlap": [
+    0.348001,
+    0,
+    0.367801
+   ],
+   "cross": [
+    2.9714,
+    0,
+    -2.6923
+   ],
+   "reason": "椅脚着地"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningSeat2",
+   "b": "Dress_dining/Workshop/Fit_DiningBack2",
+   "overlap": [
+    0.043301,
+    0.0002,
+    0.42
+   ],
+   "cross": [
+    4.6982,
+    0.4199,
+    -2.1319
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningSeat2",
+   "b": "Dress_dining/Workshop/Fit_DiningStem2",
+   "overlap": [
+    0.348001,
+    0.003,
+    0.367801
+   ],
+   "cross": [
+    4.3716,
+    0.38,
+    -2.1503
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningStem2",
+   "b": "Decor_floors/Workshop/Dining",
+   "overlap": [
+    0.348001,
+    0,
+    0.367801
+   ],
+   "cross": [
+    4.3714,
+    0,
+    -1.8523
+   ],
+   "reason": "椅脚着地"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningSeat3",
+   "b": "Dress_dining/Workshop/Fit_DiningBack3",
+   "overlap": [
+    0.043301,
+    0.0002,
+    0.42
+   ],
+   "cross": [
+    4.6982,
+    0.4199,
+    -2.9719
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningSeat3",
+   "b": "Dress_dining/Workshop/Fit_DiningStem3",
+   "overlap": [
+    0.348001,
+    0.003,
+    0.367801
+   ],
+   "cross": [
+    4.3716,
+    0.38,
+    -2.9903
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_dining/Workshop/Fit_DiningStem3",
+   "b": "Decor_floors/Workshop/Dining",
+   "overlap": [
+    0.348001,
+    0,
+    0.367801
+   ],
+   "cross": [
+    4.3714,
+    0,
+    -2.6923
+   ],
+   "reason": "椅脚着地"
+  },
+  {
+   "a": "Dress_tv/Workshop/Fit_TelevisionStand",
+   "b": "Dress_tv/Workshop/Fit_TelevisionStandDrawer0",
+   "overlap": [
+    0.004405,
+    0.356,
+    0.594
+   ],
+   "cross": [
+    6.705,
+    0.1778,
+    6.7867
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_tv/Workshop/Fit_TelevisionStand",
+   "b": "Dress_tv/Workshop/Fit_TelevisionStandDrawer1",
+   "overlap": [
+    0.004403,
+    0.356,
+    0.594
+   ],
+   "cross": [
+    6.705,
+    0.1778,
+    7.4077
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_tv/Workshop/Fit_TelevisionStand",
+   "b": "Dress_tv/Workshop/Fit_TelevisionStandFoot-1",
+   "overlap": [
+    0.4914,
+    0.05,
+    0.062801
+   ],
+   "cross": [
+    6.7743,
+    0.1001,
+    6.877
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_tv/Workshop/Fit_TelevisionStand",
+   "b": "Dress_tv/Workshop/Fit_TelevisionStandFoot1",
+   "overlap": [
+    0.4914,
+    0.05,
+    0.062801
+   ],
+   "cross": [
+    6.7743,
+    0.1001,
+    7.903
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_tv/Workshop/Fit_TelevisionStandDrawer0",
+   "b": "Dress_tv/Workshop/Fit_TelevisionStandPull0",
+   "overlap": [
+    0.009001,
+    0.035,
+    0.1098
+   ],
+   "cross": [
+    6.6792,
+    0.4154,
+    7.0246
+   ],
+   "reason": "抽屉拉手"
+  },
+  {
+   "a": "Dress_tv/Workshop/Fit_TelevisionStandDrawer1",
+   "b": "Dress_tv/Workshop/Fit_TelevisionStandPull1",
+   "overlap": [
+    0.009001,
+    0.035,
+    0.1098
+   ],
+   "cross": [
+    6.6792,
+    0.399,
+    7.6505
+   ],
+   "reason": "抽屉拉手"
+  },
+  {
+   "a": "Dress_tv/Workshop/Fit_Aerial-1",
+   "b": "Dress_tv/Workshop/Fit_Aerial1",
+   "overlap": [
+    0.015,
+    0.278,
+    0.0309
+   ],
+   "cross": [
+    6.981,
+    1.1891,
+    7.3975
+   ],
+   "reason": "天线根部相接"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaSeat",
+   "b": "Dress_sofa/Workshop/Fit_SofaBack",
+   "overlap": [
+    0.148006,
+    0.1538,
+    1.947801
+   ],
+   "cross": [
+    3.5669,
+    0.256,
+    6.4393
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaSeat",
+   "b": "Dress_sofa/Workshop/Fit_SofaArm-1",
+   "overlap": [
+    0.663707,
+    0.227,
+    0.072901
+   ],
+   "cross": [
+    3.5707,
+    0.2278,
+    6.4381
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaSeat",
+   "b": "Dress_sofa/Workshop/Fit_Cushion-1",
+   "overlap": [
+    0.538203,
+    0.014,
+    0.814901
+   ],
+   "cross": [
+    3.6514,
+    0.3791,
+    6.5037
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaSeat",
+   "b": "Dress_sofa/Workshop/Fit_SofaArm1",
+   "overlap": [
+    0.663707,
+    0.227,
+    0.072902
+   ],
+   "cross": [
+    3.6391,
+    0.165,
+    8.2783
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaSeat",
+   "b": "Dress_sofa/Workshop/Fit_Cushion1",
+   "overlap": [
+    0.538203,
+    0.014,
+    0.814901
+   ],
+   "cross": [
+    3.85,
+    0.3811,
+    7.3914
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaBack",
+   "b": "Dress_sofa/Workshop/Fit_SofaArm-1",
+   "overlap": [
+    0.185399,
+    0.3136,
+    0.082802
+   ],
+   "cross": [
+    3.4593,
+    0.2894,
+    6.3843
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaBack",
+   "b": "Dress_sofa/Workshop/Fit_Cushion-1",
+   "overlap": [
+    0.052802,
+    0.0729,
+    0.814901
+   ],
+   "cross": [
+    3.6266,
+    0.3893,
+    6.5037
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaBack",
+   "b": "Dress_sofa/Workshop/Fit_SofaArm1",
+   "overlap": [
+    0.185406,
+    0.3136,
+    0.0828
+   ],
+   "cross": [
+    3.4592,
+    0.2484,
+    8.2892
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaBack",
+   "b": "Dress_sofa/Workshop/Fit_Cushion1",
+   "overlap": [
+    0.052805,
+    0.0729,
+    0.814901
+   ],
+   "cross": [
+    3.6266,
+    0.3721,
+    7.4086
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_sofa/Workshop/Fit_SofaBack",
+   "b": "Dress_sofa/Workshop/Fit_ThrowPillow",
+   "overlap": [
+    0.0528,
+    0.38,
+    0.3512
+   ],
+   "cross": [
+    3.6266,
+    0.5779,
+    6.7207
+   ],
+   "reason": "沙发软包接合"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameTable",
+   "b": "Dress_game/Workshop/Fit_GameTableDrawer0",
+   "overlap": [
+    0.5588,
+    0.2475,
+    0.0048
+   ],
+   "cross": [
+    8.9132,
+    0.151,
+    8.735
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameTable",
+   "b": "Dress_game/Workshop/Fit_GameTableDrawer1",
+   "overlap": [
+    0.5588,
+    0.2475,
+    0.0048
+   ],
+   "cross": [
+    9.4974,
+    0.151,
+    8.735
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameTable",
+   "b": "Dress_game/Workshop/Fit_GameTableFoot-1",
+   "overlap": [
+    0.0918,
+    0.0482,
+    0.444599
+   ],
+   "cross": [
+    8.9974,
+    0.0964,
+    8.2277
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameTable",
+   "b": "Dress_game/Workshop/Fit_GameTableFoot1",
+   "overlap": [
+    0.0918,
+    0.0482,
+    0.444599
+   ],
+   "cross": [
+    9.9626,
+    0.0964,
+    8.2277
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameTable",
+   "b": "Dress_game/Workshop/Fit_Console",
+   "overlap": [
+    0.3438,
+    0.0055,
+    0.1447
+   ],
+   "cross": [
+    9.3214,
+    0.45,
+    8.6042
+   ],
+   "reason": "物品放置／插接"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameTableDrawer0",
+   "b": "Dress_game/Workshop/Fit_GameTablePull0",
+   "overlap": [
+    0.160601,
+    0.0337,
+    0.01
+   ],
+   "cross": [
+    9.1076,
+    0.3157,
+    8.7635
+   ],
+   "reason": "抽屉拉手"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameTableDrawer1",
+   "b": "Dress_game/Workshop/Fit_GameTablePull1",
+   "overlap": [
+    0.160601,
+    0.0337,
+    0.01
+   ],
+   "cross": [
+    9.6918,
+    0.3157,
+    8.7635
+   ],
+   "reason": "抽屉拉手"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_GameShell",
+   "b": "Dress_game/Workshop/Fit_GameBezel",
+   "overlap": [
+    0.5233,
+    0.3982,
+    0.010099
+   ],
+   "cross": [
+    9.243,
+    0.9052,
+    8.5555
+   ],
+   "reason": "显像管边框"
+  },
+  {
+   "a": "Dress_game/Workshop/Fit_Console",
+   "b": "Dress_game/Workshop/Fit_Cartridge",
+   "overlap": [
+    0.1436,
+    0.0191,
+    0.0472
+   ],
+   "cross": [
+    9.4061,
+    0.5427,
+    8.6752
+   ],
+   "reason": "插入卡槽"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Counter",
+   "b": "Dress_cook/Workshop/Fit_CounterDrawer0",
+   "overlap": [
+    0.004204,
+    0.5073,
+    0.9748
+   ],
+   "cross": [
+    -0.4614,
+    0.2052,
+    -2.9838
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Counter",
+   "b": "Dress_cook/Workshop/Fit_CounterDrawer1",
+   "overlap": [
+    0.004208,
+    0.5073,
+    0.9748
+   ],
+   "cross": [
+    -0.4614,
+    0.2052,
+    -4.003
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Counter",
+   "b": "Dress_cook/Workshop/Fit_CounterFoot-1",
+   "overlap": [
+    0.497,
+    0.0478,
+    0.084402
+   ],
+   "cross": [
+    -1.0285,
+    0.0956,
+    -2.168
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Counter",
+   "b": "Dress_cook/Workshop/Fit_CounterFoot1",
+   "overlap": [
+    0.497,
+    0.0478,
+    0.084402
+   ],
+   "cross": [
+    -1.0285,
+    0.0956,
+    -3.8519
+   ],
+   "reason": "柜体、抽屉与底脚"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Counter",
+   "b": "Dress_cook/Workshop/Fit_Countertop",
+   "overlap": [
+    0.637208,
+    0.016,
+    2.215602
+   ],
+   "cross": [
+    -0.4776,
+    0.8044,
+    -4.1125
+   ],
+   "reason": "灶柜承托台面"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_CounterDrawer0",
+   "b": "Dress_cook/Workshop/Fit_CounterPull0",
+   "overlap": [
+    0.008602,
+    0.0335,
+    0.1477
+   ],
+   "cross": [
+    -0.4369,
+    0.533,
+    -2.5732
+   ],
+   "reason": "抽屉拉手"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_CounterDrawer1",
+   "b": "Dress_cook/Workshop/Fit_CounterPull1",
+   "overlap": [
+    0.008602,
+    0.0335,
+    0.1477
+   ],
+   "cross": [
+    -0.4369,
+    0.5293,
+    -3.5887
+   ],
+   "reason": "抽屉拉手"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Countertop",
+   "b": "Dress_cook/Workshop/Fit_SplashCore",
+   "overlap": [
+    0.064008,
+    0.01,
+    2.266
+   ],
+   "cross": [
+    -1.093,
+    0.9,
+    -4.143
+   ],
+   "reason": "防溅板压在台面上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Countertop",
+   "b": "Dress_cook/Workshop/Fit_SplashBack",
+   "overlap": [
+    0.007008,
+    0.004,
+    2.266
+   ],
+   "cross": [
+    -1.126,
+    0.9,
+    -4.143
+   ],
+   "reason": "防溅板压在台面上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Countertop",
+   "b": "Dress_cook/Workshop/Fit_SplashEnd0",
+   "overlap": [
+    0.081,
+    0,
+    0.012
+   ],
+   "cross": [
+    -1.1297,
+    0.9,
+    -1.8757
+   ],
+   "reason": "防溅板压在台面上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Countertop",
+   "b": "Dress_cook/Workshop/Fit_SplashEnd1",
+   "overlap": [
+    0.081,
+    0,
+    0.012
+   ],
+   "cross": [
+    -1.0538,
+    0.9,
+    -4.1505
+   ],
+   "reason": "防溅板压在台面上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Countertop",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.023008,
+    0.004,
+    2.266
+   ],
+   "cross": [
+    -1.0642,
+    0.9,
+    -4.1427
+   ],
+   "reason": "防溅板压在台面上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Countertop",
+   "b": "Decor_pieces/Workshop/KitchenCorner",
+   "overlap": [
+    0.72,
+    0.0956,
+    1e-06
+   ],
+   "cross": [
+    -1.1323,
+    0.8563,
+    -4.16
+   ],
+   "reason": "相邻台面端面对接（误差小于 0.05 mm）"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Countertop",
+   "b": "Decor_pieces/Workshop/FridgeSideCounter",
+   "overlap": [
+    0.72,
+    0.0956,
+    1e-06
+   ],
+   "cross": [
+    -1.1322,
+    0.8563,
+    -1.86
+   ],
+   "reason": "相邻台面端面对接（误差小于 0.05 mm）"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_SplashBack",
+   "overlap": [
+    0.002508,
+    0.874,
+    2.266
+   ],
+   "cross": [
+    -1.1248,
+    0.896,
+    -4.141
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile0_0",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -2.0491
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile0_1",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -2.0491
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile0_2",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -2.0491
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile0_3",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -2.0491
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile0_4",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -2.0491
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile1_0",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -2.2234
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile1_1",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -2.2234
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile1_2",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -2.2234
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile1_3",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -2.2234
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile1_4",
+   "overlap": [
+    0.002001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -2.2234
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile2_0",
+   "overlap": [
+    0.002002,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -2.3977
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile2_1",
+   "overlap": [
+    0.002002,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -2.3977
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile2_2",
+   "overlap": [
+    0.002002,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -2.3977
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile2_3",
+   "overlap": [
+    0.002002,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -2.3977
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile2_4",
+   "overlap": [
+    0.002002,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -2.3977
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile3_0",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9021,
+    -2.5725
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile3_1",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0761,
+    -2.5725
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile3_2",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2501,
+    -2.5725
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile3_3",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4241,
+    -2.5725
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile3_4",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5982,
+    -2.5725
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile4_0",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9021,
+    -2.7468
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile4_1",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0761,
+    -2.7468
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile4_2",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2501,
+    -2.7468
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile4_3",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4241,
+    -2.7468
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile4_4",
+   "overlap": [
+    0.002003,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5982,
+    -2.7468
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile5_0",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -2.9207
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile5_1",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -2.9207
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile5_2",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -2.9207
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile5_3",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -2.9207
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile5_4",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -2.9207
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile6_0",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1714
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -3.095
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile6_1",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1714
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -3.095
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile6_2",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1714
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -3.095
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile6_3",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1714
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -3.095
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile6_4",
+   "overlap": [
+    0.002004,
+    0.171,
+    0.1714
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -3.095
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile7_0",
+   "overlap": [
+    0.002005,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -3.2693
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile7_1",
+   "overlap": [
+    0.002005,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -3.2693
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile7_2",
+   "overlap": [
+    0.002005,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -3.2693
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile7_3",
+   "overlap": [
+    0.002005,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -3.2693
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile7_4",
+   "overlap": [
+    0.002005,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -3.2693
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile8_0",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -3.4436
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile8_1",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -3.4436
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile8_2",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -3.4436
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile8_3",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -3.4436
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile8_4",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -3.4436
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile9_0",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -3.6179
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile9_1",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -3.6179
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile9_2",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -3.6179
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile9_3",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -3.6179
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile9_4",
+   "overlap": [
+    0.002006,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -3.6179
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile10_0",
+   "overlap": [
+    0.002007,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -3.7922
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile10_1",
+   "overlap": [
+    0.002007,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -3.7922
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile10_2",
+   "overlap": [
+    0.002007,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -3.7922
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile10_3",
+   "overlap": [
+    0.002007,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -3.7922
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile10_4",
+   "overlap": [
+    0.002007,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -3.7922
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile11_0",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    0.9016,
+    -3.9665
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile11_1",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.0756,
+    -3.9665
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile11_2",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.2496,
+    -3.9665
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile11_3",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.4236,
+    -3.9665
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile11_4",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.061,
+    1.5976,
+    -3.9665
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile12_0",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.0613,
+    0.9016,
+    -4.1411
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile12_1",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.0613,
+    1.0761,
+    -4.1413
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile12_2",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.0613,
+    1.2496,
+    -4.1411
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile12_3",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.0613,
+    1.4236,
+    -4.1411
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_Tile12_4",
+   "overlap": [
+    0.002008,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.0613,
+    1.5976,
+    -4.1411
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.064008,
+    0.007,
+    2.266
+   ],
+   "cross": [
+    -1.093,
+    1.763,
+    -4.143
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_SplashEnd0",
+   "overlap": [
+    0.064008,
+    0.863,
+    0
+   ],
+   "cross": [
+    -1.0623,
+    0.9013,
+    -1.877
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_SplashEnd1",
+   "overlap": [
+    0.064008,
+    0.863,
+    0
+   ],
+   "cross": [
+    -1.1237,
+    0.9013,
+    -4.143
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.004508,
+    0.014,
+    2.266
+   ],
+   "cross": [
+    -1.0623,
+    0.8963,
+    -4.1424
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashCore",
+   "b": "Decor_pieces/Workshop/SpiceLedge",
+   "overlap": [
+    0.002904,
+    0.3256,
+    0.8
+   ],
+   "cross": [
+    -1.061,
+    1.4326,
+    -2.5845
+   ],
+   "reason": "墙架固定在砖面"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashBack",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.007008,
+    0.007,
+    2.266
+   ],
+   "cross": [
+    -1.126,
+    1.763,
+    -4.143
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashBack",
+   "b": "Dress_cook/Workshop/Fit_SplashEnd0",
+   "overlap": [
+    0.007008,
+    0.863,
+    0
+   ],
+   "cross": [
+    -1.1238,
+    0.9013,
+    -1.877
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashBack",
+   "b": "Dress_cook/Workshop/Fit_SplashEnd1",
+   "overlap": [
+    0.007008,
+    0.863,
+    0
+   ],
+   "cross": [
+    -1.1282,
+    0.9013,
+    -4.143
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile0_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -2.0498
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile0_3",
+   "b": "Decor_pieces/Workshop/SpiceLedge",
+   "overlap": [
+    0.008001,
+    0.171,
+    0.149799
+   ],
+   "cross": [
+    -1.056,
+    1.5285,
+    -2.0498
+   ],
+   "reason": "墙架固定在砖面"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile0_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -2.0498
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile1_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -2.2241
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile1_3",
+   "b": "Decor_pieces/Workshop/SpiceLedge",
+   "overlap": [
+    0.008001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.056,
+    1.5285,
+    -2.2241
+   ],
+   "reason": "墙架固定在砖面"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile1_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -2.2241
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile2_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -2.3984
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile2_3",
+   "b": "Decor_pieces/Workshop/SpiceLedge",
+   "overlap": [
+    0.008001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.056,
+    1.5285,
+    -2.3984
+   ],
+   "reason": "墙架固定在砖面"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile2_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -2.3984
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile3_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -2.5727
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile3_3",
+   "b": "Decor_pieces/Workshop/SpiceLedge",
+   "overlap": [
+    0.008001,
+    0.171,
+    0.1713
+   ],
+   "cross": [
+    -1.0605,
+    1.4326,
+    -2.5727
+   ],
+   "reason": "墙架固定在砖面"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile3_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -2.5727
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile4_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -2.747
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile4_3",
+   "b": "Decor_pieces/Workshop/SpiceLedge",
+   "overlap": [
+    0.008001,
+    0.171,
+    0.124301
+   ],
+   "cross": [
+    -1.055,
+    1.5285,
+    -2.6954
+   ],
+   "reason": "墙架固定在砖面"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile4_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -2.747
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile5_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -2.9213
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile5_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -2.9213
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile6_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008,
+    0.0085,
+    0.1714
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -3.0957
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile6_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008,
+    0.0055,
+    0.1714
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -3.0957
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile7_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -3.27
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile7_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -3.27
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile8_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -3.4443
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile8_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -3.4443
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile9_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -3.6186
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile9_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -3.6186
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile10_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -3.7929
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile10_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -3.7929
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile11_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    0.91,
+    -3.9672
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile11_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -3.9672
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile12_0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.008001,
+    0.0085,
+    0.1713
+   ],
+   "cross": [
+    -1.0624,
+    0.9097,
+    -4.1413
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Tile12_4",
+   "b": "Dress_cook/Workshop/Fit_SplashCap",
+   "overlap": [
+    0.008001,
+    0.0055,
+    0.1713
+   ],
+   "cross": [
+    -1.059,
+    1.763,
+    -4.1415
+   ],
+   "reason": "瓷砖上下收边"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashEnd0",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.013008,
+    0.01,
+    0
+   ],
+   "cross": [
+    -1.0642,
+    0.9013,
+    -1.877
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_SplashEnd1",
+   "b": "Dress_cook/Workshop/Fit_SplashSeal",
+   "overlap": [
+    0.013,
+    0.01,
+    0
+   ],
+   "cross": [
+    -1.0642,
+    0.9013,
+    -4.143
+   ],
+   "reason": "防溅板包边与瓷砖"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Grate0",
+   "b": "@Node3D@524/FryingPan",
+   "overlap": [
+    0.016001,
+    0.002,
+    0.3
+   ],
+   "cross": [
+    -0.7017,
+    0.948,
+    -3.3138
+   ],
+   "reason": "锅底落在支架上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Grate1",
+   "b": "@Node3D@524/FryingPan",
+   "overlap": [
+    0.221801,
+    0.002,
+    0.221799
+   ],
+   "cross": [
+    -0.7749,
+    0.948,
+    -3.2838
+   ],
+   "reason": "锅底落在支架上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Grate2",
+   "b": "@Node3D@524/FryingPan",
+   "overlap": [
+    0.3,
+    0.002,
+    0.016001
+   ],
+   "cross": [
+    -0.801,
+    0.946,
+    -3.2193
+   ],
+   "reason": "锅底落在支架上"
+  },
+  {
+   "a": "Dress_cook/Workshop/Fit_Grate3",
+   "b": "@Node3D@524/FryingPan",
+   "overlap": [
+    0.221799,
+    0.002,
+    0.221801
+   ],
+   "cross": [
+    -0.7711,
+    0.946,
+    -3.1422
+   ],
+   "reason": "锅底落在支架上"
+  },
+  {
+   "a": "Dress_study0/Workshop/Fit_ChairSeat0",
+   "b": "Dress_study0/Workshop/Fit_ChairLeg0_-1",
+   "overlap": [
+    0.3213,
+    0.044,
+    0.032101
+   ],
+   "cross": [
+    10.212,
+    0.3763,
+    -0.4193
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study0/Workshop/Fit_ChairSeat0",
+   "b": "Dress_study0/Workshop/Fit_ChairLeg0_1",
+   "overlap": [
+    0.3213,
+    0.044,
+    0.032101
+   ],
+   "cross": [
+    10.2119,
+    0.3763,
+    -0.0878
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study0/Workshop/Fit_ChairSeat0",
+   "b": "Dress_study0/Workshop/Fit_ChairBack0",
+   "overlap": [
+    0.049501,
+    0.0003,
+    0.425
+   ],
+   "cross": [
+    9.9151,
+    0.4202,
+    -0.4204
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study1/Workshop/Fit_ChairSeat1",
+   "b": "Dress_study1/Workshop/Fit_ChairLeg1_-1",
+   "overlap": [
+    0.3213,
+    0.044,
+    0.032101
+   ],
+   "cross": [
+    12.1881,
+    0.3763,
+    -4.5307
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study1/Workshop/Fit_ChairSeat1",
+   "b": "Dress_study1/Workshop/Fit_ChairLeg1_1",
+   "overlap": [
+    0.3213,
+    0.044,
+    0.032101
+   ],
+   "cross": [
+    12.188,
+    0.3763,
+    -4.8622
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study1/Workshop/Fit_ChairSeat1",
+   "b": "Dress_study1/Workshop/Fit_ChairBack1",
+   "overlap": [
+    0.049501,
+    0.0003,
+    0.425
+   ],
+   "cross": [
+    12.4815,
+    0.4202,
+    -4.8704
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study2/Workshop/Fit_ChairSeat2",
+   "b": "Dress_study2/Workshop/Fit_ChairLeg2_-1",
+   "overlap": [
+    0.3213,
+    0.044,
+    0.032102
+   ],
+   "cross": [
+    9.4281,
+    0.3763,
+    11.3793
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study2/Workshop/Fit_ChairSeat2",
+   "b": "Dress_study2/Workshop/Fit_ChairLeg2_1",
+   "overlap": [
+    0.3213,
+    0.044,
+    0.032102
+   ],
+   "cross": [
+    9.428,
+    0.3763,
+    11.0478
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "Dress_study2/Workshop/Fit_ChairSeat2",
+   "b": "Dress_study2/Workshop/Fit_ChairBack2",
+   "overlap": [
+    0.049501,
+    0.0003,
+    0.425
+   ],
+   "cross": [
+    9.7215,
+    0.4202,
+    11.0396
+   ],
+   "reason": "椅架接合"
+  },
+  {
+   "a": "CRT98/CRT98/RearCover",
+   "b": "CRT98/CRT98/Cabinet",
+   "overlap": [
+    0.006003,
+    0.522,
+    0.688
+   ],
+   "cross": [
+    6.9112,
+    0.662,
+    7.0769
+   ],
+   "reason": "电视壳体／面板装配"
+  },
+  {
+   "a": "CRT98/CRT98/Cabinet",
+   "b": "CRT98/CRT98/Face",
+   "overlap": [
+    0.002002,
+    0.506,
+    0.686
+   ],
+   "cross": [
+    6.7542,
+    1.1464,
+    7.0485
+   ],
+   "reason": "电视壳体／面板装配"
+  },
+  {
+   "a": "CRT98/CRT98/Face",
+   "b": "CRT98/CRT98/Bezel",
+   "overlap": [
+    0.006002,
+    0.42,
+    0.51
+   ],
+   "cross": [
+    6.7462,
+    0.7233,
+    7.1166
+   ],
+   "reason": "电视壳体／面板装配"
+  },
+  {
+   "a": "CRT98/CRT98/Face",
+   "b": "CRT98/CRT98/ChannelDial",
+   "overlap": [
+    0.002,
+    0.084,
+    0.084
+   ],
+   "cross": [
+    6.7412,
+    1.0032,
+    7.6162
+   ],
+   "reason": "电视壳体／面板装配"
+  },
+  {
+   "a": "CRT98/CRT98/Face",
+   "b": "CRT98/CRT98/VolumeDial",
+   "overlap": [
+    0.002,
+    0.056,
+    0.056
+   ],
+   "cross": [
+    6.7412,
+    0.9003,
+    7.6328
+   ],
+   "reason": "电视壳体／面板装配"
+  },
+  {
+   "a": "CRT98/CRT98/Face",
+   "b": "CRT98/CRT98/PowerKey",
+   "overlap": [
+    0.006001,
+    0.015,
+    0.044
+   ],
+   "cross": [
+    6.7462,
+    0.721,
+    7.604
+   ],
+   "reason": "电视壳体／面板装配"
+  },
+  {
+   "a": "CRT98/CRT98/Bezel",
+   "b": "CRT98/CRT98/ScreenGlass",
+   "overlap": [
+    0.001002,
+    0.364,
+    0.461
+   ],
+   "cross": [
+    6.7392,
+    0.7893,
+    7.098
+   ],
+   "reason": "电视壳体／面板装配"
+  },
+  {
+   "a": "RoofDining",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    3.24,
+    0,
+    9.7
+   ],
+   "cross": [
+    2.46,
+    2.8,
+    1.7699
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofEntry",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    3.71,
+    0,
+    3.5
+   ],
+   "cross": [
+    2.46,
+    2.8,
+    1.7699
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofMiddle",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    12.74,
+    0,
+    1.6
+   ],
+   "cross": [
+    5.6299,
+    2.8,
+    3.6
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofLounge",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    5.2,
+    0,
+    6.82
+   ],
+   "cross": [
+    3.3098,
+    2.8,
+    5.2
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofEastPass",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    6.76,
+    0,
+    0.3
+   ],
+   "cross": [
+    8.44,
+    2.8,
+    5.4298
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofEndPass",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    2.719999,
+    0,
+    1.45
+   ],
+   "cross": [
+    12.5499,
+    2.8,
+    5.5
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofLanding",
+   "b": "LandingWest",
+   "overlap": [
+    0.06,
+    0,
+    5.1
+   ],
+   "cross": [
+    -5.04,
+    2.8,
+    6.65
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofLanding",
+   "b": "LandingN",
+   "overlap": [
+    3.72,
+    0,
+    0.06
+   ],
+   "cross": [
+    -1.32,
+    2.8,
+    1.55
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofLanding",
+   "b": "LandingS",
+   "overlap": [
+    3.72,
+    0,
+    0.059999
+   ],
+   "cross": [
+    -1.32,
+    2.8,
+    6.65
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "RoofLanding",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.07,
+    0,
+    5.1
+   ],
+   "cross": [
+    -1.32,
+    2.8,
+    1.55
+   ],
+   "reason": "天花交墙"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.1615
+   ],
+   "cross": [
+    1.3099,
+    1.0422,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.04,
+    0.044,
+    0.1615
+   ],
+   "cross": [
+    1.3094,
+    2.35,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthSill0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.092,
+    0.043,
+    0.2
+   ],
+   "cross": [
+    0.244,
+    1.02,
+    -6.17
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthJamb11",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.1615
+   ],
+   "cross": [
+    5.0799,
+    1.0422,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthCasing1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.6,
+    0.044,
+    0.1615
+   ],
+   "cross": [
+    5.0793,
+    2.35,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthSill1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.652,
+    0.043,
+    0.2
+   ],
+   "cross": [
+    3.454,
+    1.026,
+    -6.17
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthJamb21",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.1615
+   ],
+   "cross": [
+    7.245,
+    1.0422,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthCasing2",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.95,
+    0.044,
+    0.1615
+   ],
+   "cross": [
+    7.2443,
+    2.35,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthSill2",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.002,
+    0.043,
+    0.2
+   ],
+   "cross": [
+    6.269,
+    1.026,
+    -6.17
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthJamb31",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.1615
+   ],
+   "cross": [
+    10.3299,
+    1.0422,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthCasing3",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.6,
+    0.044,
+    0.1615
+   ],
+   "cross": [
+    8.7306,
+    2.35,
+    -6.17
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthSill3",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.652,
+    0.043,
+    0.2
+   ],
+   "cross": [
+    8.704,
+    1.014,
+    -6.17
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthJamb41",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.1615
+   ],
+   "cross": [
+    14.1,
+    1.0422,
+    -6.03
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthCasing4",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.74,
+    0.044,
+    0.1615
+   ],
+   "cross": [
+    12.3607,
+    2.35,
+    -6.17
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/NorthSill4",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.792,
+    0.043,
+    0.2
+   ],
+   "cross": [
+    12.334,
+    1.014,
+    -6.17
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/WestJamb0-1",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.1715,
+    0.098,
+    0.045
+   ],
+   "cross": [
+    -1.33,
+    0.0006,
+    3.48
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/WestJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.1615,
+    2.296,
+    0.045
+   ],
+   "cross": [
+    -1.18,
+    0.0006,
+    4.7199
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/WestJamb01",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.1715,
+    0.098,
+    0.045
+   ],
+   "cross": [
+    -1.1802,
+    0.0006,
+    4.7199
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/WestCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.1615,
+    0.044,
+    1.24
+   ],
+   "cross": [
+    -1.32,
+    2.34,
+    4.7193
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookEastJamb0-1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.183,
+    1.2645,
+    0.045
+   ],
+   "cross": [
+    2.3899,
+    1.0422,
+    -3.15
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookEastJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.183,
+    1.2645,
+    0.045
+   ],
+   "cross": [
+    2.3899,
+    1.0422,
+    -0.85
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookEastCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.183,
+    0.044,
+    2.3
+   ],
+   "cross": [
+    2.3899,
+    2.3066,
+    -3.15
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookEastSill0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.26,
+    0.043,
+    2.352
+   ],
+   "cross": [
+    2.3899,
+    1.026,
+    -3.176
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookSouthJamb0-1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    1.09,
+    0.0006,
+    1.6299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookSouthJamb0-1",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    1.09,
+    0.0006,
+    1.6198
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookSouthJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    2.3299,
+    0.0006,
+    1.6299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookSouthJamb01",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    2.3299,
+    0.0006,
+    1.6198
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CookSouthCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.24,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    1.09,
+    2.3393,
+    1.6299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    7.0599,
+    2.2953,
+    3.5299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsJamb01",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    7.0599,
+    0.0006,
+    3.52
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.24,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    7.0594,
+    2.34,
+    3.5299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsJamb1-1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    9.82,
+    0.0006,
+    3.5299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsJamb11",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    11.0599,
+    0.0006,
+    3.5299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsJamb11",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    11.0599,
+    0.0006,
+    3.52
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsCasing1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.24,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    9.82,
+    2.3393,
+    3.5299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsJamb21",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    12.5999,
+    0.0006,
+    3.5299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsJamb21",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    12.6,
+    0.0006,
+    3.52
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/RoomDoorsCasing2",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.24,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    12.5993,
+    2.34,
+    3.5299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentNorthJamb0-1",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    1.88,
+    0.0006,
+    5.1299
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentNorthJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    3.1199,
+    0.0006,
+    5.1298
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentNorthJamb01",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    3.1199,
+    0.0006,
+    5.2697
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentNorthCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.24,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    3.1193,
+    2.34,
+    5.2698
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentSouthJamb0-1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.183
+   ],
+   "cross": [
+    0.61,
+    1.0422,
+    10.9797
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentSouthJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.183
+   ],
+   "cross": [
+    2.3299,
+    1.0422,
+    10.9797
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentSouthCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.72,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    0.61,
+    2.3493,
+    10.9797
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/ParentSouthSill0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.772,
+    0.043,
+    0.259999
+   ],
+   "cross": [
+    0.584,
+    1.02,
+    10.9797
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SouthBedDoorJamb0-1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    8.61,
+    0.0006,
+    5.4298
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SouthBedDoorJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.296,
+    0.183
+   ],
+   "cross": [
+    9.8499,
+    0.0006,
+    5.5698
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SouthBedDoorJamb01",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    9.8499,
+    0.0006,
+    5.58
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SouthBedDoorCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.24,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    8.61,
+    2.3393,
+    5.4298
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SouthBedWindowJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.1615
+   ],
+   "cross": [
+    11.3199,
+    1.0422,
+    14.8297
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SouthBedWindowCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.72,
+    0.044,
+    0.1615
+   ],
+   "cross": [
+    9.6006,
+    2.35,
+    14.97
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SouthBedWindowSill0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.772,
+    0.043,
+    0.2
+   ],
+   "cross": [
+    9.574,
+    1.02,
+    14.8297
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/EastEndWindowJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.2645,
+    0.183
+   ],
+   "cross": [
+    14.5699,
+    1.0422,
+    6.8798
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/EastEndWindowCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.5,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    14.5693,
+    2.35,
+    6.8798
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/EastEndWindowSill0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.552,
+    0.043,
+    0.26
+   ],
+   "cross": [
+    13.044,
+    1.02,
+    6.8798
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyDoorsJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    2.306,
+    0.183
+   ],
+   "cross": [
+    4.6399,
+    0.0006,
+    11.9497
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyDoorsJamb01",
+   "b": "Decor_building/Workshop/Skirting",
+   "overlap": [
+    0.045,
+    0.098,
+    0.183
+   ],
+   "cross": [
+    4.6399,
+    0.0006,
+    11.9398
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyDoorsCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    1.24,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    4.6399,
+    2.3493,
+    11.9497
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyDoorsJamb1-1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.8445,
+    0.183
+   ],
+   "cross": [
+    4.73,
+    0.4621,
+    11.9497
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyDoorsJamb11",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.8445,
+    0.183
+   ],
+   "cross": [
+    7.1499,
+    0.4621,
+    11.9497
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyDoorsCasing1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    2.42,
+    0.044,
+    0.183
+   ],
+   "cross": [
+    4.73,
+    2.3066,
+    11.9497
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyDoorsSill1",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    2.472,
+    0.043,
+    0.26
+   ],
+   "cross": [
+    4.704,
+    0.44,
+    11.9497
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyWindowJamb01",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.045,
+    1.8445,
+    0.1615
+   ],
+   "cross": [
+    8.29,
+    0.4621,
+    14.8297
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyWindowCasing0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    4.9,
+    0.044,
+    0.1615
+   ],
+   "cross": [
+    8.2893,
+    2.35,
+    14.8297
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/BalconyWindowSill0",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    4.952,
+    0.043,
+    0.2
+   ],
+   "cross": [
+    3.364,
+    0.44,
+    14.8297
+   ],
+   "reason": "门窗套／窗台与墙面收口"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SinkStand",
+   "b": "Decor_pieces/Workshop/SinkLeftReturn",
+   "overlap": [
+    0,
+    0.879,
+    0.57
+   ],
+   "cross": [
+    0.37,
+    0.8353,
+    -5.9722
+   ],
+   "reason": "相邻台面端面对接（误差小于 0.05 mm）"
+  },
+  {
+   "a": "Decor_pieces/Workshop/SinkStand",
+   "b": "Decor_pieces/Workshop/SinkRightReturn",
+   "overlap": [
+    0,
+    0.879,
+    0.57
+   ],
+   "cross": [
+    1.19,
+    0.8353,
+    -5.9722
+   ],
+   "reason": "相邻台面端面对接（误差小于 0.05 mm）"
+  },
+  {
+   "a": "Decor_pieces/Workshop/KitchenCorner",
+   "b": "Decor_pieces/Workshop/SinkLeftReturn",
+   "overlap": [
+    0,
+    0.879,
+    0.588
+   ],
+   "cross": [
+    -0.42,
+    0.8563,
+    -5.4163
+   ],
+   "reason": "相邻台面端面对接（误差小于 0.05 mm）"
+  },
+  {
+   "a": "Decor_pieces/Workshop/CassetteShelf",
+   "b": "Decor_building/Workshop/Plaster",
+   "overlap": [
+    0.256001,
+    0.1752,
+    0.93
+   ],
+   "cross": [
+    12.4099,
+    1.1621,
+    6.1214
+   ],
+   "reason": "墙架、窗帘杆固定"
+  },
+  {
+   "a": "Decor_building/Workshop/Plaster",
+   "b": "Decor_household/Workshop/ParentsCurtains",
+   "overlap": [
+    1.9,
+    1.7118,
+    0.122
+   ],
+   "cross": [
+    0.5328,
+    2.447,
+    10.9797
+   ],
+   "reason": "墙架、窗帘杆固定"
+  },
+  {
+   "a": "Decor_building/Workshop/Plaster",
+   "b": "Decor_household/Workshop/SchoolCurtains",
+   "overlap": [
+    1.92,
+    1.7125,
+    0.1243
+   ],
+   "cross": [
+    12.2828,
+    2.447,
+    -6.03
+   ],
+   "reason": "墙架、窗帘杆固定"
+  },
+  {
+   "a": "Decor_building/Workshop/Plaster",
+   "b": "Decor_household/Workshop/GrannyCurtains",
+   "overlap": [
+    1.780001,
+    1.7125,
+    0.1243
+   ],
+   "cross": [
+    8.6528,
+    2.447,
+    -6.03
+   ],
+   "reason": "墙架、窗帘杆固定"
+  },
+  {
+   "a": "Decor_household/Workshop/GrannyBed",
+   "b": "Decor_household/Workshop/GrannyBedCover",
+   "overlap": [
+    1.7625,
+    0.0535,
+    1.394
+   ],
+   "cross": [
+    8.5398,
+    0.5,
+    -4.1138
+   ],
+   "reason": "枕头接触床面"
+  },
+  {
+   "a": "Decor_household/Workshop/BlueBed",
+   "b": "Decor_household/Workshop/BlueBedCover",
+   "overlap": [
+    1.7525,
+    0.0535,
+    1.344
+   ],
+   "cross": [
+    14.6422,
+    0.5,
+    -2.2048
+   ],
+   "reason": "枕头接触床面"
+  },
+  {
+   "a": "Decor_household/Workshop/BrotherBed",
+   "b": "Decor_household/Workshop/BrotherBedCover",
+   "overlap": [
+    1.7925,
+    0.0535,
+    1.314
+   ],
+   "cross": [
+    11.9422,
+    0.5,
+    12.5451
+   ],
+   "reason": "枕头接触床面"
+  },
+  {
+   "a": "Decor_household/Workshop/LaundryPole",
+   "b": "Decor_household/Workshop/SchoolLaundry",
+   "overlap": [
+    1.351,
+    0.583,
+    0.035
+   ],
+   "cross": [
+    4.1485,
+    2.186,
+    14.5549
+   ],
+   "reason": "木夹夹在晾衣杆上"
+  },
+  {
+   "a": "Hinge_WestLeaf0/WestLeaf0Board",
+   "b": "Hinge_WestLeaf0/DoorSpy",
+   "overlap": [
+    0.028,
+    0.028,
+    0.002
+   ],
+   "cross": [
+    -1.8257,
+    1.5687,
+    3.5665
+   ],
+   "reason": "猫眼固定"
+  },
+  {
+   "a": "Hinge_WestLeaf0/WestLeaf0Field11",
+   "b": "Hinge_WestLeaf0/DoorSpy",
+   "overlap": [
+    0.028,
+    0.028,
+    0.013
+   ],
+   "cross": [
+    -1.8257,
+    1.5687,
+    3.5665
+   ],
+   "reason": "猫眼固定"
+  },
+  {
+   "a": "Hinge_WestLeaf0/WestLeaf0Plate-1",
+   "b": "Hinge_WestLeaf0/WestLeaf0Grip-1",
+   "overlap": [
+    0.0475,
+    0.023,
+    0.0045
+   ],
+   "cross": [
+    -2.1961,
+    0.9792,
+    3.5095
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_WestLeaf0/WestLeaf0Plate1",
+   "b": "Hinge_WestLeaf0/WestLeaf0Grip1",
+   "overlap": [
+    0.0475,
+    0.023,
+    0.0045
+   ],
+   "cross": [
+    -2.1961,
+    0.9792,
+    3.5825
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_CookSouthLeaf0/CookSouthLeaf0Plate-1",
+   "b": "Hinge_CookSouthLeaf0/CookSouthLeaf0Grip-1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    2.226,
+    0.9792,
+    0.7522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_CookSouthLeaf0/CookSouthLeaf0Plate1",
+   "b": "Hinge_CookSouthLeaf0/CookSouthLeaf0Grip1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    2.302,
+    0.9792,
+    0.7522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_RoomDoorsLeaf0/RoomDoorsLeaf0Plate-1",
+   "b": "Hinge_RoomDoorsLeaf0/RoomDoorsLeaf0Grip-1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    5.848,
+    0.9792,
+    2.6522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_RoomDoorsLeaf0/RoomDoorsLeaf0Plate1",
+   "b": "Hinge_RoomDoorsLeaf0/RoomDoorsLeaf0Grip1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    5.924,
+    0.9792,
+    2.6522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_RoomDoorsLeaf1/RoomDoorsLeaf1Plate-1",
+   "b": "Hinge_RoomDoorsLeaf1/RoomDoorsLeaf1Grip-1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    10.956,
+    0.9792,
+    2.6522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_RoomDoorsLeaf1/RoomDoorsLeaf1Plate1",
+   "b": "Hinge_RoomDoorsLeaf1/RoomDoorsLeaf1Grip1",
+   "overlap": [
+    0.004499,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    11.032,
+    0.9792,
+    2.6522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_RoomDoorsLeaf2/RoomDoorsLeaf2Plate-1",
+   "b": "Hinge_RoomDoorsLeaf2/RoomDoorsLeaf2Grip-1",
+   "overlap": [
+    0.004499,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    11.388,
+    0.9792,
+    2.6522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_RoomDoorsLeaf2/RoomDoorsLeaf2Plate1",
+   "b": "Hinge_RoomDoorsLeaf2/RoomDoorsLeaf2Grip1",
+   "overlap": [
+    0.004499,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    11.464,
+    0.9792,
+    2.6522
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_ParentNorthLeaf0/ParentNorthLeaf0Plate-1",
+   "b": "Hinge_ParentNorthLeaf0/ParentNorthLeaf0Grip-1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    3.016,
+    0.9792,
+    6.1477
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_ParentNorthLeaf0/ParentNorthLeaf0Plate1",
+   "b": "Hinge_ParentNorthLeaf0/ParentNorthLeaf0Grip1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    3.092,
+    0.9792,
+    6.1477
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_SouthBedDoorLeaf0/SouthBedDoorLeaf0Plate-1",
+   "b": "Hinge_SouthBedDoorLeaf0/SouthBedDoorLeaf0Grip-1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    8.638,
+    0.9792,
+    6.4477
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_SouthBedDoorLeaf0/SouthBedDoorLeaf0Plate1",
+   "b": "Hinge_SouthBedDoorLeaf0/SouthBedDoorLeaf0Grip1",
+   "overlap": [
+    0.004499,
+    0.023,
+    0.0475
+   ],
+   "cross": [
+    8.714,
+    0.9792,
+    6.4477
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Rail0_025",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie0_046",
+   "overlap": [
+    0.037,
+    0.062,
+    0
+   ],
+   "cross": [
+    3.4556,
+    0.0231,
+    11.9699
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Rail0_025",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie1_01",
+   "overlap": [
+    0.037,
+    0.062,
+    0
+   ],
+   "cross": [
+    3.4764,
+    0.9842,
+    11.9699
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Rail0_025",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie2_264",
+   "overlap": [
+    0.037,
+    0.062,
+    0
+   ],
+   "cross": [
+    3.4764,
+    2.2382,
+    11.9699
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Rail0_975",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie0_046",
+   "overlap": [
+    0.037,
+    0.062,
+    0
+   ],
+   "cross": [
+    3.4556,
+    0.0231,
+    10.9451
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Rail0_975",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie1_01",
+   "overlap": [
+    0.037,
+    0.062,
+    0
+   ],
+   "cross": [
+    3.4764,
+    0.9842,
+    10.9451
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Rail0_975",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie2_264",
+   "overlap": [
+    0.037,
+    0.062,
+    0
+   ],
+   "cross": [
+    3.4764,
+    2.2382,
+    10.9451
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie0_046",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Panel",
+   "overlap": [
+    0.026,
+    0,
+    1.0248
+   ],
+   "cross": [
+    3.4571,
+    0.077,
+    10.952
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Tie1_01",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Panel",
+   "overlap": [
+    0.026,
+    0,
+    1.0248
+   ],
+   "cross": [
+    3.4571,
+    0.979,
+    10.952
+   ],
+   "reason": "阳台门框榫接"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Plate-1",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Grip-1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.047501
+   ],
+   "cross": [
+    3.428,
+    0.9792,
+    11.0722
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Plate1",
+   "b": "Hinge_BalconyDoorsLeaf0/BalconyDoorsLeaf0Grip1",
+   "overlap": [
+    0.0045,
+    0.023,
+    0.047501
+   ],
+   "cross": [
+    3.504,
+    0.9792,
+    11.0722
+   ],
+   "reason": "门把固定在底板"
+  },
+  {
+   "a": "@Node3D@64/FridgeDoor1/Dress_part_FridgeDoor1/Workshop/Fit_FridgeDoor1",
+   "b": "@Node3D@64/FridgePull1/Dress_part_FridgePull1/Workshop/Fit_FridgePull1",
+   "overlap": [
+    0.0332,
+    0.3722,
+    0.0262
+   ],
+   "cross": [
+    -0.5446,
+    0.4138,
+    0.4382
+   ],
+   "reason": "冰箱拉手固定"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey0",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3185,
+    0.4365,
+    7.382
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey1",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3415,
+    0.4365,
+    7.382
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey2",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3185,
+    0.4365,
+    7.401
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey3",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3415,
+    0.4365,
+    7.401
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey4",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3185,
+    0.4365,
+    7.42
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey5",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3415,
+    0.4365,
+    7.42
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey6",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3185,
+    0.4365,
+    7.439
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@230/RemoteShell",
+   "b": "@Node3D@230/RemoteKey7",
+   "overlap": [
+    0.013,
+    0.001,
+    0.01
+   ],
+   "cross": [
+    5.3415,
+    0.4365,
+    7.439
+   ],
+   "reason": "遥控器按键装配"
+  },
+  {
+   "a": "@Node3D@515/WoodenStick",
+   "b": "@Node3D@515/FrozenBar",
+   "overlap": [
+    0.015,
+    0.008,
+    0.002
+   ],
+   "cross": [
+    -0.6753,
+    0.5938,
+    0.23
+   ],
+   "reason": "雪糕包住木棍"
+  },
+  {
+   "a": "@Node3D@518/WoodenStick",
+   "b": "@Node3D@518/FrozenBar",
+   "overlap": [
+    0.015,
+    0.008,
+    0.002
+   ],
+   "cross": [
+    -0.5963,
+    0.5938,
+    0.23
+   ],
+   "reason": "雪糕包住木棍"
+  },
+  {
+   "a": "@Node3D@521/WoodenStick",
+   "b": "@Node3D@521/FrozenBar",
+   "overlap": [
+    0.015,
+    0.008,
+    0.002
+   ],
+   "cross": [
+    -0.5173,
+    0.5938,
+    0.23
+   ],
+   "reason": "雪糕包住木棍"
+  },
+  {
+   "a": "@Node3D@554/SpatulaGrip",
+   "b": "@Node3D@554/SpatulaNeck",
+   "overlap": [
+    0.005395,
+    0.008016,
+    0.011
+   ],
+   "cross": [
+    -0.6286,
+    0.9183,
+    -3.6018
+   ],
+   "reason": "锅铲柄和铲头装配"
+  },
+  {
+   "a": "@Node3D@554/SpatulaNeck",
+   "b": "@Node3D@554/@Node3D@557/SpatulaBlade",
+   "overlap": [
+    0.009118,
+    0.008016,
+    0.011
+   ],
+   "cross": [
+    -0.6489,
+    0.9144,
+    -3.6018
+   ],
+   "reason": "锅铲柄和铲头装配"
+  }
+ ],
+ "unreviewed": 0
+}

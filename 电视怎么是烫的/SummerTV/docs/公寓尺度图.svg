@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1120" width="1060" height="1120">
+<style>text{font:15px "Microsoft YaHei",sans-serif;fill:#253f39}.title{font-size:27px;font-weight:700}.micro{font-size:13px;fill:#536862}.dim{font-size:15px;font-weight:700;fill:#006f64}.zone{font-size:19px;font-weight:700}</style>
+<rect width="1060" height="1120" fill="#f9f7ee"/>
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse" x="5" y="10"><path d="M30 0H0V30" fill="none" stroke="#cfd5c6" stroke-width="1"/></pattern></defs>
+<text x="65.00" y="50.00" class="title" text-anchor="start">暑假公寓  /  关卡尺度图</text>
+<text x="66.00" y="78.00" class="micro" text-anchor="start">俯视 · 墙内净尺寸 · 每格 1 米</text>
+<text x="961.00" y="67.00" class="micro" text-anchor="end">电视怎么是烫的？     /     LEVEL 01</text>
+<rect x="254.69" y="87.21" width="553.00" height="806.16" fill="#eeeeDF" stroke="none"/>
+<rect x="434.10" y="87.21" width="237.00" height="806.16" fill="#e1ebdd" stroke="none"/>
+<rect x="254.69" y="87.21" width="553.00" height="806.16" fill="url(#grid)" stroke="none"/>
+<rect x="256.35" y="327.02" width="165.18" height="86.90" fill="#d4e6da" stroke="none"/>
+<rect x="249.72" y="83.54" width="4.97" height="332.93" fill="#42564c" stroke="none"/>
+<rect x="807.69" y="83.54" width="4.97" height="332.93" fill="#42564c" stroke="none"/>
+<rect x="249.44" y="414.21" width="308.16" height="5.08" fill="#42564c" stroke="none"/>
+<rect x="251.10" y="82.13" width="248.05" height="5.08" fill="#42564c" stroke="none"/>
+<rect x="633.94" y="82.13" width="177.34" height="5.08" fill="#42564c" stroke="none"/>
+<rect x="498.59" y="81.84" width="135.90" height="5.64" fill="#42564c" stroke="none"/>
+<rect x="429.40" y="85.37" width="4.70" height="182.26" fill="#42564c" stroke="none"/>
+<rect x="429.40" y="305.73" width="4.70" height="111.30" fill="#42564c" stroke="none"/>
+<rect x="671.10" y="85.23" width="4.70" height="88.03" fill="#42564c" stroke="none"/>
+<rect x="671.10" y="353.55" width="4.70" height="61.51" fill="#42564c" stroke="none"/>
+<rect x="428.30" y="267.63" width="6.91" height="2.25" fill="#42564c" stroke="none"/>
+<rect x="428.30" y="303.48" width="6.91" height="2.25" fill="#42564c" stroke="none"/>
+<rect x="258.00" y="401.51" width="161.31" height="2.82" fill="#42564c" stroke="none"/>
+<rect x="595.40" y="414.21" width="217.54" height="5.08" fill="#42564c" stroke="none"/>
+<rect x="675.80" y="284.20" width="7.80" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="709.40" y="284.20" width="54.00" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="789.20" y="284.20" width="18.60" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="754.70" y="286.00" width="3.60" height="128.10" fill="#42564c" stroke="none"/>
+<rect x="671.60" y="286.00" width="3.60" height="67.50" fill="#42564c" stroke="none"/>
+<rect x="560.60" y="759.72" width="2.10" height="7.50" fill="#42564c" stroke="none"/>
+<rect x="590.30" y="759.72" width="2.10" height="7.50" fill="#42564c" stroke="none"/>
+<rect x="332.61" y="155.69" width="69.00" height="21.60" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="283.16" y="179.14" width="20.40" height="20.40" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="578.56" y="109.92" width="65.47" height="18.34" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="494.37" y="178.48" width="40.50" height="18.90" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="484.85" y="277.98" width="58.43" height="17.96" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="484.55" y="294.12" width="59.03" height="6.14" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="541.09" y="275.82" width="4.77" height="23.19" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="482.26" y="275.82" width="4.77" height="23.19" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="592.24" y="243.57" width="38.10" height="17.10" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="697.38" y="202.06" width="72.00" height="16.89" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="703.01" y="222.32" width="12.75" height="12.15" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="727.01" y="222.32" width="12.75" height="12.15" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="751.01" y="222.32" width="12.75" height="12.15" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="773.99" y="131.08" width="30.94" height="17.77" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="693.80" y="344.80" width="47.40" height="62.40" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="743.00" y="394.60" width="13.20" height="12.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="779.00" y="382.00" width="27.00" height="27.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="764.00" y="290.50" width="15.00" height="12.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="596.00" y="751.77" width="24.00" height="9.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="503.82" y="183.30" width="21.60" height="13.20" fill="#7d978e" stroke="#5c736a"/>
+<rect x="603.00" y="243.59" width="17.70" height="11.70" fill="#7d978e" stroke="#5c736a"/>
+<rect x="701.27" y="207.46" width="16.23" height="9.09" fill="#7d978e" stroke="#5c736a"/>
+<rect x="725.27" y="207.46" width="16.23" height="9.09" fill="#7d978e" stroke="#5c736a"/>
+<rect x="749.27" y="207.46" width="16.23" height="9.09" fill="#7d978e" stroke="#5c736a"/>
+<text x="344.00" y="124.00" class="zone" text-anchor="middle">厨房</text>
+<text x="542.00" y="130.00" class="zone" text-anchor="middle">客厅</text>
+<text x="737.00" y="149.50" class="zone" text-anchor="middle">作业区</text>
+<text x="338.00" y="382.00" class="zone" text-anchor="middle">阳台</text>
+<text x="717.50" y="316.00" class="zone" text-anchor="middle">卧室</text>
+<text x="783.50" y="331.00" class="zone" text-anchor="middle">卫生间</text>
+<text x="365.00" y="191.50" class="micro" text-anchor="middle">灶台</text>
+<text x="294.50" y="214.00" class="micro" text-anchor="middle">冰箱</text>
+<text x="514.40" y="208.90" class="micro" text-anchor="middle">电视</text>
+<text x="515.00" y="313.00" class="micro" text-anchor="middle">沙发</text>
+<text x="612.50" y="275.50" class="micro" text-anchor="middle">双人卡带</text>
+<text x="734.60" y="251.50" class="micro" text-anchor="middle">三人书桌</text>
+<text x="717.50" y="379.00" class="micro" text-anchor="middle">床</text>
+<text x="792.50" y="397.00" class="micro" text-anchor="middle">淋浴</text>
+<text x="576.50" y="401.50" class="micro" text-anchor="middle">过道门</text>
+<text x="576.50" y="750.72" class="micro" text-anchor="middle">入户门</text>
+<text x="395.00" y="882.87" class="micro" text-anchor="middle">电梯</text>
+<text x="785.00" y="829.32" class="micro" text-anchor="middle">楼梯</text>
+<text x="278.00" y="457.00" class="micro" text-anchor="middle">上下铺</text>
+<text x="383.00" y="644.58" class="micro" text-anchor="middle">餐桌</text>
+<text x="791.00" y="558.97" class="micro" text-anchor="middle">洗衣机</text>
+<rect x="254.69" y="765.27" width="553.00" height="128.10" fill="#e4e7df" stroke="none"/>
+<rect x="557.60" y="413.22" width="2.10" height="7.05" fill="#42564c" stroke="none"/>
+<rect x="593.30" y="413.22" width="2.10" height="7.05" fill="#42564c" stroke="none"/>
+<rect x="249.71" y="417.78" width="4.98" height="480.68" fill="#42564c" stroke="none"/>
+<rect x="807.69" y="417.78" width="4.98" height="480.68" fill="#42564c" stroke="none"/>
+<rect x="249.71" y="893.37" width="562.96" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="508.85" y="419.28" width="3.60" height="105.00" fill="#42564c" stroke="none"/>
+<rect x="508.85" y="551.28" width="3.60" height="76.80" fill="#42564c" stroke="none"/>
+<rect x="508.85" y="700.08" width="3.60" height="61.59" fill="#42564c" stroke="none"/>
+<rect x="640.55" y="419.28" width="3.60" height="42.36" fill="#42564c" stroke="none"/>
+<rect x="640.55" y="488.65" width="3.60" height="88.33" fill="#42564c" stroke="none"/>
+<rect x="640.55" y="603.97" width="3.60" height="88.33" fill="#42564c" stroke="none"/>
+<rect x="640.55" y="719.30" width="3.60" height="42.36" fill="#42564c" stroke="none"/>
+<rect x="254.69" y="562.89" width="254.16" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="644.15" y="531.01" width="163.54" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="644.15" y="646.34" width="163.54" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="254.69" y="761.67" width="305.91" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="592.40" y="761.67" width="215.29" height="3.60" fill="#42564c" stroke="none"/>
+<rect x="255.89" y="424.38" width="29.40" height="61.80" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="255.59" y="504.78" width="18.00" height="33.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="485.75" y="426.03" width="21.00" height="13.50" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="490.25" y="470.28" width="18.00" height="36.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="359.00" y="650.58" width="48.00" height="27.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="255.44" y="637.08" width="13.50" height="54.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="256.49" y="574.59" width="9.60" height="9.60" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="794.04" y="439.15" width="13.50" height="72.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="704.92" y="423.78" width="24.00" height="18.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="737.17" y="426.03" width="13.50" height="7.50" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="788.79" y="563.47" width="18.00" height="18.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="791.19" y="597.97" width="15.00" height="18.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="745.89" y="697.10" width="61.80" height="38.40" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="644.75" y="725.67" width="18.00" height="33.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="514.25" y="709.47" width="11.40" height="30.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="254.99" y="870.87" width="6.60" height="18.00" fill="#bfa77f" stroke="#8f775b"/>
+<rect x="372.50" y="891.57" width="45.00" height="1.80" fill="#bfa77f" stroke="#8f775b"/>
+<text x="383.00" y="496.00" class="zone" text-anchor="middle">儿童房</text>
+<text x="383.00" y="718.00" class="zone" text-anchor="middle">餐厅</text>
+<text x="576.50" y="592.00" class="zone" text-anchor="middle">过道</text>
+<text x="725.00" y="478.00" class="zone" text-anchor="middle">储物间</text>
+<text x="713.00" y="592.00" class="zone" text-anchor="middle">洗衣房</text>
+<text x="695.00" y="682.00" class="zone" text-anchor="middle">客房</text>
+<text x="497.00" y="835.00" class="zone" text-anchor="middle">楼道</text>
+<path d="M512.45,619.00 L640.55,619.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M512.45,614.00 L512.45,624.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M640.55,614.00 L640.55,624.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<text x="576.50" y="613.00" class="dim" text-anchor="middle">过道 4.27 m</text>
+<path d="M254.69,877.00 L807.69,877.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M254.69,872.00 L254.69,882.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M807.69,872.00 L807.69,882.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<text x="531.19" y="871.00" class="dim" text-anchor="middle">楼道 4.27 m 宽</text>
+<path d="M254.69,70.00 L807.69,70.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M254.69,65.00 L254.69,75.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M807.69,65.00 L807.69,75.00" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<text x="531.19" y="64.00" class="dim" text-anchor="middle">整套 18.43 m</text>
+<path d="M434.10,377.50 L671.10,377.50" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M434.10,372.50 L434.10,382.50" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M671.10,372.50 L671.10,382.50" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<text x="552.60" y="371.50" class="dim" text-anchor="middle">客厅 7.90 m</text>
+<path d="M832.69,87.21 L832.69,893.37" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M827.69,87.21 L837.69,87.21" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<path d="M827.69,893.37 L837.69,893.37" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<g transform="translate(852.69,490.29) rotate(90)">
+<text x="0.00" y="0.00" class="dim" text-anchor="middle">26.87 m</text>
+</g>
+<path d="M432.10,286.68 L399.10,304.68" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<text x="394.10" y="310.68" class="dim" text-anchor="end">门净宽 1.12</text>
+<path d="M657.56,121.00 L683.56,110.50" fill="none" stroke="#00796c" stroke-width="1.4"/>
+<text x="687.56" y="110.50" class="dim" text-anchor="start">柜旁 0.90</text>
+<text x="66.00" y="1095.00" class="micro" text-anchor="start">中央客厅取参考教室的净宽、净深；厨房、作业区、卧室、卫生间和阳台按家庭玩法布置。</text>
+</svg>

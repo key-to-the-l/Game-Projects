@@ -1,0 +1,91 @@
+{
+  "appid": 5175310,
+  "build": "26775687",
+  "units": "Unity authoring units (project maps 1:1 to metres)",
+  "measurements": {
+    "child": {
+      "capsule_height": 1.0,
+      "radius": 0.1,
+      "model_floor_y": -0.0014,
+      "model_top_y": 1.1663,
+      "eye_bone_y": 0.9497,
+      "camera_y": 0.946,
+      "crawl_camera_y": 0.354
+    },
+    "adult": {
+      "capsule_height": 1.5,
+      "radius": 0.12,
+      "model_floor_y": -0.0,
+      "model_top_y": 2.0801,
+      "eye_bone_y": 1.8072,
+      "camera_y": 1.324
+    },
+    "player_camera_target_y": 1.65,
+    "room": {
+      "inner_xz": [
+        7.9,
+        10.9
+      ],
+      "inner_faces": [
+        -3.9497996908035846,
+        3.9500000009663694,
+        -4.949999999254942,
+        5.949998677103746
+      ],
+      "ceiling_underside_y": 2.938,
+      "door_leaf_xyz": [
+        [
+          0.043,
+          2.116,
+          1.111
+        ],
+        [
+          0.043,
+          2.116,
+          1.112
+        ]
+      ]
+    },
+    "class_layout": {
+      "desk_count": 32,
+      "desk_xyz_median": [
+        0.8,
+        0.7,
+        0.563
+      ],
+      "row_z_centres_at_x2_8": [
+        -2.2,
+        -0.85,
+        0.5,
+        1.85,
+        3.2,
+        4.55
+      ],
+      "row_pitch": 1.35
+    },
+    "chair": {
+      "seat_xyz": [
+        0.425,
+        0.42,
+        0.405
+      ],
+      "seat_top_y": 0.4203,
+      "back_top": 0.7653
+    },
+    "open_book": [
+      0.541,
+      0.014,
+      0.303
+    ],
+    "lesson_book": [
+      0.277,
+      0.01,
+      0.342
+    ],
+    "bus_tv_collision_xyz": [
+      0.683,
+      1.008,
+      0.421
+    ]
+  }
+}

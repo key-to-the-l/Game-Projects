@@ -1,0 +1,33 @@
+{"id": "1796023905216502900", "frames": 10, "events": [[0, "click", 300, 528]], "label": "01-menu-LAN", "film": true, "quit": false}
+{"id": "1796023919030362400", "frames": 14, "events": [[0, "click", 200, 240]], "label": "host", "film": true, "quit": false}
+{"id": "1796024002864809600", "frames": 25, "events": [], "label": "lobby", "film": true, "quit": false}
+{"id": "1796024036975636400", "frames": 50, "events": [[0, "click", 210, 436]], "label": "spawn", "film": true, "quit": false}
+{"id": "1796024051122771100", "frames": 55, "events": [[0, "tap", "F1"]], "label": "first-use", "film": true, "quit": false}
+{"id": "1796024071091362000", "frames": 90, "events": [[0, "tap", "F1"], [10, "tap", "E"]], "label": "approach-crt", "film": true, "quit": false}
+{"id": "1796024089125308400", "frames": 85, "events": [], "label": "seat-and-reach", "film": true, "quit": false}
+{"id": "1796024104742024800", "frames": 65, "events": [[5, "tap", "E"]], "label": "detour", "film": true, "quit": false}
+{"id": "1796024122998579700", "frames": 180, "events": [[100, "tap", "E"]], "label": "tube-on", "film": true, "quit": false}
+{"id": "1796024139589807000", "frames": 492, "events": [[438, "tap", "E"], [475, "look", -670, -230]], "label": "first-scores", "film": true, "quit": false}
+{"id": "1796024156085009000", "frames": 118, "events": [[3, "look", -270, 40], [6, "down", "W"], [114, "up", "W"]], "label": "out-of-kitchen", "film": true, "quit": false}
+{"id": "1796024172488270700", "frames": 63, "events": [[0, "look", -163, 62], [1, "down", "W"], [46, "up", "W"]], "label": "inspect-children", "film": true, "quit": false}
+{"id": "1796024185904537400", "frames": 12, "events": [[1, "tap", "F"]], "label": "charge-dialog", "film": true, "quit": false}
+{"id": "1796024201315768100", "frames": 55, "events": [[1, "tap", "2"], [21, "look", 65, 20], [40, "tap", "E"]], "label": "wrong-charge-and-next", "film": true, "quit": false}
+{"id": "1796024215001232600", "frames": 312, "events": [[0, "look", -118, 20], [301, "tap", "E"]], "label": "caught-first", "film": true, "quit": false}
+{"id": "1796024232562764400", "frames": 70, "events": [[0, "down", "W"], [24, "up", "W"], [32, "tap", "E"]], "label": "second-capture", "film": true, "quit": false}
+{"id": "1796024246582225200", "frames": 65, "events": [[0, "look", 166, -9], [15, "tap", "E"]], "label": "match1-finish", "film": true, "quit": false}
+{"id": "1796024263964267700", "frames": 60, "events": [[2, "click", 630, 491]], "label": "rematch-spawn", "film": true, "quit": false}
+{"id": "1796024284317430600", "frames": 100, "events": [], "label": "instructions-exit", "film": true, "quit": false}
+{"id": "1796024300407057000", "frames": 100, "events": [], "label": "client-left-tv-on", "film": true, "quit": false}
+{"id": "1796024314213992800", "frames": 210, "events": [], "label": "client-return", "film": true, "quit": false}
+{"id": "1796024331886805000", "frames": 124, "events": [[22, "tap", "E"]], "label": "find-fridge", "film": true, "quit": false}
+{"id": "1796024347627788600", "frames": 144, "events": [], "label": "take-ice", "film": true, "quit": false}
+{"id": "1796024362948146600", "frames": 230, "events": [], "label": "fridge-path", "film": true, "quit": false}
+{"id": "1796024380861246100", "frames": 248, "events": [[3, "tap", "E"], [205, "look", -680, -220]], "label": "ice-eaten", "film": true, "quit": false}
+{"id": "1796024398123287500", "frames": 112, "events": [[2, "look", 610, 0]], "label": "through-door", "film": true, "quit": false}
+{"id": "1796024413783274500", "frames": 126, "events": [[1, "tap", "E"], [68, "look", -850, -20], [71, "down", "W"], [120, "up", "W"]], "label": "return-to-siblings", "film": true, "quit": false}
+{"id": "1796024429852261500", "frames": 70, "events": [[4, "down", "W"], [58, "up", "W"]], "label": "door-jamb-detour", "film": true, "quit": false}
+{"id": "1796024445609848300", "frames": 106, "events": [[2, "down", "D"], [18, "up", "D"], [20, "look", 154, -27], [24, "down", "W"], [85, "up", "W"]], "label": "arrive-TV", "film": true, "quit": false}
+{"id": "1796024470359607600", "frames": 1840, "events": [[0, "look", -1020, -22], [40, "down", "W"], [66, "up", "W"]], "label": "cooperate-by-watching", "film": true, "quit": false}
+{"id": "1796024541988459700", "frames": 2330, "events": [[0, "look", 240, 20], [200, "tap", "E"], [600, "look", -400, 0]], "label": "children-to-goal", "film": true, "quit": false}
+{"id": "1796024602897628500", "frames": 40, "events": [], "label": "match2-scoreboard", "film": true, "quit": false}
+{"id": "1796024958884494400", "frames": 8, "events": [], "label": "", "film": true, "quit": true}

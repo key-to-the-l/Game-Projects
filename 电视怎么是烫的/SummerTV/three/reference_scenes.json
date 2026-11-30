@@ -1,0 +1,343 @@
+{
+ "source": "Worst Class Ever, AppID 5175310, Build 26775687; collider bounds only",
+ "measurements": {
+  "modules": {
+   "Jiaoshi1": {
+    "name": "教室",
+    "collider_footprint_xz": [
+     16.941,
+     19.379
+    ],
+    "height": 3.963,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "JietiClass": {
+    "name": "阶梯教室",
+    "collider_footprint_xz": [
+     19.155,
+     26.957
+    ],
+    "height": 5.25,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "TiYu": {
+    "name": "体育课",
+    "collider_footprint_xz": [
+     37.795,
+     55.068
+    ],
+    "height": 4.02,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "DiannaoClass": {
+    "name": "电脑课",
+    "collider_footprint_xz": [
+     17.29,
+     19.379
+    ],
+    "height": 3.469,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "YewanClass": {
+    "name": "晚自习",
+    "collider_footprint_xz": [
+     16.941,
+     19.379
+    ],
+    "height": 3.469,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "ChuanSongDai": {
+    "name": "传送带课",
+    "collider_footprint_xz": [
+     18.509,
+     19.379
+    ],
+    "height": 3.469,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "HuoGuo": {
+    "name": "火锅",
+    "collider_footprint_xz": [
+     17.984,
+     19.379
+    ],
+    "height": 3.469,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "Toilet": {
+    "name": "厕所",
+    "collider_footprint_xz": [
+     19.958,
+     19.379
+    ],
+    "height": 4.56,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "Sushe": {
+    "name": "宿舍",
+    "collider_footprint_xz": [
+     21.037,
+     19.379
+    ],
+    "height": 3.235,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   },
+   "KaoChang": {
+    "name": "考场",
+    "collider_footprint_xz": [
+     16.941,
+     19.379
+    ],
+    "height": 3.963,
+    "lift_xz": [
+     3.389,
+     2.95
+    ]
+   }
+  },
+  "classroom_block": {
+   "corridor_width": 4.27,
+   "stair_hall_xz": [
+    5.9,
+    7.95
+   ],
+   "lift_shaft_xz": [
+    3.013,
+    2.91
+   ],
+   "interior_depth": 26.872,
+   "ceiling_underside_y": 2.938
+  },
+  "dormitory": {
+   "corridor_width": 4.175,
+   "room_xz": [
+    8.054,
+    4.787
+   ],
+   "rooms": 6
+  },
+  "pe_hall_xz": [
+   28.189,
+   43.071
+  ],
+  "settings": {
+   "level6": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level7": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level8": {
+    "footprint_xz": [
+     7.807,
+     10.839
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level9": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level10": {
+    "footprint_xz": [
+     10.711,
+     14.049
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level11": {
+    "footprint_xz": [
+     11.071,
+     13.837
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level12": {
+    "footprint_xz": [
+     10.353,
+     14.143
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level13": {
+    "footprint_xz": [
+     8.38,
+     10.801
+    ],
+    "main": "DianNaosimple"
+   },
+   "level14": {
+    "footprint_xz": [
+     8.38,
+     10.927
+    ],
+    "main": "DianNaosimple"
+   },
+   "level15": {
+    "footprint_xz": [
+     8.38,
+     10.894
+    ],
+    "main": "DianNaosimple"
+   },
+   "level16": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level17": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level18": {
+    "footprint_xz": [
+     7.807,
+     10.839
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level19": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level20": {
+    "footprint_xz": [
+     8.94,
+     13.183
+    ],
+    "main": "ChuanSongDai"
+   },
+   "level21": {
+    "footprint_xz": [
+     8.94,
+     13.183
+    ],
+    "main": "ChuanSongDai"
+   },
+   "level22": {
+    "footprint_xz": [
+     8.94,
+     13.183
+    ],
+    "main": "ChuanSongDai"
+   },
+   "level23": {
+    "footprint_xz": [
+     8.473,
+     11.809
+    ],
+    "main": "HotPot"
+   },
+   "level24": {
+    "footprint_xz": [
+     10.743,
+     15.398
+    ],
+    "main": "CeSuo"
+   },
+   "level25": {
+    "footprint_xz": [
+     15.237,
+     10.4
+    ],
+    "main": "roomRoot"
+   },
+   "level26": {
+    "footprint_xz": [
+     26.402,
+     38.995
+    ],
+    "main": "ShouHuoJi"
+   },
+   "level27": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level28": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level29": {
+    "footprint_xz": [
+     7.807,
+     10.839
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level30": {
+    "footprint_xz": [
+     7.807,
+     10.795
+    ],
+    "main": "School_desk_chair_01_M"
+   },
+   "level31": {
+    "footprint_xz": [
+     8.473,
+     11.809
+    ],
+    "main": "FangZhuoZi"
+   },
+   "level32": {
+    "footprint_xz": [
+     5.33,
+     19.098
+    ],
+    "main": "Chair"
+   }
+  }
+ }
+}

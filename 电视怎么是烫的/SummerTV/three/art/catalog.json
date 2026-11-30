@@ -1,0 +1,2639 @@
+{
+ "mesh_nodes": {
+  "Parquet": {
+   "room": "living",
+   "visual": "live / shader"
+  },
+  "Ceiling": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "LeftWall": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "LeftWallPaint": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "LeftWallRail": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "LeftWallSkirt": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "RightWall": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "RightWallPaint": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "RightWallRail": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "RightWallSkirt": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "FrontWall": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "FrontWallPaint": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "FrontWallRail": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "FrontWallSkirt": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "FrontWallEast": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "FrontWallEastPaint": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "FrontWallEastRail": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "FrontWallEastSkirt": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "HallLintel": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "HallDoorpost0": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "HallDoorpost1": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "RearKitchen": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "RearKitchenPaint": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "RearKitchenRail": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "RearKitchenSkirt": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "RearStudy": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "RearStudyPaint": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "RearStudyRail": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "RearStudySkirt": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WindowBase": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "WindowLintel": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "Sill": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "WindowStile0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "WindowStile1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "WindowStile2": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "WindowStile3": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "WindowCross": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain0_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain0_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain0_2": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain0_3": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain0_4": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain1_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain1_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain1_2": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain1_3": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Curtain1_4": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "CurtainRod": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Building0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow0_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow0_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow0_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow0_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Building1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow1_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow1_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow1_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow1_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Building2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow2_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow2_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow2_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow2_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Building3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow3_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow3_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow3_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow3_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Building4": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow4_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow4_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow4_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow4_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Building5": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow5_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow5_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow5_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow5_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Building6": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow6_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow6_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow6_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow6_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Building7": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow7_0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow7_1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow7_2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "FarWindow7_3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Tree0": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Tree1": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Tree2": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Tree3": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "Tree4": {
+   "room": "outside",
+   "visual": "authored mesh"
+  },
+  "KitchenPartition": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "KitchenPartitionPaint": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "KitchenPartitionRail": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "KitchenPartitionSkirt": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "KitchenReturn": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "KitchenReturnPaint": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "KitchenReturnRail": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "KitchenReturnSkirt": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "KitchenLintel": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "KitchenDoorpost0": {
+   "room": "kitchen",
+   "visual": "architectural mesh"
+  },
+  "KitchenDoorpost1": {
+   "room": "balcony",
+   "visual": "architectural mesh"
+  },
+  "StudyWing": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "StudyWingPaint": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "StudyWingRail": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "StudyWingSkirt": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "StudyReturn": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "StudyReturnPaint": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "StudyReturnRail": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "StudyReturnSkirt": {
+   "room": "bedroom",
+   "visual": "architectural mesh"
+  },
+  "WingNorthA": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthAPaint": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthASkirt": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthB": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthBPaint": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthBSkirt": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthC": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthCPaint": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "WingNorthCSkirt": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "BedWest": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "BedWestPaint": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "BedWestSkirt": {
+   "room": "living",
+   "visual": "architectural mesh"
+  },
+  "BathWall": {
+   "room": "bath",
+   "visual": "architectural mesh"
+  },
+  "BathWallPaint": {
+   "room": "bath",
+   "visual": "architectural mesh"
+  },
+  "BathWallSkirt": {
+   "room": "bath",
+   "visual": "architectural mesh"
+  },
+  "BedLintel": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "BathLintel": {
+   "room": "study",
+   "visual": "architectural mesh"
+  },
+  "BedFrame": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "Mattress": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "Headboard": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "Quilt": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "Pillow-1": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "Pillow1": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "Nightstand": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "Alarm": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "BedRug": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "ShowerTray": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerWallTile": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerHead": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "BathCurtainRod": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerCurtain0": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerCurtain1": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerCurtain2": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerCurtain3": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerCurtain4": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ShowerCurtain5": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "Basin": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "BasinVanity": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "MirrorFrame": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "MirrorGlass": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "BasinTap": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "BathMat": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "TowelRail": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "Towel": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "Toilet": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "ToiletTank": {
+   "room": "bath",
+   "visual": "authored mesh"
+  },
+  "WingFloor": {
+   "room": "hall",
+   "visual": "live / shader"
+  },
+  "WingCeiling": {
+   "room": "hall",
+   "visual": "architectural mesh"
+  },
+  "WingWest": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "WingWestPaint": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "WingWestSkirt": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "WingEast": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "WingEastPaint": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "WingEastSkirt": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "CorridorSouth": {
+   "room": "landing",
+   "visual": "architectural mesh"
+  },
+  "CorridorSouthPaint": {
+   "room": "landing",
+   "visual": "architectural mesh"
+  },
+  "CorridorSouthSkirt": {
+   "room": "landing",
+   "visual": "architectural mesh"
+  },
+  "HallWest0": {
+   "room": "kids",
+   "visual": "architectural mesh"
+  },
+  "HallWest0Paint": {
+   "room": "kids",
+   "visual": "architectural mesh"
+  },
+  "HallWest0Skirt": {
+   "room": "kids",
+   "visual": "architectural mesh"
+  },
+  "HallWest1": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "HallWest1Paint": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "HallWest1Skirt": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "HallWest2": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "HallWest2Paint": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "HallWest2Skirt": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "HallWestLintel0": {
+   "room": "kids",
+   "visual": "architectural mesh"
+  },
+  "HallWestLintel1": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "HallEast0": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "HallEast0Paint": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "HallEast0Skirt": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "HallEast1": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "HallEast1Paint": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "HallEast1Skirt": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "HallEast2": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "HallEast2Paint": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "HallEast2Skirt": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "HallEast3": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "HallEast3Paint": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "HallEast3Skirt": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "HallEastLintel0": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "HallEastLintel1": {
+   "room": "laundry",
+   "visual": "architectural mesh"
+  },
+  "HallEastLintel2": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "KidsSplit0": {
+   "room": "kids",
+   "visual": "architectural mesh"
+  },
+  "KidsSplit0Paint": {
+   "room": "kids",
+   "visual": "architectural mesh"
+  },
+  "KidsSplit0Skirt": {
+   "room": "kids",
+   "visual": "architectural mesh"
+  },
+  "EastSplitA0": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "EastSplitA0Paint": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "EastSplitA0Skirt": {
+   "room": "store",
+   "visual": "architectural mesh"
+  },
+  "EastSplitB0": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "EastSplitB0Paint": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "EastSplitB0Skirt": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "EntryWall0": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "EntryWall0Paint": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "EntryWall0Skirt": {
+   "room": "dining",
+   "visual": "architectural mesh"
+  },
+  "EntryWall1": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "EntryWall1Paint": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "EntryWall1Skirt": {
+   "room": "guest",
+   "visual": "architectural mesh"
+  },
+  "FrontLintel": {
+   "room": "hall",
+   "visual": "architectural mesh"
+  },
+  "FrontDoorpost0": {
+   "room": "hall",
+   "visual": "architectural mesh"
+  },
+  "FrontDoorpost1": {
+   "room": "hall",
+   "visual": "architectural mesh"
+  },
+  "FrontDoorLeaf": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "ShoeRack": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "Shoe0": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "Shoe1": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "Shoe2": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "KeyHook": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "HallRunner": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "CoatStand": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "FamilyPhoto0": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "FamilyPhoto1": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "FamilyPhoto2": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "UmbrellaStand": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "ShoeBench": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "HallLampShade": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "HallLamp2Shade": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "BunkBase": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkMattressLow": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkQuiltLow": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkPillowLow": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkPost0": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkPost1": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkPost2": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkPost3": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkUpper": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkMattressHigh": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkQuiltHigh": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkPillowHigh": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "BunkRail": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "GuardUpright0": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "GuardUpright1": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "LadderRail0": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "LadderRail1": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "LadderRung0": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "LadderRung1": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "LadderRung2": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidDesk": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidDeskLeg0": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidDeskLeg1": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidDeskLeg2": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidDeskLeg3": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidStool": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "Workbook": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidWindow": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidWindowSill": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "ToyChest": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "ToyBall": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "Wardrobe": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidsRug": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "StarPoster": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "KidsLampShade": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "DiningTop": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningLeg0": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningLeg1": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningLeg2": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningLeg3": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningSeat0": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningBack0": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningStem0": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningSeat1": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningBack1": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningStem1": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningSeat2": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningBack2": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningStem2": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningSeat3": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningBack3": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningStem3": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningSideboard": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "FruitBowl": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "Orange0": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "Orange1": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "Orange2": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "WaterDispenser": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "WaterBottle": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningWindow": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "WallClock": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "DiningLampShade": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "StoreShelf": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox0_0": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox0_1": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox0_2": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox1_0": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox1_1": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox1_2": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox2_0": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox2_1": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreBox2_2": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "Cartons": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "Suitcase": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "MopBucket": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "StoreLampShade": {
+   "room": "store",
+   "visual": "authored mesh"
+  },
+  "WashMachine": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "Porthole": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "UtilitySink": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "SinkStand": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "LaundryBasket": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "DryingBar0": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "DryingDrop0_0": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "DryingDrop0_1": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "DryingBar1": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "DryingDrop1_0": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "DryingDrop1_1": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "ClothesLine0": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "ClothesLine1": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "ClothesLine2": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "ClothesLine3": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "Laundry0": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "Laundry1": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "Laundry2": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "LaundryLampShade": {
+   "room": "laundry",
+   "visual": "authored mesh"
+  },
+  "GuestBed": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "GuestMattress": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "GuestQuilt": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "GuestPillow": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "GuestWardrobe": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "GuestWindow": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "GuestLampShade": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "CorridorTiles": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "LiftFrame": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "LiftDoor0": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "LiftDoor1": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "LiftButtons": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "LiftPlaque": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "NeighborDoor": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "NeighborPlaque": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "NeighborMat": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "HomePlaque": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "HomeMat": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "FireDoor": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "ExitPlaque": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "FireHose": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "CorridorWindow": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "CorridorLamp0Shade": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "CorridorLamp1Shade": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "GardenBedroom": {
+   "room": "bedroom",
+   "visual": "authored mesh"
+  },
+  "GardenGuest": {
+   "room": "guest",
+   "visual": "authored mesh"
+  },
+  "SpaceKids": {
+   "room": "kids",
+   "visual": "authored mesh"
+  },
+  "GardenDining": {
+   "room": "dining",
+   "visual": "authored mesh"
+  },
+  "NoticeLanding": {
+   "room": "landing",
+   "visual": "authored mesh"
+  },
+  "NoticeHall": {
+   "room": "hall",
+   "visual": "authored mesh"
+  },
+  "BalconyTiles": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar0": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar1": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar2": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar3": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar4": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar5": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar6": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar7": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar8": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyBar9": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyRail": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "TelevisionStand": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "TelevisionStandDrawer0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "TelevisionStandPull0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "TelevisionStandDrawer1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "TelevisionStandPull1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "TelevisionStandFoot-1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "TelevisionStandFoot1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "LaceRunner": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "TelevisionShell": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "Bezel": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "TubePicture": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "ChannelKnob0": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "ChannelKnob1": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "SpeakerSlat0": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "SpeakerSlat1": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "SpeakerSlat2": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "SpeakerSlat3": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "SpeakerSlat4": {
+   "room": "living",
+   "visual": "crt98"
+  },
+  "Aerial-1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Aerial1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "LivingRug": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugBorder": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugField": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch0_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch0_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch1_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch1_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch2_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch2_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch3_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch3_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch4_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch4_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch5_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch5_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch6_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch6_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch7_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch7_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch8_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch8_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch9_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch9_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch10_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch10_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch11_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch11_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch12_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch12_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch13_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch13_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch14_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch14_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch15_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch15_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch16_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch16_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch17_0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "RugStitch17_1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SofaSeat": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SofaBack": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SofaArm-1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Cushion-1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SofaArm1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Cushion1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "ThrowPillow": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameTable": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameTableDrawer0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameTablePull0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameTableDrawer1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameTablePull1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameTableFoot-1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameTableFoot1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameShell": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GameBezel": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "GamePicture": {
+   "room": "living",
+   "visual": "live / shader"
+  },
+  "Console": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Cartridge": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "Pad-1": {
+   "room": "part_Padminus1",
+   "visual": "authored mesh"
+  },
+  "Pad1": {
+   "room": "part_Pad1",
+   "visual": "authored mesh"
+  },
+  "Counter": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "CounterDrawer0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "CounterPull0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "CounterDrawer1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "CounterPull1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "CounterFoot-1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "CounterFoot1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Countertop": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "SplashCore": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "SplashBack": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile0_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile0_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile0_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile0_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile0_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile1_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile1_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile1_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile1_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile1_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile2_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile2_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile2_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile2_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile2_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile3_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile3_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile3_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile3_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile3_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile4_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile4_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile4_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile4_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile4_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile5_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile5_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile5_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile5_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile5_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile6_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile6_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile6_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile6_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile6_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile7_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile7_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile7_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile7_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile7_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile8_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile8_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile8_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile8_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile8_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile9_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile9_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile9_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile9_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile9_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile10_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile10_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile10_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile10_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile10_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile11_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile11_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile11_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile11_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile11_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile12_0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile12_1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile12_2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile12_3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Tile12_4": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "SplashCap": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "SplashEnd0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "SplashEnd1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "SplashSeal": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Hob": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Grate0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Grate1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Grate2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Grate3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Flame": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "Pan": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "PanRim": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "PanHandle": {
+   "room": "part_PanHandle",
+   "visual": "authored mesh"
+  },
+  "FriedEgg": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "Yolk": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "StoveKnob0": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "StoveKnob1": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "ServePlate": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "EggCarton": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "RawEgg0": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "RawEgg1": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "RawEgg2": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "RawEgg3": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "RawEgg4": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "RawEgg5": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "ShellSaucer": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "SpatulaRest": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Dish0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Dish1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Dish2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Dish3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Fridge": {
+   "room": "kitchen",
+   "visual": "live / shader"
+  },
+  "FridgeFoot0": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "FridgeFoot1": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "FridgeFoot2": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "FridgeFoot3": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "FridgeDoor0": {
+   "room": "part_FridgeDoor0",
+   "visual": "authored mesh"
+  },
+  "FridgePull0": {
+   "room": "part_FridgePull0",
+   "visual": "authored mesh"
+  },
+  "FridgeDoor1": {
+   "room": "part_FridgeDoor1",
+   "visual": "authored mesh"
+  },
+  "FridgePull1": {
+   "room": "part_FridgePull1",
+   "visual": "authored mesh"
+  },
+  "FridgeNote": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "DeskTop": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "DeskSide-1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "DeskSide1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "BookCover0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Page0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink0_0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink0_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink0_2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairSeat0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairLeg0_-1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairLeg0_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairBack0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "BookCover1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Page1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink1_0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink1_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink1_2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairSeat1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairLeg1_-1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairLeg1_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairBack1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "BookCover2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Page2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink2_0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink2_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Ink2_2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairSeat2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairLeg2_-1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairLeg2_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ChairBack2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Shelf": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ShelfHole0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine0_0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine0_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine0_2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine0_3": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine0_4": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ShelfHole1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine1_0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine1_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine1_2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine1_3": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine1_4": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ShelfHole2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine2_0": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine2_1": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine2_2": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine2_3": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "Spine2_4": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "ArtFrame": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "ArtPrint": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "ArtSun": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "StudyPrintFrame": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "StudyPrintPrint": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "StudyPrintSun": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "KitchenCalendarFrame": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "KitchenCalendarPrint": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "KitchenCalendarSun": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "Sideboard": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SideboardDrawer0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SideboardPull0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SideboardDrawer1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SideboardPull1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SideboardFoot-1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "SideboardFoot1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernPot": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernLeaf0": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernLeaf1": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernLeaf2": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernLeaf3": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernLeaf4": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernLeaf5": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "FernLeaf6": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "BalconyFernPot": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyFernLeaf0": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyFernLeaf1": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyFernLeaf2": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyFernLeaf3": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyFernLeaf4": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyFernLeaf5": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "BalconyFernLeaf6": {
+   "room": "balcony",
+   "visual": "authored mesh"
+  },
+  "Thermos": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "ThermosLid": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "PendantWire888": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "PendantShade888": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "PendantGlow888": {
+   "room": "living",
+   "visual": "authored mesh"
+  },
+  "PendantWire891": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "PendantShade891": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "PendantGlow891": {
+   "room": "kitchen",
+   "visual": "authored mesh"
+  },
+  "PendantWire894": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "PendantShade894": {
+   "room": "study",
+   "visual": "authored mesh"
+  },
+  "PendantGlow894": {
+   "room": "study",
+   "visual": "authored mesh"
+  }
+ },
+ "batch_triangles": {
+  "living": 31430,
+  "kitchen": 15310,
+  "study": 11492,
+  "balcony": 17162,
+  "bedroom": 2520,
+  "outside": 15320,
+  "bath": 10278,
+  "hall": 5676,
+  "dining": 10484,
+  "guest": 2510,
+  "landing": 3948,
+  "kids": 8188,
+  "store": 9778,
+  "laundry": 5730,
+  "part_Padminus1": 1204,
+  "part_Pad1": 1204,
+  "part_PanHandle": 108,
+  "part_FridgeDoor0": 324,
+  "part_FridgePull0": 324,
+  "part_FridgeDoor1": 216,
+  "part_FridgePull1": 324
+ }
+}
