@@ -2,9 +2,9 @@
 
 把同一只原创角色带过设定稿、动作舞台和档案卡：给石蛋换一件靛蓝短褂，写下它的口头禅，再点「打招呼」，它就会穿着刚选的衣服说出那句话。
 
-**[在线试玩](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/main/oc-planet/play.html)** · **[观看或下载中文配音演示（MP4，3 分 13 秒）](https://raw.githubusercontent.com/key-to-the-l/Game-Projects/main/oc-planet/media/walkthrough.mp4)** · [视频章节与讲解词](./media/walkthrough.md)
+**[在线试玩](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/main/oc-planet/play.html)** · **[观看中文配音演示（MP4，3 分 13 秒）](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/main/oc-planet/watch.html)** · [视频章节与讲解词](./media/walkthrough.md)
 
-[![OC 星球：中文配音玩法实录](./media/cover.jpg)](https://raw.githubusercontent.com/key-to-the-l/Game-Projects/main/oc-planet/media/walkthrough.mp4)
+[![OC 星球：中文配音玩法实录](./media/cover.jpg)](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/main/oc-planet/watch.html)
 
 | 视频时间 | 可以怎样玩 |
 |---|---|
