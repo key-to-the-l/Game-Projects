@@ -1,0 +1,86 @@
+{
+  "schema": "oc-dna/0.3",
+  "oc_id": "oc_zatvo5",
+  "meta": {
+    "name": "蓝团",
+    "creator": "local_user",
+    "version": 1,
+    "license": "friends_can_coplay",
+    "created_at": "2026-11-30T13:29:17.708Z",
+    "updated_at": "2026-11-30T13:30:43.646Z"
+  },
+  "appearance": {
+    "body": {
+      "template": "monkey_hero_sheet",
+      "species": "行者猴"
+    },
+    "art": {
+      "type": "sheet_sprites",
+      "sheet": "assets/sheet/sheet.png",
+      "manifest": "assets/sheet/sprites.json"
+    },
+    "parts": [
+      {
+        "slot": "fur",
+        "asset": "fur_brown"
+      },
+      {
+        "slot": "top",
+        "asset": "top_indigo"
+      },
+      {
+        "slot": "sash",
+        "asset": "sash_yellow"
+      },
+      {
+        "slot": "pants",
+        "asset": "pants_navy"
+      },
+      {
+        "slot": "band",
+        "asset": "band_red"
+      },
+      {
+        "slot": "eyes",
+        "asset": "eyes_gold"
+      },
+      {
+        "slot": "staff",
+        "asset": "staff_jade"
+      }
+    ],
+    "signature_features": [
+      "冲天炸毛",
+      "金箍",
+      "如意棒",
+      "交领短褂",
+      "手脚绷带",
+      "卷尾"
+    ]
+  },
+  "expression": {
+    "default": "laugh"
+  },
+  "persona": {
+    "tags": [
+      "吃货",
+      "元气满满",
+      "温柔"
+    ],
+    "catchphrase": "好桃子，大家分！",
+    "likes": [
+      "水蜜桃",
+      "交朋友"
+    ],
+    "dislikes": [
+      "空篮子"
+    ],
+    "backstory": "住在山腰的小行者，梦想把山上的桃子分给朋友。"
+  },
+  "motion_style": {
+    "idle": "bouncy",
+    "energy": 0.7,
+    "signature": "eat"
+  },
+  "relations": []
+}

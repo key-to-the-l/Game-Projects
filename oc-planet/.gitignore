@@ -1,0 +1,8 @@
+offline.html
+__pycache__/
+tools/walkthrough/audio/
+tools/walkthrough/capture/
+tools/walkthrough/render/
+tools/walkthrough/media/
+tools/walkthrough/timeline.json
+tools/walkthrough/blue-*
