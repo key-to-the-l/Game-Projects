@@ -80,7 +80,7 @@ for k,m in batches.items():
             if nm.startswith('Fit_TelevisionStand'):
                 for kind,c in list(mm):
                     if kind in ('beech','timber'):mm[kind,'916c49'].extend(mm.pop((kind,c)))
-    m.save(ROOT/'three'/file,imgs);inst('Dress_'+k,file,p,ang,parent)
+    m.save(ROOT/'three'/file,imgs,pack_tints=True);inst('Dress_'+k,file,p,ang,parent)
 inst('CRT98','art_samples/crt98.glb',place('tv',np.array(kit.records['TelevisionShell'][1])-[0,.28,0]),groups['tv'][2])
 def item(key,group,p):
     q=place(group,p);marker('Aim_'+key,q[0],q[2],q[1])
@@ -170,6 +170,22 @@ for n,axis,f,a,b,*opts in walls:
                 if abs(x-a)<.001:a-=T/2
                 if abs(x-b)<.001:b+=T/2
     wall(n,axis,f,a,b,*opts)
+# Do not feed glass, doors, railings or decorative panels into occlusion culling.
+# Each quad is inset on every edge of a solid piece, leaving actual openings clear.
+# Optional measured experiment, not shipped by default: software wall culling
+# cost more frame time than it saved in the Compatibility renderer on this route.
+import sys
+if '--wall-occluder' in sys.argv:
+    occ_verts=[];occ_tris=[]
+    for point,extent in plaster:
+        x,y,z=point;dx,dy,dz=extent
+        if dy<.28 or max(dx,dz)<.25:continue
+        up=np.array([0,dy*.5-.018,0]);span=np.array([dx*.5-.018,0,0]) if dx>=dz else np.array([0,0,dz*.5-.018])
+        start=len(occ_verts)
+        occ_verts.extend(np.asarray(point)+sx*span+sy*up for sx,sy in [(-1,-1),(1,-1),(1,1),(-1,1)])
+        occ_tris.extend(start+i for i in [0,1,2,0,2,3,2,1,0,3,2,0])
+    occluder=B('ArrayOccluder3D','vertices = PackedVector3Array('+','.join(f'{v:.4f}' for p in occ_verts for v in p)+')\nindices = PackedInt32Array('+','.join(map(str,occ_tris))+')')
+    node('OpaquePartitions','OccluderInstance3D','occluder = '+occluder)
 from wall_shell import skin
 shell=models['building'];shell.node='Plaster';skin(shell,plaster,'eeeae1','cloth')
 landing_returns=[((W-1.93,1.4,z),(3.72,2.8,.12)) for z in [1.55,6.65]]
@@ -249,8 +265,10 @@ def desk_fit(name):
 fit_models([models['stations']],desk_fit);fit_nodes(stations,desk_fit)
 for j,(x,z) in enumerate(PAGES):
     node('HomeworkLight'+str(j),'OmniLight3D','position = '+V((x+(-.23 if j==0 else .23),1.91,z))+'\nlight_color = Color(1,0.90,0.74,1)\nlight_energy = 0.57\nomni_range = 2.65')
+from corner_shop import fit_shop
+fit_shop(models,imgs,solid,marker,node)
 for k,m in models.items():
-    m.save(OUT/(k+'.glb'),imgs);inst('Decor_'+k,'summer00/'+k+'.glb',(0,0,0))
+    m.save(OUT/(k+'.glb'),imgs,pack_tints=True);inst('Decor_'+k,'summer00/'+k+'.glb',(0,0,0))
 ex='\n'.join(f'[ext_resource type="PackedScene" path="res://three/{path}" id="{rid}"]' for path,rid in ext.items())
 (ROOT/'three/Home2000.tscn').write_text(kit.header+'\n'+ex+'\n\n'+'\n\n'.join(kit.sub)+'\n\n[node name="Home2000" type="Node3D"]\n\n'+'\n\n'.join(nodes)+'\n',encoding='utf8')
 (OUT/'installed.json').write_text(json.dumps({'anchors':sorted(belongs),'instances':['Dress_'+k for k in batches]+['Decor_'+k for k in models]+['CRT98']},indent=1),encoding='utf8')

@@ -1,0 +1,40 @@
+extends "res://tests/party_fixture.gd"
+func _initialize():run.call_deferred()
+func travel(i,dest):
+	for f in 1600:
+		var q=r.point(i)
+		if q.distance_to(dest)<.05:break
+		var d=(l.walk(i,q,dest,.075)-q).normalized()
+		var yaw=atan2(-d.x,-d.y) if d.length_squared()>.01 else r.yaw[i+1]
+		r.input_motion(i,d.rotated(yaw),yaw,0.,false);tick(1)
+		if f==1599:ck(false,"could not walk from "+str(q)+" to "+str(dest))
+	r.input_motion(i,Vector2.ZERO,r.yaw[i+1],0.,false)
+func run():
+	var args=OS.get_cmdline_user_args()
+	if args.size():dir=args[0];DirAccess.make_dir_recursive_absolute(dir)
+	h=load("res://Summer3D.tscn").instantiate();root.add_child(h);g=h.get_node("PlayerSession");g.manual_test=true;l=g.layout
+	g.set_physics_process(false);g.set_process(false);g.errand_selected=true;reset(false)
+	ck(r.errands and not r.relay and r.stock==0 and r.coins==3,"new house rule")
+	travel(0,l.errands_step.change);aim(0,l.errands_at.change);tick(1,true)
+	ck(g.view.item=="change" and g.actors.shop_coins[2].visible,"physical coins on dish and reticle")
+	g.perform();tick(14,true);r.input_motion(0,Vector2.RIGHT,0,0,false);tick(1);r.input_motion(0,Vector2.ZERO,0,0,false)
+	ck(r.coins==3 and r.hand[0]=="","no money taken before hand contact")
+	travel(0,l.errands_step.change);aim(0,l.errands_at.change);tick(1,true);g.perform();tick(62,true)
+	ck(r.hand[0]=="coin" and r.coins==2 and not g.actors.shop_coins[2].visible and g.actors.rigs[0].items.coin.visible,"one coin leaves dish and reaches hand")
+	travel(0,l.errands_step.kiosk);aim(0,l.errands_at.kiosk);tick(1,true)
+	ck(g.view.item=="kiosk" and not g.actors.shop_shutter.visible and g.actors.shop_bars[2].visible,"crossed apartment and reached open counter")
+	await photo("shop",Vector3(-2.63,1.25,4.03),Vector3(-4.77,1.44,4.11))
+	g.perform();tick(70,true)
+	ck(r.hand[0]=="ice" and r.sold==1 and not g.actors.shop_bars[2].visible and r.left_bites[0]==3 and r.kids[0].cream==0,"paid at counter; shelf and bar agree")
+	travel(0,Vector2(5.12,4.39));at(1,Vector2(5.12,3.75));aim(0,r.eye(1));aim(1,r.eye(0));r.action(0,"pass_ice");r.action(1,"pass_ice");tick(55)
+	for j in 3:r.action(1,"in_hand");tick(62)
+	ck(r.kids[0].score==8 and r.kids[1].score==16 and r.deliveries==1,"buyer and eater both credited only after last bite")
+	r.action(1,"in_hand");tick(62);ck(r.deliveries==1 and r.snapshot(-1).errand[3]==0,"no repeated reward or parent tracker")
+	g.errand_selected=false;reset(false);tick(3,true);ck(r.stock==3 and g.actors.shop_shutter.visible,"classic freezer stock and shutter restored")
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://.testlogs"))
+	g.prefs_path="res://.testlogs/parity-test-settings.cfg";g.choose(2);g.preferred_adult="爸爸";g.volume_step=2;g.save_prefs()
+	g.choose(0);g.volume_step=4;g.restore_prefs()
+	ck(g.choice()==2 and g.adult=="爸爸" and g.volume_step==2 and absf(AudioServer.get_bus_volume_db(0)-linear_to_db(.5))<.01,"persisted rule/role and real mixer gain")
+	g.click("mute");ck(AudioServer.is_bus_mute(0),"mute affects every bus")
+	if not bad:print("PASS: walk from home to change dish, cancel, take coin, cross front door, paid stock, real wrapper, carry back, shared delivery bonus, rematch, persistent settings and audio")
+	g.foley_bus.reset();h.queue_free();await process_frame;quit(int(bad!=0))

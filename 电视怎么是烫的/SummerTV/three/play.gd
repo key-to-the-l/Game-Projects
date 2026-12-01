@@ -1,7 +1,46 @@
 extends "res://scripts/main.gd"
 
 const M=preload("res://three/metrics.gd")
-const Spatial=preload("res://three/afternoon.gd")
+const Spatial=preload("res://three/house_party.gd")
+var relay_selected=false
+var errand_selected=false
+const RULE_NAMES=["自由暑假","家庭接力","小卖部跑腿"]
+var whisper_target=-2 # -2 closed, -1 picking a sibling
+var guest_rule=0
+var finder=preload("res://three/room_finder.gd").new()
+func close_link():
+	finder.close();super.close_link()
+func host():
+	super.host()
+	if mode=="host" and page=="lobby" and not OS.has_feature("web"):
+		if not finder.listen():status+="（仍可用地址加入）"
+
+var volume_step=4
+var prefs_path="user://summer-room.cfg"
+func choice():
+	return 2 if errand_selected else (1 if relay_selected else 0)
+func choose(n):
+	relay_selected=n==1;errand_selected=n==2
+func apply_volume():
+	AudioServer.set_bus_volume_db(0,linear_to_db(maxf(.0001,volume_step*.25)))
+	AudioServer.set_bus_mute(0,muted or volume_step==0)
+func restore_prefs():
+	var c=ConfigFile.new()
+	if prefs_path!="" and c.load(prefs_path)==OK:
+		choose(clampi(int(c.get_value("room","rule",0)),0,2))
+		adult="爸爸" if c.get_value("room","adult","妈妈")=="爸爸" else "妈妈"
+		volume_step=clampi(int(c.get_value("audio","step",4)),0,4);muted=bool(c.get_value("audio","muted",false))
+	apply_volume()
+func save_prefs():
+	if prefs_path=="":return
+	var c=ConfigFile.new();c.set_value("room","rule",choice())
+	c.set_value("room","adult",preferred_adult);c.set_value("audio","step",volume_step);c.set_value("audio","muted",muted)
+	if c.save(prefs_path)!=OK:push_warning("无法保存本机房规")
+var preferred_adult="妈妈"
+@rpc("authority","call_remote","reliable")
+func room_rule(n:int):
+	guest_rule=clampi(n,0,2)
+
 const Space=preload("res://three/space.gd")
 const Cast=preload("res://three/performance.gd")
 const ActionAudio=preload("res://three/action_audio.gd")
@@ -47,9 +86,14 @@ var lie=0.
 var dim=0.
 # Bits 0–2 hold the three bedroom PCs; the remaining bits carry binary room state.
 const WIRE_FLAGS=["flipped","tv_on","game_on","pan_egg","burner","remote_on_floor"]
-const WIRE_TOP=["parent","name","phase","egg","window","cool","question","asked","marked","stock","bridge","time","win","msg","sn","fx","tip","yaw","low","item","focus","near_parent","stamp","gesture","served","sear","stamina","rest","rest_t","leaving","shield","near_rest","doors","broadcast","handle","road","totals"]
+const WIRE_TOP=["parent","name","phase","egg","window","cool","question","asked","marked","stock","bridge","time","win","msg","sn","fx","tip","yaw","low","item","focus","near_parent","stamp","gesture","served","sear","stamina","rest","rest_t","leaving","shield","near_rest","doors","broadcast","handle","road","totals","party","errand","claim"]
 const WIRE_KID=["pos","act","near","live","cream","score","used","penalty","prog","pulse","since","gesture","pad","intent","hand","bites","bite_start","shelf","slot","posture","seat_time","hand_point","bunk","pencil","handle"]
+var wire_peak=0
 func send_snapshot(id):
+	var link=multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	if not link or not multiplayer.get_peers().has(id):return
+	var channel=link.get_peer(id)
+	if not channel or channel.get_state()!=ENetPacketPeer.STATE_CONNECTED:return
 	var s=round_data.snapshot(peers[id])
 	var flags=(int(s.pc_mask)&7) | (int(s.tv_blocked)<<18)
 	for j in WIRE_FLAGS.size():
@@ -62,10 +106,17 @@ func send_snapshot(id):
 		var row=[]
 		for key in WIRE_KID: row.append(kid[key])
 		children.append(row)
-	rpc_id(id,"snap_3d",top,children)
+	var raw=var_to_bytes([top,children]);var packed=raw.compress(FileAccess.COMPRESSION_FASTLZ)
+	wire_peak=maxi(wire_peak,packed.size()+2);rpc_id(id,"snap_3d",packed,raw.size())
 @rpc("authority","call_remote","unreliable_ordered",1)
-func snap_3d(top:Array,children:Array):
-	if mode!="client" or page!="play" or top.size()!=WIRE_TOP.size()+2 or children.size()!=3: return
+func snap_3d(packed:PackedByteArray,raw_size:int):
+	if mode!="client" or page!="play" or raw_size<=0 or raw_size>8192 or packed.is_empty() or packed.size()>8192:return
+	var raw=packed.decompress(raw_size,FileAccess.COMPRESSION_FASTLZ)
+	if raw.size()!=raw_size:return
+	var pair=bytes_to_var(raw)
+	if not pair is Array or pair.size()!=2 or not pair[0] is Array or not pair[1] is Array:return
+	var top=pair[0];var children=pair[1]
+	if top.size()!=WIRE_TOP.size()+2 or children.size()!=3:return
 	var flags=int(top[1])
 	var s={"kids":[],"remote_at":top[0],"pc_mask":flags&7,"tv_blocked":bool(flags&(1<<18))}
 	for j in WIRE_FLAGS.size():s[WIRE_FLAGS[j]]=(flags&(1<<(3+j)))!=0
@@ -79,7 +130,12 @@ func snap_3d(top:Array,children:Array):
 	view=s
 
 func _ready():
+	# Children only exchange input and snapshots with the parent authority.
+	# Peer-to-peer relaying would announce a disconnect to other departing peers.
+	if multiplayer is SceneMultiplayer:multiplayer.server_relay=false
 	super._ready()
+	if "--script" in OS.get_cmdline_args() or "-s" in OS.get_cmdline_args():prefs_path=""
+	restore_prefs();preferred_adult=adult
 	hud_paper.bg_color=Color("#24443eea")
 	hud_paper.set_corner_radius_all(8)
 	hud_paper.border_color=Color("#9dad91")
@@ -133,6 +189,8 @@ func unique_tube(n):
 	return m
 func new_round():
 	round_data=Spatial.new()
+	round_data.errands=errand_selected
+	round_data.relay=relay_selected
 	round_data.parent_name=adult
 	round_data.parent_bot=role>=0
 	if mode=="solo" and role>=0: round_data.humans[role]=true
@@ -143,6 +201,7 @@ func new_round():
 	host_ip.hide()
 	enter_3d()
 func enter_3d():
+	whisper_target=-2
 	confirm_leave=false
 	locked_target=-1
 	need_look=true
@@ -172,6 +231,7 @@ func begin_remote():
 	enter_3d()
 func peer_in(id):
 	super.peer_in(id)
+	if mode=="host" and peers.has(id):rpc_id(id,"room_rule",choice())
 	if mode=="host" and page=="play" and peers.has(id):
 		var k=round_data.kids[peers[id]]
 		if k.act=="walk" and k.penalty<=0:
@@ -215,6 +275,7 @@ func _physics_process(dt):
 	super._physics_process(dt)
 	if page=="play" and not view.is_empty() and view.win!="": capture(false)
 func _process(dt):
+	if finder.server or finder.client:finder.poll(peers.size(),choice(),adult,page=="play")
 	if cam==null: return
 	var live=page=="play" and view.has("yaw")
 	bump=move_toward(bump,0,dt*3)
@@ -392,6 +453,23 @@ func accusation():
 	locked_target=view.focus
 	capture(false)
 func click(id):
+	if id=="discover" and page=="lan" and not OS.has_feature("web"):
+		if not finder.scan():status="未能查找房间，可输入地址加入。"
+		return
+	if id.begins_with("found@") and page=="lan":
+		var ip=id.trim_prefix("found@")
+		if finder.addresses.has(ip) and finder.addresses[ip][0]<3:host_ip.text=ip;join_room()
+		return
+	if id=="house_rule":
+		if page=="menu" or (page=="lobby" and mode=="host"):
+			choose((choice()+1)%3);save_prefs()
+			if page=="lobby":
+				for id2 in peers:rpc_id(id2,"room_rule",choice())
+		return
+	if id in ["vol_minus","vol_plus","mute"]:
+		if id=="mute":muted=not muted
+		else:volume_step=clampi(volume_step+(1 if id=="vol_plus" else -1),0,4);muted=false
+		apply_volume();save_prefs();return
 	if id.begins_with("charge_"):
 		send("name",str(locked_target)+":"+id.substr(7))
 		locked_target=-1
@@ -402,6 +480,8 @@ func click(id):
 		capture(true)
 		return
 	super.click(id)
+	if id=="adult":preferred_adult=adult;save_prefs()
+	elif id=="exit":adult=preferred_adult
 	if id in ["keep","begin","again","solo_kid","solo_parent"]: capture(true)
 	elif id in ["leave","exit","lan"]: capture(false)
 func _unhandled_input(ev):
@@ -419,6 +499,15 @@ func _unhandled_input(ev):
 					return
 		elif page=="play" and not view.is_empty(): perform()
 	if not ev is InputEventKey or not ev.pressed or ev.echo: return
+	if whisper_target!=-2 and page=="play" and not view.is_empty():
+		if ev.keycode in [KEY_ESCAPE,KEY_T]:whisper_target=-2;return
+		var digit=[KEY_1,KEY_2,KEY_3].find(ev.keycode)
+		if digit>=0:
+			if not view.claim[3]:whisper_target=-2;message("家长现在听不到。");return
+			if whisper_target==-1:
+				if digit!=role:whisper_target=digit
+			else:send("whisper",str(whisper_target)+":"+str(digit));whisper_target=-2
+			return
 	if ev.keycode==KEY_ESCAPE:
 		if locked_target>=0: click("back_charge")
 		elif page=="play" and not view.is_empty() and view.win=="": click("keep" if confirm_leave else "leave")
@@ -430,6 +519,12 @@ func _unhandled_input(ev):
 		if k.has(ev.keycode): click("charge_"+k[ev.keycode])
 		return
 	match ev.physical_keycode:
+		KEY_T:
+			if role>=0:
+				if view.claim[3]:whisper_target=-1
+				else:message("到醒着的家长身边说，等上一条线索查完。")
+		KEY_R:
+			if role>=0:send("pass_ice")
 		KEY_F1: control_help=not control_help
 		KEY_E: perform()
 		KEY_F:
@@ -454,7 +549,7 @@ func _unhandled_input(ev):
 			if role>=0: send("talk","我一直在写作业！")
 		KEY_2:
 			if role>=0: send("talk","看他的嘴角！")
-		KEY_M: muted=not muted
+		KEY_M: click("mute")
 
 func card(x,y,w,h):
 	draw_style_box(hud_paper,Rect2(x,y,w,h))
@@ -481,6 +576,8 @@ func _draw():
 			txt(645,y,str(view.totals[i]),20,GOLD,true)
 			txt(720,y,Rules.LABEL.get(view.marked[i],"未查实"),18,MILK)
 		txt(455,425,"被抓只清空剩余快乐，本局获得保留。",16,MINT)
+		if view.party[0]:txt(455,450,"本局完成 %d 次三人接力"%view.party[5],15,GOLD)
+		if view.errand[0]:txt(455,450,"本局替同伴买了 %d 根冰棍"%view.errand[3],15,GOLD)
 		if mode!="client":button(454,465,370,48,"再过一个暑假","again","gold")
 		else:txt(510,494,"等待房主开始下一局…",18,GOLD,true)
 		button(454,546,370,40,"回到封面","exit")
@@ -543,10 +640,14 @@ func _draw():
 	elif view.item.begins_with("arcade"):prompt="E  坐下玩《暑假公路》" if int(view.pc_mask)&(1<<int(view.item.substr(6))) else "E  开机玩《暑假公路》"
 	elif view.item.begins_with("bed"):prompt="E  上床睡一会儿"
 	elif view.item!="":
-		prompt="E  "+{"pan":"出锅装盘" if view.flipped else "翻面","tv":"摸电视后盖" if role<0 else ("关电视" if view.tv_on else "开电视"),"panel":"按机身电源 · "+("关电视" if view.tv_on else "开电视"),"ice":"开冰箱拿一根雪糕","game":"拿起手柄","desk":"写作业 / 擦嘴","remote":"拿遥控器","sofa":"坐到沙发上","armchair":"坐到扶手椅上"}[view.item]
+		prompt="E  "+{"pan":"出锅装盘" if view.flipped else "翻面","tv":"摸电视后盖" if role<0 else ("关电视" if view.tv_on else "开电视"),"panel":"按机身电源 · "+("关电视" if view.tv_on else "开电视"),"ice":"开冰箱拿一根雪糕","game":"拿起手柄","desk":"写作业 / 擦嘴","remote":"拿遥控器","sofa":"坐到沙发上","armchair":"坐到扶手椅上","change":"从碟里拿五角钱","kiosk":"付五角，买一根冰棍"}[view.item]
 	if role>=0:
 		match view.kids[role].act:
 			"ice": prompt="正在咀嚼"
+			"take_coin","coinwalk":prompt="伸手拿五角钱"
+			"buy_ice","shopwalk":prompt="投钱，拿冰棍"
+			"give_ice": prompt="递出雪糕"
+			"receive_ice": prompt="接过雪糕"
 			"scoop": prompt="开冰箱 · 取雪糕 · 关门"
 			"take_remote": prompt="拿起遥控器"
 			"put_remote": prompt="放下遥控器"
@@ -568,6 +669,10 @@ func _draw():
 		if k.act in ["roam","tv","sofa"]:
 			var options=[]
 			if prompt!="":options.append(prompt)
+			var pass_hint=int(view.party[6]);var other=int(view.party[7])
+			if pass_hint==1:options.append("R 递给"+Rules.NAMES[other])
+			elif pass_hint==2:options.append(Rules.NAMES[other]+"递来雪糕 · R 接过")
+			elif pass_hint==3:options.append("等"+Rules.NAMES[other]+"接过")
 			if k.hand=="ice":options.append("F 吃一口（剩 %d 口）"%k.bites)
 			if k.hand=="remote":options.append("F 对准电视开关 · G 放下遥控器")
 			if k.posture=="sat":options.append("WASD 起身")
@@ -576,20 +681,62 @@ func _draw():
 		var width=bold.get_string_size(prompt,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+32
 		card(1262-width,663,width,39)
 		txt(1278-width,689,prompt,17,MILK,true)
+	if role>=0 and view.claim[3] and not confirm_leave and not control_help:
+		card(18,319,241,37);txt(32,344,"T　跟家长说句悄悄话",15,GOLD,true)
+	if whisper_target!=-2:
+		if not view.claim[3]:whisper_target=-2
+		else:
+			card(350,441,580,80)
+			var who=[]
+			for j in 3:
+				if j!=role:who.append(str(j+1)+" "+Rules.NAMES[j])
+			txt(375,470,"你想说谁？　"+"　".join(who) if whisper_target==-1 else "你说%s刚才：　1 看电视　2 吃冰棍　3 玩游戏"%Rules.NAMES[whisper_target],19,MILK,true)
+			txt(375,500,"可以说真话，也可以打掩护。T / Esc 取消",15,MINT)
+	if role<0 and view.claim[0]>=0 and locked_target<0 and not confirm_leave:
+		card(18,158,397,63)
+		txt(32,182,Rules.NAMES[view.claim[0]]+"悄悄说："+Rules.NAMES[view.claim[1]]+"刚才"+["看电视","吃冰棍","玩游戏"][view.claim[2]],17,GOLD,true)
+		txt(32,205,"只是说法；你得自己去看，或者凭线索指认。",15,MILK)
 	var note=feedback if clock<feedback_until else (recent_news if clock<news_until else "")
 	if note!="":
 		var size=font.get_string_size(note,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x
 		card(18,663,minf(779,size+28),39)
 		txt(32,689,note,16,MILK)
-	if role>=0 and not control_help and clock<first_steps_until and view.kids[role].act=="roam" and view.kids[role].hand=="":
+	if role>=0 and view.party[0] and not control_help:
+		card(18,159,325,60)
+		var writer=int(view.party[1])
+		txt(32,181,("接力成功 %d 次"%view.party[5]) if writer<0 and view.party[5]>0 else ("家庭接力 · 写作业打掩护" if writer<0 else "%s打掩护 · 剩 %d 秒"%[Rules.NAMES[writer],view.party[2]]),15,GOLD,true)
+		var info="写作业 3 秒，给另两人开窗口"
+		if writer>=0:
+			var tv=int(view.party[3]);var game=int(view.party[4])
+			if tv!=0 and tv==game:
+				var waiting=7 & ~(tv | (1<<writer))
+				info="还要另一位："+Rules.NAMES[roundi(log(waiting)/log(2.))]+"看动画或玩游戏" if waiting in [1,2,4] else "再换一位同伴接力"
+			else:
+				var on_tv=Rules.NAMES[view.party[9]]+"看动画";var on_game=Rules.NAMES[view.party[10]]+"去超车"
+				for i in 3:
+					if tv&(1<<i):on_tv=Rules.NAMES[i]+"看过了"
+					if game&(1<<i):on_game=Rules.NAMES[i]+"玩过了"
+				info=on_tv+"  /  "+on_game
+		elif int(view.party[8])>0:info="歇口气，%d 秒后可以再打掩护"%view.party[8]
+		txt(32,204,info,14,MILK)
+	elif role>=0 and view.errand[0] and not control_help:
+		card(18,159,306,63);txt(32,182,"小卖部跑腿 · 已分享 %d 根"%view.errand[3],16,GOLD,true)
+		var todo="餐桌找零碟 · 还剩 %d 枚五角"%view.errand[1]
+		if view.kids[role].hand=="coin":todo="从入户门出去，到楼道尽头的柜台按 E"
+		elif view.kids[role].hand=="ice":todo="自己吃，或靠近同伴按 R 递给对方"
+		elif view.errand[1]==0:todo="零钱用完了，电视和游戏机仍能玩"
+		txt(32,205,todo,14,MILK)
+	elif role>=0 and not control_help and view.kids[role].score>=Rules.GOAL and not view.kids[role].used and not confirm_leave:
+		card(18,159,275,42);txt(32,185,"你已满快乐 · 靠近家长按 Q 帮同伴",15,GOLD,true)
+	if role>=0 and not view.errand[0] and not control_help and clock<first_steps_until and view.kids[role].act=="roam" and view.kids[role].hand=="":
 		card(18,105,334,46)
 		txt(32,134,"先试试：走近茶几，对准遥控器按 E。",16,MILK)
 	if control_help:
 		card(18,160,382,148)
 		txt(32,184,"WASD 走动  ·  鼠标环顾  ·  C 蹲低",16,MILK)
 		txt(32,210,"E 交互  ·  "+("F 指认孩子" if role<0 else "空格 手柄  ·  Q 问题"),16,MILK)
-		txt(32,236,"M 声音  ·  Esc 菜单"+("" if role<0 else "  ·  1 / 2 喊话"),16,MILK)
-		txt(32,260,"F 手中物品 · G 放下遥控器" if role>=0 else "抓现行 -8；指认 -12，说错再扣 30",14,GOLD)
+		txt(32,236,"M 声音  ·  Esc 菜单"+("" if role<0 else "  ·  T 悄悄话  ·  1 / 2 喊话"),16,MILK)
+		txt(32,260,"F 手中物品 · G 放遥控器 · R 递／接雪糕" if role>=0 else "抓现行 -8；指认 -12，说错再扣 30",14,GOLD)
 		txt(32,287,"三个孩子都到 60 即获胜 · F1 收起" if role>=0 else "煎蛋、睡觉、洗澡、上班都能恢复体力 · F1 收起",14,MINT)
 	if role<0:
 		# Tired eyes: the screen edges darken below 20 stamina, like the teacher's blur.
@@ -613,6 +760,8 @@ func _draw():
 			txt(441,306,"局域网对局仍在进行。" if mode!="solo" else "继续时从原地出发。",18,MINT)
 			button(440,354,174,51,"继续玩","keep","gold")
 			button(653,354,178,51,"离开房间","exit")
+			button(440,421,185,39,fullscreen_caption(),"fullscreen","main")
+			button(635,421,36,39,"−","vol_minus");button(676,421,113,39,"静音" if muted else "音量 %d%%"%(volume_step*25),"mute");button(794,421,37,39,"+","vol_plus")
 		else:
 			txt(439,267,Rules.NAMES[locked_target]+"，你刚才在做什么？",25,MILK,true)
 			txt(439,306,"指认消耗 %d 体力，说错再扣 %d。"%[int(Rules.NAME_COST),int(Rules.WRONG_COST)],17,MINT)
@@ -633,13 +782,23 @@ func draw_menu_3d():
 		button(47,509,172,37,"换成"+("爸爸" if adult=="妈妈" else "妈妈"),"adult")
 		if OS.has_feature("web"):txt(230,534,"网页单人试玩",16,MINT)
 		else:button(230,509,172,37,"局域网一起玩","lan","main")
-		txt(49,610,"一名家长 / 三个孩子 / 空位由电脑补上",16,MINT)
+		button(47,559,172,36,fullscreen_caption(),"fullscreen","main")
+		button(230,559,172,36,"规则："+RULE_NAMES[choice()],"house_rule")
+		txt(49,625,["一名家长 / 三个孩子 / 空位由电脑补上","一人写作业，另两人看电视、玩游戏，全员加分。","餐桌拿五角，出门买冰棍。分给同伴，两人多得分。"][choice()],15,MINT)
 	elif page=="lan":
 		txt(48,177,"和朋友一起玩",36,MILK,true)
 		button(53,216,341,53,"创建房间 · 我当"+adult,"host","gold")
 		txt(65,330,"房主的局域网 IPv4 地址",17,MINT)
 		button(53,410,341,46,"加入房间 · 我当孩子","join")
-		draw_message(status,493)
+		button(53,467,341,33,"正在找同网房间…" if finder.client else "查找同一局域网的房间","discover","main")
+		if not finder.addresses.is_empty():
+			var idx=0
+			for ip in finder.addresses:
+				var row=finder.addresses[ip];var caption=("%s · %s · %d/3"%["爸爸" if row[2] else "妈妈",RULE_NAMES[row[1]],row[0]])+(" · 已满" if row[0]>=3 else (" · 中途加入" if row[3] else " · 加入"))
+				button(53,505+idx*29,341,27,caption,"found@"+ip,"light",row[0]<3);idx+=1
+				if idx==3:break
+		elif finder.scanned and not finder.client:draw_message("没有找到房间，仍可输入地址加入。",535)
+		else:draw_message(status,535)
 		button(53,600,341,41,"回到封面","exit")
 	elif page=="lobby":
 		txt(48,177,"等人到齐",38,MILK,true)
@@ -647,6 +806,8 @@ func draw_menu_3d():
 		if mode=="host":
 			txt(55,362,"真人孩子  %d / 3"%peers.size(),23,MILK,true)
 			button(53,412,341,54,"开始  ·  空位电脑补上","begin","gold")
+			button(53,484,341,38,"本局："+RULE_NAMES[choice()],"house_rule","main")
+		else:txt(55,369,"本局规则："+RULE_NAMES[guest_rule],20,GOLD,true)
 		button(53,600,341,41,"离开房间","exit")
 	else: txt(53,250,"正在走进客厅…",26,MILK)
 	txt(49,676,"2000  /  七月二十三日  /  星期日",14,GOLD)

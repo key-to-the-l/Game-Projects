@@ -10,6 +10,14 @@ const MINIMUM=Vector2(-9.677,-5.426)  # north half's left and rear inner faces
 const MAXIMUM=Vector2(8.756,21.446)   # south wing's right and public corridor inner faces
 
 var low_obstacles={}
+# Local queries only visit obstacles that can intersect the caller's neighbourhood.
+const BIN_WIDTH=2.
+const SHORT_RAY=2.3
+var walk_bins={}
+var ray_bins={}
+var view_bins={}
+var indexed_solids=0
+var indexed_opaque=0
 var solids=[]
 var opaque=[]
 var doors=[]
@@ -48,6 +56,8 @@ var end_seats=[]
 func seat_count():return 3+end_seats.size()
 func seat_forward(j):
 	return end_seats[j-3].front if j>=3 else Vector3.RIGHT
+var errands_at={}
+var errands_step={}
 var glass_centers=[]
 func screen_at(j):return glass_centers[j]
 func screen_face(j):return ((computers[j]-glass_centers[j])*Vector3(1,0,1)).normalized().cross(Vector3.UP)
@@ -86,6 +96,9 @@ func setup(house):
 		for j in 3:
 			computers.append(house.get_node("PCSwitch"+str(j)).position)
 			glass_centers.append(house.get_node("ScreenCenter"+str(j)).position)
+		for pair in [["change","Change"],["kiosk","Shop"]]:
+			errands_at[pair[0]]=house.get_node(pair[1]+"Target").position
+			var foot=house.get_node(pair[1]+"Step").position;errands_step[pair[0]]=Vector2(foot.x,foot.z)
 		for id in items.keys(): items[id]=house.get_node("Aim_"+id).position
 		for key in ["InsideEntry","OutsideEntry","KitchenPatrol","StudyPatrol","LoungePatrol","TVSeat","Penalty","ChildStart","Attract","BoundsMin","BoundsMax"]:
 			var at=house.get_node(key).position
@@ -145,6 +158,10 @@ func setup(house):
 			solids.append(shape)
 			if body.name=="Solid_LampFoot":low_obstacles[shape]=true
 			if not (home00 and "Glass" in str(body.name)):opaque.append(shape)
+	indexed_solids=solids.size();indexed_opaque=opaque.size()
+	for b in solids:
+		register_box(walk_bins,b,.82);register_box(ray_bins,b,SHORT_RAY)
+	for b in opaque:register_box(view_bins,b,SHORT_RAY)
 	for role in [-1,0]:
 		var grid=AStarGrid2D.new()
 		grids[role]=grid
@@ -200,6 +217,15 @@ func fridge_swing(p,radius):
 	if v.length()>fridge_length+radius+.083:return false
 	var dir=Vector2.RIGHT.rotated(clampf(v.angle(),0.,1.38))
 	return (v-dir*clampf(v.dot(dir),0.,fridge_length)).length()<radius+.063
+func bin_at(p):
+	return Vector2i(floori(p.x/BIN_WIDTH),floori(p.y/BIN_WIDTH))
+func register_box(table,b,margin):
+	var a=bin_at(Vector2(b.position.x-margin,b.position.z-margin));var z=bin_at(Vector2(b.end.x+margin,b.end.z+margin))
+	for x in range(a.x,z.x+1):
+		for y in range(a.y,z.y+1):
+			var id=Vector2i(x,y)
+			if not table.has(id):table[id]=[]
+			table[id].append(b)
 func blocked(p,role=-1,low=false,margin=0.):
 	var radius=radius_for(role,low)+margin
 	var body_height=height_for(role,low)
@@ -207,7 +233,8 @@ func blocked(p,role=-1,low=false,margin=0.):
 	if p.x<lower.x+radius or p.x>upper.x-radius or p.y<lower.y+radius or p.y>upper.y-radius: return true
 	for leaf in doors:
 		if leaf.near_leaf(p,radius,leaf.fraction):return true
-	for b in solids:
+	var candidates=walk_bins.get(bin_at(p),[]) if radius<=.82 and solids.size()==indexed_solids else solids
+	for b in candidates:
 		if b.position.y>=body_height or (b.end.y<=0.12 and not low_obstacles.has(b)): continue
 		var c=Vector2(clampf(p.x,b.position.x,b.end.x),clampf(p.y,b.position.z,b.end.z))
 		if c.distance_squared_to(p)<radius*radius: return true
@@ -224,13 +251,15 @@ func slide(p,d,role=-1,low=false):
 func clear_ray(a,b,skip=null):
 	for leaf in doors:
 		if leaf!=skip and leaf.hits(a,b):return false
-	for solid in solids:
+	var candidates=ray_bins.get(bin_at(Vector2(a.x,a.z)),[]) if a.distance_squared_to(b)<=SHORT_RAY*SHORT_RAY and indexed_solids==solids.size() else solids
+	for solid in candidates:
 		if solid.intersects_segment(a,b): return false
 	return true
 func sight_ray(a,b):
 	for leaf in doors:
 		if leaf.blocks_view(a,b):return false
-	for solid in opaque:
+	var candidates=view_bins.get(bin_at(Vector2(a.x,a.z)),[]) if a.distance_squared_to(b)<=SHORT_RAY*SHORT_RAY and indexed_opaque==opaque.size() else opaque
+	for solid in candidates:
 		if solid.intersects_segment(a,b):return false
 	return true
 func cell(p,grid):

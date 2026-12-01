@@ -13,6 +13,7 @@ var rigs=[]
 var room_pens=[]
 var leaves=[]
 var stove
+var shop_dish;var shop_shutter;var shop_coins=[];var shop_bars=[]
 var loose_remote
 func remote_mesh(n):
 	shape(n,"box",Vector3.ZERO,Vector3(.061,.029,.159),"484b45").name="RemoteShell"
@@ -31,6 +32,11 @@ func setup(room_node,layout):
 	domestic=layout.home00
 	build()
 	if map.home00:
+		var kiosk=room.get_node_or_null("Decor_corner_shop")
+		if kiosk:
+			shop_dish=kiosk.find_child("ChangeDish",true,false);shop_shutter=kiosk.find_child("KioskShutter",true,false)
+			for j in 3:shop_coins.append(kiosk.find_child("ChangeCoin"+str(j),true,false));shop_bars.append(kiosk.find_child("KioskBar"+str(j),true,false))
+			shop_stock(false,0,0)
 		loose_remote=pivot(room,map.remote_rest);remote_mesh(loose_remote)
 	for i in 4:
 		var m=members[i]
@@ -45,9 +51,10 @@ func setup(room_node,layout):
 			var thumb=outfit(palm,i,"ThumbL" if j==0 else "ThumbR")
 			arms.append([upper,fore,palm,thumb])
 		var things={}
-		for k in ["ice","pad","book","pen","tissue","remote","spatula","egg","shell"]:
+		for k in ["ice","pad","book","pen","tissue","remote","spatula","egg","shell","coin"]:
 			var n=prop(rig,k,Vector3.ZERO)
 			things[k]=n
+			if k=="coin":shape(n,"ball",Vector3.ZERO,Vector3(.037,.005,.037),"c5a04d")
 			if k=="pen": pencil(n)
 			if k=="tissue": shape(n,"box",Vector3.ZERO,Vector3(.075,.054,.009),"f6f0dc")
 			if k=="remote":remote_mesh(n)
@@ -131,7 +138,13 @@ func arm_to(i,j,target,pole,grip=false,flat_hand=false):
 	nodes[3].position=Vector3(.32 if j==0 else -.32,.08,.035)
 	nodes[3].rotation.x=-.55 if grip else -.22
 	return b
+func shop_stock(open,change,used):
+	if not shop_dish:return
+	shop_dish.visible=open;shop_shutter.visible=not open
+	for j in 3:
+		shop_coins[j].visible=open and j<change;shop_bars[j].visible=open and j<3-used
 func prepare(view):
+	if view.has("errand"):shop_stock(bool(view.errand[0]),view.errand[1],view.errand[2])
 	var open=0.
 	var held_pads=[]
 	for pen in room_pens:pen.show()
@@ -406,6 +419,12 @@ func perform_actor(i,pos,yaw,act,cream,low,hidden,dt,t,age,evt,ea,pad,local,who=
 			var touch=wave(ea,0,.13,.24,.45)
 			if k.hand=="":right=right.lerp(map.tv_panel,touch)
 			else:left=left.lerp(map.tv_panel,touch)
+	if i<3 and k.get("hand","")=="coin":
+		held="coin";right=origin+rot*Vector3(.14,.65 if not low else .35,-.13)
+	if act in ["take_coin","buy_ice"]:
+		right=right.lerp(k.hand_point-offset,wave(age,0.,.33,.47,.79))
+	if act in ["give_ice","receive_ice"]:
+		right=right.lerp(k.hand_point-offset,wave(age,0.,.32,.40,.72))
 	if act=="scoop":r.ice.get_child(1).show()
 	if i==3 and not c.is_empty():
 		# Away from the pan the spatula stays in the hand; at the pan both hands go to work.

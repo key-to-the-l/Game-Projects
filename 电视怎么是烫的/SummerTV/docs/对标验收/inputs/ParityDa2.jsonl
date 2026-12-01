@@ -1,0 +1,14 @@
+{"id": "1796121490552857900", "frames": 14, "events": [[2, "click", 300, 530]], "label": "lan", "film": true, "quit": false}
+{"id": "1796121490781819300", "frames": 12, "events": [[2, "click", 202, 431]], "label": "join", "film": true, "quit": false}
+{"id": "1796121490839166900", "frames": 32, "events": [], "label": "", "film": false, "quit": false}
+{"id": "1796121490898008500", "frames": 35, "events": [], "label": "", "film": false, "quit": false}
+{"id": "1796121490955354600", "frames": 65, "events": [], "label": "spawn-fixed", "film": true, "quit": false}
+{"id": "1796121491070321800", "frames": 470, "events": [[7, "down", "W"], [41, "up", "W"]], "label": "earn-before-capture", "film": true, "quit": false}
+{"id": "1796121491797897900", "frames": 630, "events": [], "label": "family-patrol", "film": true, "quit": false}
+{"id": "1796121492747296200", "frames": 76, "events": [], "label": "first-checked", "film": true, "quit": false}
+{"id": "1796121492917883800", "frames": 65, "events": [], "label": "confirm-targets", "film": true, "quit": false}
+{"id": "1796121493087744700", "frames": 66, "events": [], "label": "approach-last", "film": true, "quit": false}
+{"id": "1796121493257025400", "frames": 50, "events": [], "label": "final-scoreboard", "film": true, "quit": false}
+{"id": "1796121493370824800", "frames": 30, "events": [], "label": "all-scores", "film": true, "quit": false}
+{"id": "1796121554418149200", "frames": 24, "events": [[1, "click", 642, 566]], "label": "leave", "film": true, "quit": false}
+{"id": "1796121554532002200", "frames": 8, "events": [], "label": "", "film": true, "quit": true}

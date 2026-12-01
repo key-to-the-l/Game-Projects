@@ -103,7 +103,7 @@ class Model:
     def decal(self,p,across,up,key):
         p,x,y=np.array(p),np.array(across)/2,np.array(up)/2
         self.mesh([p-x-y,p+x-y,p+x+y,p-x+y],[(0,1,2),(0,2,3)],'ffffff','img:'+key,uv=[(0,1),(1,1),(1,0),(0,0)])
-    def save(self,path,images=None):
+    def save(self,path,images=None,pack_tints=False):
         path=Path(path);path.parent.mkdir(exist_ok=True,parents=True);buf=bytearray(); images=images or {}
         g={'asset':{'version':'2.0','generator':'SummerTV art workshop'},'scene':0,'scenes':[{'nodes':[0]}],
            'nodes':[{'name':'Workshop','children':[]}],'meshes':[],'materials':[],'accessors':[],'bufferViews':[]}
@@ -118,10 +118,33 @@ class Model:
             if bounds:obj.update(min=data.min(0).tolist(),max=data.max(0).tolist())
             g['accessors'].append(obj);return len(g['accessors'])-1
         mats={};textures={};total=0
+        # Shared sRGB swatches preserve the authored albedo even on renderers that
+        # ignore glTF vertex colours. Each triangle samples the centre of one patch.
+        swatches=sorted({c for group in self.groups.values() for (_,c) in group}) if pack_tints else []
+        palette={}
+        if swatches:
+            edge=int(np.ceil(np.sqrt(len(swatches))));pixels=Image.new('RGB',(edge*4,edge*4),'white')
+            for i,c in enumerate(swatches):
+                x=(i%edge)*4;y=(i//edge)*4;pixels.paste('#'+c,(x,y,x+4,y+4))
+                palette[c]=((x+2)/(edge*4),(y+2)/(edge*4))
+            blob=BytesIO();pixels.save(blob,format='PNG')
+            g['images']=[{'name':path.stem+'_swatches','bufferView':block(blob.getvalue()),'mimeType':'image/png'}]
+            g['textures']=[{'source':0}]
+
         for name,group in self.groups.items():
             primitives=[]
-            for key,parts in group.items():
-                mat,col=key
+            # Opaque pieces of one mesh with identical PBR/texture state can share a
+            # draw. The shared palette texture carries the original surface colour.
+            # Keep transparent surfaces, animated targets and mesh pivots independent.
+            buckets={};tints={}
+            multi={mat for mat,_ in group if sum(k[0]==mat for k in group)>1} if pack_tints else set()
+            for (mat,col),parts in group.items():
+                packed=mat in multi and not mat.startswith('img:') and mat not in ('plate_glass','jug_blue','timber','beech')
+                key=(mat,'ffffff' if packed else col,packed)
+                buckets.setdefault(key,[]).extend(parts)
+                if packed:tints.setdefault(key,[]).extend((len(p[0]),col) for p in parts)
+            for key,parts in buckets.items():
+                mat,col,packed=key
                 if key not in mats:
                     mats[key]=len(mats);rough,metal=SURF.get(mat,(.84,0))
                     pbr=dict(metallicFactor=metal,roughnessFactor=rough,baseColorFactor=[*rgb(col).tolist(),1.0])
@@ -131,6 +154,7 @@ class Model:
                             data=wood_map() if mat in ('timber','beech') else images[mat[4:]]
                             g.setdefault('images',[]).append({'name':path.stem+'_'+mat.replace(':','_'),'bufferView':block(data),'mimeType':'image/png'})
                         pbr['baseColorTexture']={'index':textures[mat]}
+                    if packed:pbr['baseColorTexture']={'index':0}
                     g['materials'].append(dict(name=mat.replace(':','_')+'_'+col,pbrMetallicRoughness=pbr))
                     if mat in ('plate_glass','jug_blue','img:etched00'):
                         g['materials'][-1].update(alphaMode='BLEND',doubleSided=mat=='img:etched00')
@@ -141,7 +165,10 @@ class Model:
                 v,n,uv,t=zip(*parts);offsets=np.cumsum([0]+[len(q) for q in v[:-1]])
                 a=np.concatenate(v);norm=np.concatenate(n);indices=np.concatenate([q+o for q,o in zip(t,offsets)]).ravel()
                 attrs={'POSITION':acc(a,'VEC3',5126,34962,True),'NORMAL':acc(norm,'VEC3',5126,34962)}
-                if uv[0] is not None:attrs['TEXCOORD_0']=acc(np.concatenate(uv),'VEC2',5126,34962)
+                if packed:
+                    coords=np.concatenate([np.broadcast_to(palette[c],(n,2)) for n,c in tints[key]])
+                    attrs['TEXCOORD_0']=acc(coords,'VEC2',5126,34962)
+                elif uv[0] is not None:attrs['TEXCOORD_0']=acc(np.concatenate(uv),'VEC2',5126,34962)
                 primitives.append(dict(attributes=attrs,indices=acc(indices,'SCALAR',5125 if len(a)>65535 else 5123,34963),material=mats[key]));total+=len(indices)//3
             g['nodes'][0]['children'].append(len(g['nodes']));g['nodes'].append(dict(name=name,mesh=len(g['meshes'])))
             g['meshes'].append(dict(name=name,primitives=primitives))

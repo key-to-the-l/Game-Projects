@@ -25,6 +25,40 @@ var muted=false
 var confirm_leave=false
 var hover=Vector2(-1,-1)
 
+# Keep the drawing/input canvas at 1280 x 720; only the OS window changes.
+var before_fullscreen=Window.MODE_WINDOWED
+var windowed_rect=Rect2i()
+
+func is_game_fullscreen()->bool:
+	return get_window().mode in [Window.MODE_FULLSCREEN,Window.MODE_EXCLUSIVE_FULLSCREEN]
+
+func fullscreen_caption()->String:
+	var caption="退出全屏" if is_game_fullscreen() else "全屏"
+	return caption if OS.has_feature("web") else caption+"  ·  F11"
+
+func toggle_fullscreen():
+	if DisplayServer.get_name()=="headless":return
+	var win=get_window()
+	if is_game_fullscreen():
+		win.mode=before_fullscreen
+		if before_fullscreen==Window.MODE_WINDOWED and not OS.has_feature("web") and windowed_rect.has_area():
+			win.size=windowed_rect.size
+			win.position=windowed_rect.position
+	else:
+		before_fullscreen=Window.MODE_MAXIMIZED if win.mode==Window.MODE_MAXIMIZED else Window.MODE_WINDOWED
+		if win.mode==Window.MODE_WINDOWED:windowed_rect=Rect2i(win.position,win.size)
+		win.mode=Window.MODE_FULLSCREEN
+	queue_redraw()
+
+func _input(ev):
+	if not ev is InputEventKey or not ev.pressed or ev.echo or ev.ctrl_pressed or ev.meta_pressed:return
+	var alt_enter=ev.alt_pressed and ev.keycode in [KEY_ENTER,KEY_KP_ENTER]
+	# F11 belongs to the browser chrome on Web. The in-game button still works there.
+	var f11=not OS.has_feature("web") and not ev.alt_pressed and ev.keycode==KEY_F11
+	if alt_enter or f11:
+		get_viewport().set_input_as_handled()
+		toggle_fullscreen()
+
 func _ready():
 	init_art()
 	audio=AudioStreamPlayer.new()
@@ -438,6 +472,7 @@ func board_hotspots():
 
 func click(id):
 	match id:
+		"fullscreen": toggle_fullscreen()
 		"mute": muted=not muted
 		"adult": adult="爸爸" if adult=="妈妈" else "妈妈"
 		"solo_kid": play_solo(0)

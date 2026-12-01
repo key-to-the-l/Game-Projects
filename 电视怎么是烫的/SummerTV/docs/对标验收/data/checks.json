@@ -1,0 +1,77 @@
+{
+  "parity-check_house_party": [
+    "PASS: actual pickup, first bite, closed door, offer/timeout/turn, interruption, hand contact, audio, unique stock, remaining bites, final reward; distinct children, race/TV/cover, expiry, privacy and rematch"
+  ],
+  "parity-check_corner_shop": [
+    "PASS: walk from home to change dish, cancel, take coin, cross front door, paid stock, real wrapper, carry back, shared delivery bonus, rematch, persistent settings and audio"
+  ],
+  "parity-check_social": [
+    "PASS: unaided CPU teammates travel to TV/road while player writes; private true/false statements, expiry, normal wrong-accusation cost and capped restitution"
+  ],
+  "parity-check_space_index": [
+    "PASS: 12000 independent queries, mismatches=0"
+  ],
+  "parity-check_room_capacity": [
+    "PASS: 12 spaces x 10 reachable standing positions of 0.91 m diameter; three complete independent study stations"
+  ],
+  "parity-check_body_clearance": [
+    "PASS: 5 visible character models, walking/turning/crouching, eight actual frames, both-way passage, shut and ajar panels, jambs and low lintels"
+  ],
+  "parity-check_tv_sightline": [
+    "PASS: physical child/parent occlusion, back/front/side credit, pause and resume, crouch, behind viewer, capture and switch-off"
+  ],
+  "parity-check_shared_rooms": [
+    "PASS: 2 seated armchairs; 9 visitor/desk and 9 visitor/CRT combinations; ink, keyboard, frames, overtakes, collision, restart, simultaneous use, evidence, capture and release"
+  ],
+  "parity-check_window_modes": [
+    "PASS: native startup maximized, manual resize, HUD aspect, F11, Alt+Enter, restore maximized and custom window geometry, pause control"
+  ],
+  "parity-check_floor_grid": [
+    "PASS: 70670 child/adult route cells match exact physical collision"
+  ],
+  "parity-check_cook": [
+    "PASS: light, crack, fry, glance, flip, plate, burner off; hands on task and one sound per contact"
+  ],
+  "parity-check_rest": [
+    "PASS: two catches in one visit, exhausted parent, bed, shower and work in the 3D flat"
+  ],
+  "party-peer-host": [
+    "PASS: peak packed state 684 bytes; three processes; two discovered clients paid once, remaining bites crossed hands, recipient earned the only reward"
+  ],
+  "party-peer-one": [
+    "PASS: child 0 discovered host, saw lobby rule, offer, physical transfer and authoritative result"
+  ],
+  "party-peer-two": [
+    "PASS: child 1 discovered host, saw lobby rule, offer, physical transfer and authoritative result"
+  ],
+  "master-link_3d-host": [
+    "PASS: 3D host received movement, aim, TV interaction and scored"
+  ],
+  "master-link_3d-client": [
+    "PASS: child walked from spawn to the CRT over ENet and received private score"
+  ],
+  "master-link_actions-host": [
+    "PASS: host resolved chair release then completed food and charged one ice"
+  ],
+  "master-link_actions-client": [
+    "PASS: peer observed sit/write/rise, three bites, +12, and one egg cracked into a sizzling pan"
+  ],
+  "master-link_shared-host": [
+    "PASS: host received visitor steering, computed overtake and saw CRT return to desktop"
+  ],
+  "master-link_shared-client": [
+    "PASS: client wrote in sibling notebook and played the same moving, scored CRT race"
+  ],
+  "master-link_life-host": [
+    "PASS: host saw remote change hands, child sit, CRT turn on and off, score and prop release"
+  ],
+  "master-link_life-client": [
+    "PASS: client used one remote from shared sofa; screen stays off after standing"
+  ],
+  "master-link_afternoon-host": [
+    "PASS: host saw client close/open the actual door, lie down, wake, write, leave and toggle the bedroom computer"
+  ],
+  "master-link_afternoon-client": [
+    "PASS: client saw door angle, pillow and persistent notebook marks and the same independent monitor switching on and off"
+  ]
+}

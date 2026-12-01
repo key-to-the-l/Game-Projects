@@ -31,6 +31,9 @@ func run():
 	if arg.size()!=1:return
 	folder=ProjectSettings.globalize_path("res://.testlogs/qa-user/"+arg[0])
 	DirAccess.make_dir_recursive_absolute(folder+"/film")
+	root.mode=Window.MODE_WINDOWED
+	for j in 3:await process_frame
+	root.size=Vector2i(1280,720)
 	var game=load(ProjectSettings.get_setting("application/run/main_scene")).instantiate()
 	var input_node=game.get_node("PlayerSession")
 	var virtual_script=GDScript.new()

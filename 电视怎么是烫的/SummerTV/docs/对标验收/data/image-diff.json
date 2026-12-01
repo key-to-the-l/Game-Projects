@@ -1,0 +1,62 @@
+{
+  "bed0-off": {
+    "mean_channel_error_and_percent_gt10": [
+      0.8529,
+      0.0046
+    ],
+    "on_off": [
+      0.0,
+      0.0
+    ]
+  },
+  "bed2-off": {
+    "mean_channel_error_and_percent_gt10": [
+      0.6739,
+      0.0022
+    ],
+    "on_off": [
+      0.0,
+      0.0
+    ]
+  },
+  "glass-off": {
+    "mean_channel_error_and_percent_gt10": [
+      1.0049,
+      0.2388
+    ],
+    "on_off": [
+      0.0,
+      0.0
+    ]
+  },
+  "hall-off": {
+    "mean_channel_error_and_percent_gt10": [
+      1.098,
+      0.0007
+    ],
+    "on_off": [
+      0.0,
+      0.0
+    ]
+  },
+  "sofa-off": {
+    "mean_channel_error_and_percent_gt10": [
+      1.039,
+      0.1277
+    ],
+    "on_off": [
+      0.0,
+      0.0
+    ]
+  },
+  "stove-off": {
+    "mean_channel_error_and_percent_gt10": [
+      0.604,
+      0.5694
+    ],
+    "on_off": [
+      0.0,
+      0.0
+    ]
+  }
+}

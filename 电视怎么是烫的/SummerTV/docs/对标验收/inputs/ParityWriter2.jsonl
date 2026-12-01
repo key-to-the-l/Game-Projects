@@ -1,0 +1,21 @@
+{"id": "1796120719661775900", "frames": 9, "events": [[1, "click", 312, 576]], "label": "choose-relay", "film": true, "quit": false}
+{"id": "1796120719719699300", "frames": 45, "events": [[0, "click", 149, 394]], "label": "solo-spawn", "film": true, "quit": false}
+{"id": "1796120719832113500", "frames": 35, "events": [[1, "look", -621, -12]], "label": "hallway", "film": true, "quit": false}
+{"id": "1796120719944995100", "frames": 110, "events": [[1, "look", 227, 0], [4, "down", "W"], [96, "up", "W"]], "label": "bedroom-door", "film": true, "quit": false}
+{"id": "1796120720113258400", "frames": 104, "events": [[2, "look", -445, 20], [5, "down", "W"], [65, "up", "W"], [71, "look", -176, 0]], "label": "enter-bedroom", "film": true, "quit": false}
+{"id": "1796120720282667600", "frames": 80, "events": [[1, "down", "W"], [60, "up", "W"], [65, "look", 313, 115]], "label": "desk-target", "film": true, "quit": false}
+{"id": "1796120720450234700", "frames": 240, "events": [[2, "tap", "E"]], "label": "write-in-notebook", "film": true, "quit": false}
+{"id": "1796120720785384600", "frames": 1420, "events": [], "label": "cover-from-the-book", "film": true, "quit": false}
+{"id": "1796120722454782700", "frames": 68, "events": [[1, "tap", "E"], [59, "look", 220, -68]], "label": "next-to-pc", "film": true, "quit": false}
+{"id": "1796120722567027400", "frames": 35, "events": [[2, "look", -295, -165]], "label": "target-monitor", "film": true, "quit": false}
+{"id": "1796120722680289600", "frames": 167, "events": [[1, "tap", "E"], [97, "tap", "Space"], [117, "down", "D"], [149, "up", "D"]], "label": "pc-race", "film": true, "quit": false}
+{"id": "1796120722960977400", "frames": 176, "events": [], "label": "race-crash", "film": true, "quit": false}
+{"id": "1796120723240928300", "frames": 183, "events": [[0, "tap", "Space"], [4, "down", "D"], [32, "up", "D"], [134, "down", "A"], [158, "up", "A"]], "label": "overtake-and-return", "film": true, "quit": false}
+{"id": "1796120723576373200", "frames": 266, "events": [], "label": "second-pass", "film": true, "quit": false}
+{"id": "1796120724078748300", "frames": 3400, "events": [[0, "tap", "Space"], [10, "down", "D"], [40, "up", "D"], [134, "down", "A"], [158, "up", "A"], [480, "tap", "Space"], [490, "down", "D"], [520, "up", "D"], [614, "down", "A"], [638, "up", "A"], [960, "tap", "Space"], [970, "down", "D"], [1000, "up", "D"], [1094, "down", "A"], [1118, "up", "A"], [1440, "tap", "Space"], [1450, "down", "D"], [1480, "up", "D"], [1574, "down", "A"], [1598, "up", "A"], [1920, "tap", "Space"], [1930, "down", "D"], [1960, "up", "D"], [2054, "down", "A"], [2078, "up", "A"], [2400, "tap", "Space"], [2410, "down", "D"], [2440, "up", "D"], [2534, "down", "A"], [2558, "up", "A"], [2880, "tap", "Space"], [2890, "down", "D"], [2920, "up", "D"], [3014, "down", "A"], [3038, "up", "A"]], "label": "race-multiple-heats", "film": true, "quit": false}
+{"id": "1796120728365777300", "frames": 96, "events": [[0, "tap", "E"], [60, "look", 460, -125]], "label": "leave-game-full-happy", "film": true, "quit": false}
+{"id": "1796120728533577200", "frames": 78, "events": [[0, "look", -336, 153], [3, "down", "W"], [62, "up", "W"]], "label": "find-parent", "film": true, "quit": false}
+{"id": "1796120728702238400", "frames": 152, "events": [[1, "look", 792, 4], [7, "down", "W"], [137, "up", "W"], [140, "tap", "Q"]], "label": "ask-away", "film": true, "quit": false}
+{"id": "1796120728981602200", "frames": 115, "events": [[0, "look", -98, -27], [3, "down", "W"], [83, "tap", "Q"], [100, "up", "W"], [105, "tap", "Q"]], "label": "question-interrupt", "film": true, "quit": false}
+{"id": "1796120729205845500", "frames": 2600, "events": [[0, "tap", "2"], [300, "look", -200, -5], [740, "tap", "Q"], [1300, "tap", "1"], [1650, "look", 390, 0]], "label": "cover-team", "film": true, "quit": false}
+{"id": "1796120748978991300", "frames": 8, "events": [], "label": "", "film": true, "quit": true}

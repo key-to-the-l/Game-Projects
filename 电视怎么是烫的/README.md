@@ -11,5 +11,6 @@
 **运行：** 用 Godot 4.7.1 导入 [SummerTV/project.godot](SummerTV/project.godot)，导入资源后按 **F5** 开始。
 
 - [玩法、操作与局域网说明](SummerTV/README.md)
+- [原作对照、新房规、实机结算和性能验收](SummerTV/docs/对标验收/对标报告.md)
 - [早期玩法设计稿](电视怎么是烫的_玩法设计.md)
 - [四人实测与录像](SummerTV/docs/玩家实测/实机报告.md)

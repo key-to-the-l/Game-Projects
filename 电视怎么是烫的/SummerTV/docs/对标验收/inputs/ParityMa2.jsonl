@@ -1,0 +1,16 @@
+{"id": "1796121490552857900", "frames": 14, "events": [[2, "click", 300, 530]], "label": "lan", "film": true, "quit": false}
+{"id": "1796121490667001600", "frames": 18, "events": [[0, "click", 180, 240]], "label": "host", "film": true, "quit": false}
+{"id": "1796121490723731700", "frames": 32, "events": [], "label": "", "film": false, "quit": false}
+{"id": "1796121490781819300", "frames": 32, "events": [], "label": "", "film": false, "quit": false}
+{"id": "1796121490839166900", "frames": 32, "events": [], "label": "", "film": false, "quit": false}
+{"id": "1796121490898008500", "frames": 35, "events": [[1, "click", 180, 504]], "label": "relay-in-lobby", "film": true, "quit": false}
+{"id": "1796121490955354600", "frames": 65, "events": [[2, "click", 190, 435]], "label": "spawn-fixed", "film": true, "quit": false}
+{"id": "1796121491070321800", "frames": 470, "events": [[440, "tap", "E"]], "label": "earn-before-capture", "film": true, "quit": false}
+{"id": "1796121491796894300", "frames": 630, "events": [[455, "tap", "E"], [508, "look", -950, -189], [510, "down", "W"], [624, "up", "W"]], "label": "family-patrol", "film": true, "quit": false}
+{"id": "1796121492746141300", "frames": 76, "events": [[0, "look", -166, 79], [3, "down", "W"], [53, "up", "W"], [56, "tap", "E"]], "label": "first-checked", "film": true, "quit": false}
+{"id": "1796121492916880200", "frames": 65, "events": [[0, "look", -38, 14], [2, "down", "W"], [20, "up", "W"], [22, "tap", "E"], [36, "look", 210, 20], [48, "tap", "E"]], "label": "confirm-targets", "film": true, "quit": false}
+{"id": "1796121493086741000", "frames": 66, "events": [[0, "down", "W"], [27, "up", "W"], [36, "tap", "E"]], "label": "approach-last", "film": true, "quit": false}
+{"id": "1796121493256021300", "frames": 50, "events": [], "label": "final-scoreboard", "film": true, "quit": false}
+{"id": "1796121493370824800", "frames": 30, "events": [], "label": "all-scores", "film": true, "quit": false}
+{"id": "1796121554418149200", "frames": 45, "events": [], "label": "peers-left", "film": true, "quit": false}
+{"id": "1796121554532002200", "frames": 8, "events": [], "label": "", "film": true, "quit": true}
