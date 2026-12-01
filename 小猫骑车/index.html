@@ -101,6 +101,25 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 #birdAim:after{content:'+';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;text-shadow:0 1px 2px #222}.birdLens #birdAim{display:block}#shutterFlash{inset:0;background:white;opacity:0}
 #tripLinks{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}#tripLinks a{color:#efd8af;padding:3px 6px;border:1px solid #ffffff36;border-radius:5px;text-decoration:none}
 @media(max-height:540px){.atTrail #trailCard{left:8px;right:auto;bottom:6px;max-width:238px;padding:6px 9px}.atTrail #trailCard h2{font-size:16px}.atTrail #trailCard button{min-height:26px;padding:3px 7px}}
+#lookDialog{--ink:#183f38;--paper:#faf5e7;box-sizing:border-box;position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;border:0;color:var(--ink);background:transparent;overflow:hidden;font:14px/1.4 system-ui,"Microsoft YaHei",sans-serif;touch-action:auto}
+#lookDialog[open]{display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,32vw,430px);grid-template-rows:auto minmax(0,1fr) auto}#lookDialog::backdrop{background:transparent}
+.lookOpen #ui,.lookOpen #islandTray,.lookOpen #rideBadge,.lookOpen #rideNameplate{visibility:hidden}
+.lookTop,.lookFoot{grid-column:1/-1;display:flex;align-items:center;gap:12px;background:var(--paper);padding:10px max(18px,env(safe-area-inset-left));z-index:1}
+.lookTop{border-bottom:1px solid #b9b899;justify-content:space-between}.lookTop small,#lookCaption small{letter-spacing:.22em;font:600 10px/1.2 monospace;color:#5b7368}.lookTop h2{margin:0;font:650 24px var(--serif)}
+#lookDialog button,#lookDialog select,#lookDialog input{font:inherit;color:inherit}#lookDialog button{cursor:pointer;padding:7px 10px;border-radius:7px;border:1px solid #b8b6a0;background:#f3eedf;min-height:32px}#lookDialog button:focus-visible,#lookDialog select:focus-visible,#lookDialog input:focus-visible{outline:3px solid #ae6c28;outline-offset:1px}#lookDialog button[aria-pressed=true]{border-color:#286255;box-shadow:inset 0 0 0 1px #286255;background:#e0e9da}
+.lookStage{position:relative;touch-action:none;cursor:grab;min-width:0;overflow:hidden}.lookStage:active{cursor:grabbing}#lookCaption{position:absolute;left:20px;top:16px;pointer-events:none;text-shadow:0 1px 4px #f5eddd}#lookCaption strong{display:block;font:650 23px var(--serif);margin-top:3px}
+.lookCamera{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:4px;white-space:nowrap}.lookCamera button{width:38px}
+.lookTools{display:flex;flex-direction:column;min-height:0;background:var(--paper);border-left:1px solid #b9b899}.lookCatalog{padding:13px 15px 7px}#lookCategories,#lookTabs{display:flex;gap:4px}#lookCategories button{flex:1}.lookObject{display:flex;gap:10px;align-items:center;margin-top:10px;color:#546759;font-size:13px}.lookObject select{flex:1;min-width:0;border:1px solid #b7b39a;border-radius:6px;background:#fffdf3;padding:6px}
+#lookTabs{padding:0 15px 5px;border-bottom:1px solid #d2ccba}#lookTabs button{border:0;flex:1;border-radius:0;background:transparent}#lookTabs button[aria-pressed=true]{box-shadow:inset 0 -3px #286255}
+#lookControls{padding:4px 15px 18px;overflow:auto;overscroll-behavior:contain;min-height:0}.lookSection h3{margin:10px 0 7px;color:#4c6052;font:650 13px system-ui}.lookSection p{font-size:13px}.lookSection>button{margin:0 4px 4px 0}.lookGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#lookDialog .lookChip{padding:0 0 5px;overflow:hidden;background:#fffcf2;font-size:12px}.lookChip::before{content:"";display:block;height:24px;margin-bottom:3px;background:linear-gradient(113deg,var(--dye) 56%,var(--trim) 57%)}.lookChip[data-pattern="1"]::before{background:repeating-linear-gradient(25deg,var(--dye) 0 8px,var(--trim) 8px 11px)}.lookChip[data-pattern="3"]::before{background:repeating-conic-gradient(var(--trim) 0 25%,var(--dye) 0 50%) 0/16px 16px}.lookChip[data-pattern="4"]::before{background:radial-gradient(var(--trim) 25%,transparent 26%) 0/12px 12px,var(--dye)}
+.lookSecondary{margin-top:9px}.lookColors{display:flex;gap:12px}.lookColors label{display:flex;align-items:center;gap:6px}.lookColors input{width:39px;height:30px;cursor:pointer;padding:0;background:none;border:0}.lookFoot{border-top:1px solid #bab8a4;padding-bottom:max(10px,env(safe-area-inset-bottom))}.lookFoot span{flex:1;color:#4a6356;font-size:13px}#lookDialog #lookSave{background:#205a4b;color:#fff6da;border-color:#205a4b;font-weight:bold}.lookBook{display:flex;align-items:center;gap:5px;padding:6px 0;border-top:1px solid #dbd4c1}.lookBook strong{flex:1;overflow-wrap:anywhere}#lookPresetName{max-width:100%;box-sizing:border-box;margin-bottom:6px;border:1px solid #bab8a4;border-radius:6px;padding:7px;background:white}
+@media(max-width:660px) and (orientation:portrait){#lookDialog[open]{grid-template-columns:1fr;grid-template-rows:auto minmax(125px,.78fr) minmax(195px,1fr) auto}.lookTools{border-left:0;border-top:1px solid #b9b899}.lookTop,.lookFoot{padding:7px 12px}.lookTop h2{font-size:20px}.lookCatalog{padding:6px 10px}.lookObject{margin-top:4px}.lookGrid{grid-template-columns:repeat(4,minmax(0,1fr))}#lookControls{padding:0 10px 8px}#lookCaption{left:12px;top:7px}#lookCaption strong{font-size:17px}.lookCamera{left:auto;right:6px;bottom:6px;transform:none}.lookFoot button{white-space:nowrap}.lookFoot span{font-size:11px}}
+@media(max-height:450px) and (orientation:landscape){.lookTop,.lookFoot{padding:4px 12px}.lookTop small{display:none}.lookTop h2{font-size:19px}.lookCatalog{padding:4px 10px}.lookObject{margin-top:3px}}
+
+.lookOpen [id="toast"],.lookOpen [id="tip"],.lookOpen [id="birdAim"]{visibility:hidden}
+
+
 #islandTray[hidden],#islandNav[hidden]{display:none!important}
 #islandTray{position:fixed;z-index:3;bottom:max(14px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));max-width:min(420px,calc(100vw - 24px));background:#183b3cf2;color:#fff2d4;border:1px solid #b99b69;border-left:4px solid #e8bd78;border-radius:5px 17px 17px 5px;padding:12px 15px;box-shadow:0 4px 24px #12232750;pointer-events:auto}
 #islandTray p{margin:0 0 5px;font-size:13px}#islandTray strong{display:block;font:600 21px/1.3 var(--serif);margin-bottom:3px}
@@ -159,7 +178,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
       <a href="ragdoll.html" style="display:block;margin-top:6px;color:#cbe6ff">布偶猫 · 三视图与试骑 ↗</a>
     </div>
   </details>
-  <div class="corner"><button id="rSocial" type="button">骑友</button>
+  <div class="corner"><button type="button" id="openLooks" title="海岛造型工坊">造型</button><button id="rSocial" type="button">骑友</button>
     <button type="button" id="bSound" aria-pressed="false">声音 关</button>
     <button type="button" id="bPause" aria-pressed="false">暂停</button>
     <button type="button" id="bHelp" aria-expanded="false" aria-controls="help">操作</button>
@@ -203,6 +222,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radiu
 </div>
 <button type="button" id="bShow">显示界面</button>
 <aside id="islandTray" hidden aria-label="串岛灯门"></aside><nav id="islandNav" hidden aria-label="访客行动"></nav><dialog id="islandDialog" aria-labelledby="islandHeading"></dialog>
+<dialog id="lookDialog" aria-labelledby="lookTitle"></dialog>
 <dialog id="friendsDialog" aria-labelledby="rTitle"></dialog><aside id="rideBadge" hidden></aside><span id="rideNameplate" hidden></span>
 <div id="birdAim" aria-hidden="true"></div><div id="shutterFlash" aria-hidden="true"></div>
 <div id="tip" role="status"></div><div id="toast" role="status" aria-live="polite"></div>
@@ -5180,6 +5200,96 @@ const Atelier=(()=>{
  return {geo,group,oval,mesh,batch,dot,mat,wire,tor,val,rings,shell,sweep,path}
 })();
 
+// Accessories are authored in the object's own frame; none are collision or pick targets.
+function makeStyleKit(e,s){if(!s||!s[3])return null;
+ const root=new THREE.Group(),k=s[3],main='#'+s[0],edge='#'+s[1],b=Atelier.batch(root),mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.72,side:THREE.DoubleSide});
+ const item=(g,c)=>b.add(mat,Atelier.dot(g,c)),box=(x,y,z,w,h,d,c)=>item(new THREE.BoxGeometry(w,h,d).translate(x,y,z),c),
+ ball=(x,y,z,w,h,d,c)=>item(Atelier.oval(x,y,z,w,h,d,14,9),c),bar=(a,b,r,c)=>item(rod(V(...a),V(...b),r,r,10),c),
+ tri=(a,b,c,col)=>item(Atelier.geo([...a,...b,...c],[0,1,2]),col),ring=(x,y,z,R,r,c)=>item(new THREE.TorusGeometry(R,r,8,22).translate(x,y,z),c);
+ const type=e.kind;
+ if(type==='cat'||type==='npc'||type==='bird'){
+  // +X is the cat's muzzle; garments sit below it and leave the eating rig free.
+  const r=type==='bird'?.105:type==='npc'?.17:.149,ox=type==='cat'?-.045:0;
+  if(k===1){item(new THREE.TorusGeometry(r,.025,8,28).rotateX(Math.PI/2).scale(.86,1,1.1).translate(ox,0,0),main);
+   tri([ox+r,-.008,-.11],[ox+r,-.008,.11],[ox+r+.026,-.16,.035],edge)}
+  else if(k===2){for(const d of [-1,1])ball(ox+r*.92,-.03,d*.063,.038,.043,.061,main);ball(ox+r,-.03,0,.042,.035,.03,edge)}
+  else if(k===3){bar([ox-.12,-.02,.105],[ox+.08,-.29,.10],.018,edge);box(ox-.01,-.22,.131,.17,.125,.066,main);box(ox-.01,-.184,.17,.183,.065,.026,edge)}
+  else{item(new THREE.CylinderGeometry(r*.94,r*1.1,.028,24).translate(ox,.31,0),edge);item(new THREE.CylinderGeometry(r*.56,r*.75,.105,22).translate(ox,.369,0),main);item(new THREE.CylinderGeometry(r*.733,r*.75,.023,22).translate(ox,.332,0),edge)}
+ }else if(type==='bike'){
+  if(k===1){for(const z of [-.204,.204]){box(-.45,.494,z,.265,.215,.105,main);box(-.45,.567,z,.282,.09,.12,edge);for(const x of [-.528,-.38])box(x,.495,z+Math.sign(z)*.061,.016,.122,.012,'#d3b781')}}
+  else if(k===2){for(const z of [-.155,.155])bar([.54,.68,z],[.70,.84,z],.015,edge);for(let i=0;i<6;i++)box(.693,.806,-.15+i*.06,.207,.027,.031,main);
+   for(const x of [.59,.79])for(const z of [-.17,.17])bar([x,.81,z],[x+.022,.977,z*1.09],.014,edge);for(let i=0;i<3;i++){const y=.856+i*.051;for(const z of [-.18,.18])box(.70,y,z,.226,.018,.016,main);for(const x of [.59,.81])box(x,y,0,.015,.018,.36,main)}}
+  else if(k===3){bar([-.44,.57,-.14],[-.56,1.18,-.15],.011,edge);tri([-.56,1.18,-.15],[-.555,1.04,-.15],[-.83,1.12,-.13],main);box(-.475,.592,0,.28,.04,.28,edge)}
+  else{for(const z of [-.16,.16]){bar([.44,.79,z],[.50,1.05,z],.012,edge);ring(.51,1.04,z,.048,.009,edge)}
+   const shield=new THREE.Mesh(new THREE.SphereGeometry(1,20,12),new THREE.MeshPhysicalMaterial({color:edge,transparent:true,opacity:.34,depthWrite:false,roughness:.18}));shield.scale.set(.024,.152,.209);shield.position.set(.505,.996,0);root.add(shield)}
+ }else if(type==='building'){
+  // Fixture defines a door's actual eave, its width and outward normal (+Z).
+  if(k===1){for(let i=0;i<9;i++){const x=-.46+i*.115;item(new THREE.BoxGeometry(.117,.038,.32).rotateX(.19).translate(x,.026,.15),i%2?edge:main);box(x,-.047,.303,.115,.10,.020,i%2?edge:main)}}
+  else if(k===2){for(const x of [-.42,.42]){box(x,-.05,.07,.20,.09,.12,edge);for(let i=0;i<6;i++){const xx=x+.064*Math.sin(i*2.5),y=.06+(i%3)*.03;bar([xx,-.04,.07],[xx+.015,y,.09],.009,'#526f49');ball(xx+.015,y,.09,.032,.025,.028,i%2?main:'#edcba1')}}}
+  else if(k===3){bar([-.5,.10,.07],[.5,.10,.07],.009,edge);for(let i=0;i<7;i++){const x=-.485+i*.14;tri([x,.096,.075],[x+.126,.096,.075],[x+.06,-.098-(i%2)*.036,.092],i%2?edge:main)}}
+  else{for(const x of [-.42,.42]){bar([x,.09,.01],[x,.09,.14],.016,edge);bar([x,.09,.14],[x,-.012,.14],.009,edge);ball(x,-.083,.14,.072,.09,.069,main);box(x,-.18,.14,.079,.020,.074,edge)}}
+ }else if(type==='boat'||type==='cart'){
+  if(k===1){for(const x of [-.32,.32])for(const z of [-.31,.31])bar([x,0,z],[x,.54,z],.028,edge);for(let i=0;i<7;i++)box(-.37+i*.123,.55,0,.126,.046,.79,i%2?edge:main)}
+  else if(k===2){for(let i=0;i<3;i++){const x=-.26+i*.258;box(x,.14,0,.245,.28,.43,main);for(const z of [-.17,.17])box(x,.15,z,.252,.29,.028,edge)}}
+  else if(k===3){bar([0,0,0],[0,.91,0],.027,edge);tri([0,.86,0],[0,.43,0],[-.54,.65,.03],main)}
+  else{for(const x of [-.34,.34]){bar([x,0,0],[x,.35,0],.029,edge);ball(x,.42,0,.11,.12,.11,main);ring(x,.42,0,.119,.013,edge)}}
+ }else{
+  if(k===1){ring(0,0,.018,.21,.030,edge);ball(0,0,.022,.119,.119,.039,main)}
+  else if(k===2){for(let i=0;i<5;i++){const a=i*Math.PI*2/5;ball(.134*Math.sin(a),.134*Math.cos(a),.018,.086,.094,.046,main)}ball(0,0,.065,.075,.075,.051,edge)}
+  else if(k===3){bar([0,0,0],[0,.46,0],.023,edge);tri([0,.46,0],[0,.20,0],[.38,.345,.02],main)}
+  else{for(const z of [-.07,.07])ring(0,0,z,.175,.022,edge);ball(0,0,0,.124,.169,.12,main)}
+ }
+ b.flush();const [x,y,z,sc=1,turn=0]=e.fixture;root.position.set(x,y,z);root.scale.setScalar(sc);root.rotation.y=turn;root.userData.outfitProp=true;root.name='造型配件';return root}
+
+// A stable object registry, independent of draw-call batching and display order.
+const Look=(()=>{
+ const entries=new Map(),owners=new WeakMap();let homeData={},away=null,draft=null,account='',ver=0;
+ const collections=[
+  ['青瓷','66918d','ede1c7',0,2,0],['莓果野餐','b65c74','ffdfb3',3,1,0],['山野邮差','607353','d7ac62',1,3,1],['午夜电台','373957','70d5cf',2,4,2],
+  ['复古铜器','996a48','e2b873',1,4,2],['云朵汽水','89a7ce','f9dfdc',4,2,1],['黑胶','363b40','e4e0cf',1,2,2],['暖阳醒目','ffb937','253143',2,3,1],
+  ['海港航线','416686','f5e6c4',1,1,0],['桃花笺','ce877e','eed7b3',4,2,0],['紫藤','8474a7','e6deae',3,3,0],['橘子运动会','dd7945','f5eee0',2,1,2]];
+ const cats={building:'建筑',cat:'角色',npc:'角色',bird:'角色',bike:'车辆',cart:'车辆',boat:'车辆',prop:'摆件',lamp:'摆件'},catsOrder=['角色','车辆','建筑','摆件'];
+ const kitNames={building:['原建筑','条纹雨篷','窗边花箱','节日彩旗','双盏小灯'],cat:['不佩戴','三角领巾','蝴蝶领结','斜挎小包','旅行小帽'],bike:['原车','旅行驮包','前置篮筐','后架小旗','弧面风挡'],cart:['原车','遮阳顶棚','货运木箱','队伍旗','探照灯'],prop:['原样','徽章','小花','三角旗','玻璃灯']};kitNames.npc=kitNames.bird=kitNames.cat;kitNames.boat=kitNames.cart;kitNames.lamp=kitNames.prop;
+ const patterns=['纯色','细条纹','斜向拼色','格纹','圆点'],finishes=['自然','哑光','缎面'];
+ const valid=s=>Array.isArray(s)&&s.length===5&&[s[0],s[1]].every(x=>typeof x==='string'&&/^[a-f0-9]{6}$/i.test(x))&&s.slice(2).every((x,i)=>Number.isInteger(x)&&x>=0&&x<[5,5,3][i]);
+ const config=i=>collections[i].slice(1),copy=d=>Object.fromEntries(Object.entries(d).map(([k,v])=>[k,v.slice()]));
+ const same=(a,b)=>a===b||valid(a)&&valid(b)&&a.every((v,i)=>v===b[i]);
+ function pack(data){const p=[],s={};for(const [k,c] of Object.entries(data||{}).sort(([a],[b])=>a<b?-1:a>b?1:0)){if(!entries.has(k)||!valid(c))continue;if(k==='__proto__')continue;const key=c.join('.');let i=p.indexOf(key);if(i<0)i=p.push(key)-1;s[k]=i}return {p,s}}
+ function unpack(v){const r={};if(!v||!Array.isArray(v.p)||v.p.length>150||!v.s||typeof v.s!=='object')return r;
+  for(const [k,i] of Object.entries(v.s).slice(0,150)){if(!entries.has(k)||!Number.isInteger(i)||typeof v.p[i]!=='string'||v.p[i].length>28)continue;const a=v.p[i].split('.'),c=[a[0],a[1],...a.slice(2).map(Number)];if(valid(c))r[k]=c}return r}
+ function entry(id,name,root,kind,focus,fixture,opts={}){if(!root||!id)throw Error('造型对象缺少模型：'+id);root.updateMatrixWorld(true);let bound=null;if(!opts.remote&&['bike','cat','boat','cart'].includes(kind)){const mn=V(Infinity,Infinity,Infinity),mx=V(-Infinity,-Infinity,-Infinity),inv=new THREE.Matrix4().copy(root.matrixWorld).invert(),m4=new THREE.Matrix4(),v=V();
+   function visit(o){if(o!==root&&owners.has(o))return;if(o.isMesh&&!o.isInstancedMesh&&o.visible){const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const box=g.boundingBox;m4.multiplyMatrices(inv,o.matrixWorld);if(box)for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){v.set(x,y,z).applyMatrix4(m4);mn.min(v);mx.max(v)}}for(const c of o.children)visit(c)}visit(root);if(Number.isFinite(mn.y))bound=[mn.x,mn.y,mn.z,mx.x,mx.y,mx.z]}
+  const e={id,name,root,kind,bound,category:cats[kind],focus,fixture,opts,key:'',assigned:[],materials:[],prop:null};
+  if(!opts.remote){if(entries.has(id))throw Error('造型编号重复：'+id);entries.set(id,e)}owners.set(root,e);return e}
+ function clear(e){e.cfg=null;if(e.prop){e.prop.parent?.remove(e.prop);e.prop.traverse(o=>{if(o.isMesh)o.geometry.dispose?.()});const m=new Set();e.prop.traverse(o=>{if(o.material)m.add(o.material)});m.forEach(x=>x.dispose?.());e.prop=null}
+  for(const [o,m] of e.assigned)o.material=m;e.assigned=[];for(const m of e.materials)m.dispose?.();e.materials=[];e.key='';e.opts.toggle?.(false)}
+ function fabric(base,e){const m=base.clone(),u={lookA:{value:C('#ffffff')},lookB:{value:C('#ffffff')},lookMode:{value:0},lookFinish:{value:0},lookScale:{value:['cat','npc','bird','bike'].includes(e.kind)?8:2.1}};
+  const orig=base.onBeforeCompile,oldKey=base.customProgramCacheKey?.call(base)||'';m.onBeforeCompile=function(sh,r){orig?.call(base,sh,r);Object.assign(sh.uniforms,u);
+   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 lookPos;').replace('#include <begin_vertex>','#include <begin_vertex>\nlookPos=position;');
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 lookPos; uniform vec3 lookA,lookB;uniform float lookMode,lookFinish,lookScale;').replace('#include <roughnessmap_fragment>',[
+    'vec2 luv=vec2(lookPos.x+.71*lookPos.z,lookPos.y+.26*lookPos.z)*lookScale;',
+    'float lm=0.; if(lookMode>.5&&lookMode<1.5)lm=smoothstep(.64,.76,fract(luv.y));else if(lookMode<2.5&&lookMode>1.5)lm=smoothstep(.52,.59,fract((luv.x+luv.y)*.48));else if(lookMode<3.5&&lookMode>2.5)lm=.68*abs(step(.5,fract(luv.x))-step(.5,fract(luv.y)));else if(lookMode>3.5)lm=1.-smoothstep(.19,.26,length(fract(luv)-.5));',
+    'float ll=dot(diffuseColor.rgb,vec3(.23,.64,.13));vec3 dye=mix(lookA,lookB,lm)*(.23+.91*sqrt(clamp(ll,0.,1.)));diffuseColor.rgb=mix(diffuseColor.rgb,dye,.85'+(e.kind==='bike'&&e.opts.remote?'*smoothstep(.014,.085,max(max(vColor.r,vColor.g),vColor.b)-min(min(vColor.r,vColor.g),vColor.b))':'')+');',
+    '#include <roughnessmap_fragment>','if(lookFinish>.5)roughnessFactor=mix(roughnessFactor,lookFinish>1.5?.24:.95,.73);'].join('\n'))};
+  m.customProgramCacheKey=()=>oldKey+'|loom/3'+(e.kind==='bike'&&e.opts.remote?'paint':'');m.userData.lookU=u;e.materials.push(m);return m}
+ function use(e,s){if(same(e.cfg,s)||!e.key&&!s)return;const key=valid(s)?s.join('.'):'';if(e.key===key)return;if(!key){clear(e);return}
+  if(!e.key){e.opts.toggle?.(true);const seen=new Map();function walk(o){if(o!==e.root&&(owners.has(o)||o.userData.outfitProp||o.userData.styleLock))return;
+    if(o.isMesh&&!o.isInstancedMesh&&!Array.isArray(o.material)){const m=o.material;if(m?.isMeshStandardMaterial&&!m.transparent&&!m.userData.styleLock&&!m.emissiveMap&&!m.emissive?.getHex()&&(!e.opts.filter||e.opts.filter(o,m))){if(!seen.has(m))seen.set(m,fabric(m,e));e.assigned.push([o,m]);o.material=seen.get(m)}}
+    for(const ch of o.children)walk(ch)}walk(e.root)}
+  for(const m of e.materials){const u=m.userData.lookU;u.lookA.value.set('#'+s[0]);u.lookB.value.set('#'+s[1]);u.lookMode.value=s[2];u.lookFinish.value=s[4]}
+  if(e.prop){const ms=new Set();e.prop.traverse(o=>{if(o.isMesh){o.geometry.dispose?.();ms.add(o.material)}});ms.forEach(m=>m.dispose?.());e.prop.parent.remove(e.prop);e.prop=null}
+  e.opts.color?.(s);e.prop=makeStyleKit(e,s);if(e.prop)(e.opts.mount||e.root).add(e.prop);e.key=key;e.cfg=s.slice()}
+ function chosen(e,data=draft||homeData){return away&&!['rider','scooter'].includes(e.id)?away[e.id]:data[e.id]}
+ function redraw(){for(const e of entries.values())use(e,chosen(e))}
+ function home(pk='',profile){account=pk;draft=null;away=null;let v=profile;try{if(!v)v=JSON.parse(localStorage.getItem('kitten.look.1.'+(pk||'solo')))}catch{}homeData=unpack(v);ver++;redraw()}
+ function commit(){if(!draft)return;const newData=copy(draft);localStorage.setItem('kitten.look.1.'+(account||'solo'),JSON.stringify(pack(newData)));homeData=newData;draft=null;ver++;redraw()}
+ function edit(id,v){if(!draft||!entries.has(id)||!valid(v)&&v!==null)return;if(v)draft[id]=v.slice();else delete draft[id];use(entries.get(id),chosen(entries.get(id)))}
+ return {entry,entries,collections,config,kitNames,patterns,finishes,catsOrder,valid,use,clear,pack,unpack,home,commit,edit,chosen,
+  begin(){draft=copy(homeData)},cancel(){draft=null;redraw()},read:id=>(draft||homeData)[id]?.slice()||null,wire:()=>pack(homeData),work:()=>pack(draft||homeData),
+  visit(v){away=unpack(v);redraw()},leave(){away=null;redraw()},get away(){return away!==null},get rev(){return ver},
+  wearable(){return [homeData.rider||null,homeData.scooter||null]},get dirty(){return !!draft&&JSON.stringify(pack(draft))!==JSON.stringify(pack(homeData))}}
+})();
+
 
 /* ═══ 30 · 地形与公路 ═══ */
 // Local X follows the street, +Z climbs the hill. The same plan grades the
@@ -5195,7 +5305,7 @@ function makeHillSite(){
 }
 function buildHillQuarter(site){
  const f=site.f,root=new THREE.Group();root.name='听风里';root.position.set(f.x,f.y,f.z);root.rotation.y=Math.atan2(-f.tz,f.tx);scene.add(root);
- const {dot,geo,batch}=Atelier,B=batch(root),R=rng(715293),stone='#998d77',cap='#ccbea0',iron='#3d544e',wood='#947153',trim='#526059';
+ const {dot,geo,batch}=Atelier;let B=batch(root),partRoot=root;const R=rng(715293),stone='#998d77',cap='#ccbea0',iron='#3d544e',wood='#947153',trim='#526059';
  const base=()=>new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,side:THREE.DoubleSide});
  const decl='uniform float uWet,uSnowpack;varying vec3 hPos,hNorm;',vertex='hPos=position;hNorm=normal;';
  const finish='diffuseColor.rgb*=1.-.17*uWet; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.84,.86),uSnowpack*smoothstep(.35,.93,hNorm.y)*.88);';
@@ -5217,7 +5327,7 @@ function buildHillQuarter(site){
   g.fillStyle=bg;g.fillRect(0,0,512,192);g.strokeStyle='#dfd1ae';g.lineWidth=3;g.strokeRect(9,9,494,174);g.fillStyle='#f9ecd0';g.textAlign='center';
   g.font='bold 88px "Microsoft YaHei",sans-serif';g.fillText(label,256,111);g.font='27px "Microsoft YaHei",sans-serif';g.fillText(caption,256,159);
   const tex=new THREE.DataTexture(new Uint8Array(g.getImageData(0,0,512,192).data),512,192,THREE.RGBAFormat);tex.flipY=true;tex.colorSpace='srgb';tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.needsUpdate=true;
-  const m=new THREE.MeshStandardMaterial({map:tex,roughness:.82});B.add(m,new THREE.PlaneGeometry(w,h).rotateY(PI).translate(x,y,z))}
+  const m=new THREE.MeshStandardMaterial({map:tex,roughness:.82});m.userData.styleLock=true;B.add(m,new THREE.PlaneGeometry(w,h).rotateY(PI).translate(x,y,z))}
  // Two retaining walls, capped in stone; two flights meet the public path.
  for(const [z,w,d,top] of [[8.68,25,6.16,.94],[15.96,25,7.85,2.97]]){
   box(0,(top-.85)/2,z,w,top+.85,d,stone,masonry);box(0,top+.015,z,w+.14,.10,d+.15,cap,pavers)}
@@ -5225,15 +5335,17 @@ function buildHillQuarter(site){
  for(let j=0;j<12;j++){const y=1.005+(j+1)*.169,z=8.05+j*.36;slab(1.1,z,1.95,.38,y,y-.88,'#c6b9a4')}
  for(const x of [.05,2.15]){rod2([x,1.64,7.88],[x,3.67,12.17],.038,iron);for(let k=0;k<=3;k++)rod2([x,1.02+k*.66,7.95+k*1.38],[x,1.65+k*.66,7.95+k*1.38],.032,iron)}
  function bed(x,z,w,d){slab(x,z,w,d,1.19,.20,'#9d9982');slab(x,z,w-.19,d-.19,1.205,.035,'#65794d')}
- function bench(x,z){for(const dx of [-.76,.76]){box(x+dx,1.25,z,.105,.48,.55,iron);rod2([x+dx,1.34,z+.17],[x+dx,1.94,z+.28],.036,iron)}
+ let seatNo=0;function bench(x,z){const prev=B,o=Atelier.group(root);B=batch(o);for(const dx of [-.76,.76]){box(x+dx,1.25,z,.105,.48,.55,iron);rod2([x+dx,1.34,z+.17],[x+dx,1.94,z+.28],.036,iron)}
   for(let j=0;j<4;j++)box(x,1.48,z-.22+j*.135,2.01,.068,.104,wood);
-  for(const y of [1.70,1.89])box(x,y,z+.25,2.01,.12,.055,'#ab8056')}
+  for(const y of [1.70,1.89])box(x,y,z+.25,2.01,.12,.055,'#ab8056');B.flush();B=prev;Look.entry('seat'+(++seatNo),'山园长椅 '+seatNo,o,'prop',[x,1.55,z,2.2],[x+.78,1.84,z-.27,.52,PI])}
  bed(-8.1,10.4,7.5,1.55);bed(8.2,9.8,6.8,2.65);bench(-7.55,8.45);bench(-4.5,8.45);bench(8.2,7.62);
+ const parkBatch=B,pergola=Atelier.group(root);B=batch(pergola);
  // A curved, open pergola: timber ribs and separated battens cast legible shadows.
  for(const x of [-11.25,-8.4,-5.55,-2.7]){
   for(const z of [7.05,10.3]){box(x,2.1,z,.14,2.2,.16,'#865c40');box(x,1.16,z,.24,.31,.25,'#827f72')}
   let prev;for(let j=0;j<=8;j++){const z=6.76+j*.48,y=3.25+.44*Math.sin(j*PI/8);if(prev)rod2(prev,[x,y,z],.092,'#966d49');prev=[x,y,z]}}
  for(let j=0;j<13;j++){const z=6.66+j*.323,y=3.27+.44*Math.sin(clamp((z-6.76)/3.84)*PI);box(-6.96,y,z,9.13,.10,.115,'#af8860')}
+ B.flush();B=parkBatch;Look.entry('pergola','听风花廊',pergola,'building',[-6.96,2.42,8.6,8.6],[-7,3.19,6.7,2.1,PI]);
  // Park planting: airy branched bedding and seed heads, not a solid hedge.
  for(let j=0;j<104;j++){const left=j<48,x=(left?-8.1:8.2)+(R()-.5)*(left?7:6.3),z=(left?10.4:9.8)+(R()-.5)*(left?1.2:2.2),h=.23+R()*.57,dx=(R()-.5)*.20;
   rod2([x,1.20,z],[x+dx,1.20+h,z+.05],.016,'#627346',.009);
@@ -5244,14 +5356,14 @@ function buildHillQuarter(site){
   rod2([x,1.2,z],[x,h+1.2,z],.033,iron);const hub=new THREE.Group();hub.position.set(x,h+1.2,z-.065);root.add(hub);const b=batch(hub);
   for(let j=0;j<4;j++){const c=['#ce7557','#dab15f','#709b92','#e0c292'][j];
    b.add(solid,dot(geo([0,0,0,r*.91,r*.08,.06,r*.65,r*.64,0,r*.32,r*.37,-.13],[0,1,3,1,2,3,2,0,3]).rotateZ(j*PI*.5),c))}
-  b.flush();wheels.push(hub)}
+  b.flush();wheels.push(hub);Look.entry('pin'+wheels.length,'山园风车 '+wheels.length,hub,'prop',[0,0,0,1.15],[0,0,-.075,.35,PI])}
  for(const x of [-.44,1.05])box(x,1.32,5.68,.085,1.5,.095,iron);
  box(.30,1.65,5.66,1.84,.73,.10,wood);plaque(.3,1.65,5.597,1.78,.68,'听风里','山麓公园　·　拾阶入巷');
  // Street-facing homes have jambs, sills, deep eaves, real gables and coarse tile rolls.
  const laundry=[];function windowAt(x,y,z,w,h,k){
   box(x,y,z,w+.15,h+.16,.12,trim);B.add(panes[k],new THREE.BoxGeometry(w,h,.04).translate(x,y,z-.08));
   box(x,y,z-.115,.045,h,.047,trim);box(x,y+h*.14,z-.115,w,.035,.048,trim);box(x,y-h*.5-.085,z-.045,w+.28,.095,.30,'#a69b85')}
- function house(x,z,w,d,h,rise,wall,roof,index){
+ function house(x,z,w,d,h,rise,wall,roof,index){const prev=B,o=Atelier.group(root);B=batch(o);partRoot=o;
   const floor=3.04,front=z-d/2,top=floor+h,hw=w/2,hd=d/2,outer=hw+.34,depth=hd+.32;
   box(x,floor+h*.5,z,w,h,d,wall);box(x,floor+.24,z,w+.06,.48,d+.07,'#a39782',masonry);
   for(const sx of [-1,1])skin([[x+sx*hw,top,z-hd],[x+sx*hw,top+rise,z],[x+sx*hw,top,z+hd]],[0,1,2],wall);
@@ -5275,7 +5387,8 @@ function buildHillQuarter(site){
   if(index===0){const y=top-1.02;rod2([x-hw+.22,y,front-1.08],[x+hw-.32,y-.055,front-1.08],.015,iron);
    for(let j=0;j<3;j++){const g=new THREE.PlaneGeometry(.51,.64+j*.08,10,6),a=g.attributes.position;
     for(let k=0;k<a.count;k++)a.setZ(k,.048*Math.sin(a.getX(k)*31)+.018*Math.cos(a.getY(k)*11));g.computeVertexNormals();g.translate(0,-(.64+j*.08)*.5,0);
-    const cloth=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:['#b78368','#e7d9bc','#809e9b'][j],roughness:.96,side:THREE.DoubleSide}));cloth.position.set(x-.92+j*.78,y-.03,front-1.1);cloth.castShadow=true;root.add(cloth);laundry.push(cloth)}}
+    const cloth=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:['#b78368','#e7d9bc','#809e9b'][j],roughness:.96,side:THREE.DoubleSide}));cloth.position.set(x-.92+j*.78,y-.03,front-1.1);cloth.castShadow=true;o.add(cloth);laundry.push(cloth)}}
+  B.flush();B=prev;partRoot=root;Look.entry('hillhouse'+index,['山麓客栈','修理铺旁民居','听风民居'][index],o,'building',[x,floor+h*.55,z,w*1.19],[x,floor+2.12,front-.18,1.60,PI])
  }
  house(-8.65,16.15,5.48,4.28,4.68,1.34,'#d2c5a8','#536462',0);
  house(-2.38,17.54,4.43,3.66,2.85,1.16,'#bc9d7b','#9e6652',1);
@@ -6273,14 +6386,15 @@ const FishShop=(()=>{
 // An original lakeside lamp workshop. Local X follows the road; -Z leads to the lake.
 function buildReedWharf(s){
  const f=Path.at(s),root=new THREE.Group(),R=rng(4823);root.name='苇湾灯埠';root.position.set(f.x,f.y+.035,f.z);root.rotation.y=Math.atan2(-f.tz,f.tx);scene.add(root);
- const {geo,dot,oval,batch,shell}=Atelier,B=batch(root),timber='#826047',dark='#48443c',bamboo='#b29664',brass='#ac8759',blue='#34586a',ivory='#e2d9bc';
+ const {geo,dot,oval,batch,shell}=Atelier;let B=batch(root),houseNo=0;const outer=B,section=()=>{const o=Atelier.group(root);B=batch(o);return o},endSection=()=>{B.flush();B=outer};const timber='#826047',dark='#48443c',bamboo='#b29664',brass='#ac8759',blue='#34586a',ivory='#e2d9bc';
  const solid=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.88,side:THREE.DoubleSide});
  const plaster=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.98,side:THREE.DoubleSide}),{decl:'uniform float uWet;varying vec3 vLime;',vsEnd:'vLime=position;',
   fsColor:'float pat=vnoise(vLime.xy*8.+vLime.z*.7)*.07+vnoise(vLime.zy*.93+vLime.x*.23)*.14;float dampBase=(1.-smoothstep(.22,.80,vLime.y))*(.24+.28*uWet);diffuseColor.rgb*=.83+pat-dampBase;'});
  const windows=new THREE.MeshStandardMaterial({color:'#a59371',emissive:'#ffc283',emissiveIntensity:0,roughness:.74});
  const wood=patch(new THREE.MeshStandardMaterial({vertexColors:true,roughness:.84,side:THREE.DoubleSide}),{decl:'uniform float uWet; varying vec3 vPlank;',vsEnd:'vPlank=position;',
   fsColor:'float grain=vnoise(vPlank.xz*vec2(2.4,39.)+vPlank.y*1.3);diffuseColor.rgb*=(.80+.38*grain)*(1.-.28*uWet);',fsRough:'roughnessFactor=mix(roughnessFactor,.33,uWet*.82);'});
- const rod2=(a,b,r,c=bamboo,m=solid,r2=r)=>B.add(m,dot(rod(V(...a),V(...b),r,r2,9),c));
+ const faceM=solid.clone();faceM.userData.styleLock=true;let dressed=false;const preserve=c=>dressed&&!['#41484a','#42413a',blue,'#a18b62'].includes(c);
+ const rod2=(a,b,r,c=bamboo,m=solid,r2=r)=>B.add(preserve(c)?faceM:m,dot(rod(V(...a),V(...b),r,r2,9),c));
  const box=(x,y,z,w,h,d,c=timber,m=wood)=>B.add(m,dot(new THREE.BoxGeometry(w,h,d).translate(x,y,z),c));
  const sheet=(p,ix,c,m=solid)=>B.add(m,dot(geo(p.flat(),ix),c));
  const strip=(pts,r,c)=>{for(let j=1;j<pts.length;j++)rod2(pts[j-1],pts[j],r,c)};
@@ -6305,7 +6419,7 @@ function buildReedWharf(s){
   rod2([x,-4,z],[x,.51,z],.113,dark,wood,.098);rod2([x,.40,z],[x,.46,z],.117,bamboo)}
  for(const x of [-.62,2.23]){strip([[x,.64,-8.9],[x,.50,-10.5],[x,.69,-12.8],[x,.54,-14],[x,.70,-15.3]],.022,'#b6a079');}
  // Limewashed fire wall, grey clay tile roofs, exposed rafters and a low lantern-maker's counter.
- const x0=-1.24,z0=-6.28,hw=2.48,hd=1.53;
+ const workshop=section(),x0=-1.24,z0=-6.28,hw=2.48,hd=1.53;
  for(const x of [x0-hw,x0+hw])for(const z of [z0-hd,z0+hd]){rod2([x,.18,z],[x,2.87,z],.095,dark,wood);box(x,.35,z,.29,.32,.29,'#95918a',solid)}
  box(x0,1.31,z0-hd,4.95,2.23,.13,'#d2cbb9',plaster);
  for(const side of [-1,1]){const x=x0+side*(hw+.035);
@@ -6331,7 +6445,8 @@ function buildReedWharf(s){
  for(const [x,r,h,c] of [[-.83,.11,.18,'#627d77'],[-1.07,.095,.14,'#9b7358'],[1.52,.15,.19,'#6b8586']]){
   B.add(solid,dot(new THREE.LatheGeometry([[.7*r,0],[r,.03],[r,h*.70],[r*.67,h],[r*.54,h]].map(p=>new THREE.Vector2(...p)),18).translate(x0+x,1.055,z0+.76),c))}
  // The lamp maker: tied hair, cotton jacket and apron; bent forearms hold a bamboo hoop.
- const player=B,px=x0-.53,pz=z0+.06,E=(x,y,z,a,b,c,col)=>player.add(solid,dot(oval(px+x,y,pz+z,a,b,c),col));
+ endSection();Look.entry('atelier','苇湾灯作坊',workshop,'building',[x0,1.65,z0,5.6],[x0,2.63,z0+hd+.15,2.25,0]);
+ dressed=true;const worker=section(),player=B,px=x0-.53,pz=z0+.06,E=(x,y,z,a,b,c,col)=>player.add(preserve(col)?faceM:solid,dot(oval(px+x,y,pz+z,a,b,c),col));
  E(0,1.05,0,.23,.38,.15,blue);E(0,1.56,.02,.159,.196,.15,'#b98668');E(0,1.66,-.015,.165,.13,.154,'#3d3534');E(.05,1.72,-.12,.099,.079,.08,'#453b39');
  for(const dx of [-.105,.105]){rod2([px+dx,.83,pz],[px+dx,.30,pz],.095,'#41484a',solid,.072);E(dx,.25,.04,.087,.071,.14,'#42413a')}
  rod2([px,1.36,pz],[px,1.45,pz],.072,'#ac785e');for(const k of [-1,1]){E(k*.149,1.55,.012,.03,.046,.032,'#ad795e');rod2([px+k*.107,1.611,pz+.130],[px+k*.040,1.62,pz+.152],.009,'#51413b')}
@@ -6340,15 +6455,17 @@ function buildReedWharf(s){
  sheet([[px-.19,1.33,pz+.14],[px+.18,1.33,pz+.14],[px+.21,.72,pz+.16],[px-.22,.72,pz+.16]],[0,1,2,0,2,3],'#a18b62');
  for(const k of [-1,1]){rod2([px+k*.18,1.31,pz],[px+k*.28,1.09,pz+.18],.087,blue,solid,.065);rod2([px+k*.28,1.09,pz+.18],[px+k*.153,1.20,pz+.36],.063,blue,solid,.047);E(k*.147,1.20,.39,.058,.045,.055,'#ba896d')}
  B.add(solid,dot(new THREE.TorusGeometry(.153,.014,7,30).translate(px,1.26,pz+.4),bamboo));
+ dressed=false;endSection();Look.entry('maker','编灯师傅',worker,'npc',[px,1.27,pz,1.22],[px,1.35,pz,1,-PI/2]);
  // Hook one: a fixed bridge lantern bracket; hook two: the underside of a low rain canopy.
  const hooks={bridge:V(2.72,2.55,-3.50),water:V(1.88,1.94,-16.44)};
  rod2([3.62,.18,-3.52],[3.62,2.77,-3.52],.108,dark,wood,.076);rod2([3.71,2.71,-3.5],[2.56,2.63,-3.5],.061,bamboo);rod2([3.61,2.14,-3.52],[3.13,2.65,-3.52],.039,dark);
- for(const x of [-.67,2.27])for(const z of [-13.45,-15.34])rod2([x,.10,z],[x,2.33,z],.063,dark,wood);
+ const shelter=section();for(const x of [-.67,2.27])for(const z of [-13.45,-15.34])rod2([x,.10,z],[x,2.33,z],.063,dark,wood);
  for(const z of [-13.45,-15.34])rod2([-.76,2.15,z],[2.37,2.15,z],.071,bamboo);
  for(const [a,b] of [[-.86,.8],[.8,2.46]]){const y=x=>2.44-.23*Math.abs(x-.8);sheet([[a,y(a),-15.66],[b,y(b),-15.66],[b,y(b),-13.1],[a,y(a),-13.1]],[0,1,2,0,2,3],'#718583')}
  rod2([2.26,1.65,-15.33],[1.85,2.29,-16.54],.055,dark,wood);rod2([2.27,2.18,-14.70],[1.84,2.28,-16.60],.061,bamboo);
  rod2([1.88,2.28,-16.44],[1.88,1.94,-16.44],.012,brass);rod2([2.72,2.65,-3.50],[2.72,2.55,-3.50],.014,brass);
  for(let j=0;j<14;j++){const z=-15.66+j*.197;rod2([-.87,2.23,z],[.8,2.46,z],.022,'#697977');rod2([.8,2.46,z],[2.46,2.23,z],.022,'#697977')}
+ endSection();Look.entry('shelter','候船水榭',shelter,'building',[.8,1.25,-14.5,3.9],[.8,2.15,-13.10,1.65,0]);
  // A frame of hanging resist-dyed cloth: the panels bow in the wind around pinned top hems.
  const cloths=[];function cloth(x,y,z,w,h,phase){const pos=[],uv=[],ix=[],cols=9,rows=14;
   for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){const u=i/cols,v=j/rows;pos.push((u-.5)*w,-h*v,.04*Math.sin(u*PI*4));uv.push(u,1-v);if(j<rows&&i<cols){const k=j*(cols+1)+i;ix.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1)}}
@@ -6368,7 +6485,7 @@ function buildReedWharf(s){
    if(i<8&&j<14){const k=i*15+j;ci.push(k,k+1,k+15,k+1,k+16,k+15)}}
   A.add(solid,dot(geo(canopy,ci),'#475451'));for(let i=0;i<=4;i++){const x=(i/4-.5)*len*.47;for(let k=0;k<9;k++){const a=k*PI/9,b=(k+1)*PI/9;A.add(solid,dot(rod(V(x,.21+.71*Math.sin(a),.53*Math.cos(a)),V(x,.21+.71*Math.sin(b),.53*Math.cos(b)),.021),bamboo))}}
   A.flush();return {boat,y:boat.position.y,yaw}}
- const boats=[skiff(-2.1,-14.8,4.7,PI*.45),skiff(4.1,-11.8,4.1,PI*.46)];
+ const boats=[skiff(-2.1,-14.8,4.7,PI*.45),skiff(4.1,-11.8,4.1,PI*.46)];boats.forEach((g,i)=>Look.entry('boat'+i,['苇湾乌篷船','水巷小舟'][i],g.boat,'boat',[0,.38,0,4.1],[.64,.30,0,.88,0]));
  // Two reed shoals and a handful of working houses enclose the broad water beyond the wharf.
  const waterY=-.34-root.position.y, willowBeds=[];
  function shoal(cx,cz,rx,rz){const P=[],I=[],colors=[],n=56;
@@ -6379,12 +6496,12 @@ function buildReedWharf(s){
   const reeds=[],tri=[],rc=[];for(let j=0;j<290;j++){const a=R()*TAU,q=.90+.14*R(),x=cx+rx*q*Math.cos(a),z=cz+rz*q*Math.sin(a),h=.42+.73*R(),w=.029+.039*R(),c=C(j%4?'#88925a':'#b29768');
    for(let k=0;k<3;k++){const dx=(R()-.5)*.46,dz=(R()-.5)*.46,n=reeds.length/3;reeds.push(x-w,waterY+.06,z,x+w,waterY+.06,z+.03,x+dx+w*.55,waterY+h*.63,z+dz*.48,x+dx*1.7,waterY+h,z+dz*1.7);tri.push(n,n+1,n+2,n,n+2,n+3);for(let m=0;m<4;m++)rc.push(c.r,c.g,c.b)}}
   B.add(solid,geo(reeds,tri,rc))}
- function house(x,z,w,d,h,c){const y=waterY+.64;box(x,y+h/2,z,w,h,d,c,plaster);box(x,y+.10,z,w+.02,.23,d+.03,'#898b7c',solid);
+ function house(x,z,w,d,h,c){const o=section(),y=waterY+.64;box(x,y+h/2,z,w,h,d,c,plaster);box(x,y+.10,z,w+.02,.23,d+.03,'#898b7c',solid);
   const e=h+.05+y,r=e+.54*d;for(const side of [-1,1]){const a=x-w*.54,b=x+w*.54;
    sheet([[a,r,z],[b,r,z],[b,e,z+side*d*.60],[a,e,z+side*d*.60]],[0,1,2,0,2,3],'#546665');rod2([a,e,z+side*d*.60],[b,e,z+side*d*.60],.07,'#4f605f')}
   for(const side of [-1,1])sheet([[x+side*w*.5,e,z-d*.51],[x+side*w*.5,r,z],[x+side*w*.5,e,z+d*.51]],[0,1,2],c);
   for(const dx of [-w*.30,0,w*.30]){box(x+dx,y+h*.55,z+d*.507,w*.15,h*.46,.05,'#504e42');B.add(windows,new THREE.BoxGeometry(w*.12,h*.40,.02).translate(x+dx,y+h*.55,z+d*.508+.035));box(x+dx,y+h*.55,z+d*.509+.058,.036,h*.43,.03,dark);box(x+dx,y+h*.56,z+d*.509+.058,w*.13,.04,.03,dark)}
-  box(x+w*.26,e+.60,z-d*.17,.30,1.37,.33,'#a28a72',solid)}
+  box(x+w*.26,e+.60,z-d*.17,.30,1.37,.33,'#a28a72',solid);endSection();Look.entry('fisher'+(++houseNo),'苇湾渔家 '+houseNo,o,'building',[x,y+h*.65,z,w*1.22],[x,y+h*.87,z+d*.5,1,0])}
  shoal(-12,-39,10.8,3.8);shoal(10,-52,14.5,5.1);
  house(-13.1,-39.5,3.34,2.40,1.70,'#dad2b7');house(-9.6,-40.1,2.69,2.24,1.48,'#c3baa4');house(8.4,-52.8,4.4,2.8,1.83,'#d5cdb5');house(13,-53.65,3.8,2.54,1.54,'#c8bfa9');
  for(const [x,z,k] of [[-18,-39,.86],[-5.6,-39.8,.78],[3,-53,1.13],[18,-52,1.04]]){
@@ -6666,14 +6783,15 @@ const Props=(()=>{
   function lanternsBuild(){for(let i=0;i<nL;i++){const j=lampStops[i],s=j*7+1.5,d=(j%3===0?-1:1)*(ROAD.half+1.35);Path.at(s,o);const x=o.x+o.nx*d,z=o.z+o.nz*d,y=Terrain.groundY(x,z);
       const yaw=Math.atan2(o.nx,o.nz)+(d>0?PI:0);p.set(x,y,z);q.setFromAxisAngle(UP,yaw);sc.set(1,1,1);m4.compose(p,q,sc);poles.setMatrixAt(i,m4);
       p.set(x+.37*Math.sin(yaw),y+2.437,z+.37*Math.cos(yaw));m4.compose(p,q,sc);bulbs.setMatrixAt(i,m4);
-      bulbs.setColorAt(i,C(['#ffb457','#ff8a52','#ffd08a','#ff7a52'][i%4]));lanterns.push({x:p.x,z:p.z,y:p.y})}
+      bulbs.setColorAt(i,C(['#ffb457','#ff8a52','#ffd08a','#ff7a52'][i%4]));lanterns.push({x:p.x,z:p.z,y:p.y});const anchor=Atelier.group(scene);anchor.position.copy(p);const base=[poles,bulbs].map(im=>{const m=new THREE.Matrix4();im.getMatrixAt(i,m);return m}),hide=new THREE.Matrix4().makeScale(0,0,0);let parts;
+      Look.entry('lantern'+j,'环路街灯 '+String(j+1).padStart(2,'0'),anchor,'lamp',[0,-.62,0,1.85],[0,-.19,0,.72,0],{toggle(on){if(on&&!parts){parts=[poles,bulbs].map((im,k)=>{const m=new THREE.Mesh(im.geometry,im.material.clone());base[k].decompose(m.position,m.quaternion,m.scale);m.position.sub(anchor.position);m.castShadow=k===0;anchor.add(m);return m})}if(parts)parts.forEach(m=>m.visible=on);[poles,bulbs].forEach((im,k)=>{im.setMatrixAt(i,on?hide:base[k]);im.instanceMatrix.needsUpdate=true})},color(s){if(parts)parts[1].material.emissive.set('#'+s[1])}})}
     poles.instanceMatrix.needsUpdate=bulbs.instanceMatrix.needsUpdate=true;if(bulbs.instanceColor)bulbs.instanceColor.needsUpdate=true;poles.castShadow=true;scene.add(poles,bulbs);
     glow=new THREE.InstancedMesh(new THREE.PlaneGeometry(1.15,1.15),glowM,nL);glow.frustumCulled=false;
     for(let i=0;i<nL;i++){const l=lanterns[i];p.set(l.x,l.y,l.z);q.copy(camera.quaternion);sc.set(1,1,1);m4.compose(p,q,sc);glow.setMatrixAt(i,m4)}
     glow.instanceMatrix.needsUpdate=true;scene.add(glow)}
   function stallsBuild(){for(let i=0;i<7;i++){const s=i===2?FishShop.station:(i/7)*Path.L+5,d=i===2?FishShop.verge:i%3===0?-4.8:ROAD.half+4.35+(i%2)*.6;Path.at(s,o);
     const x=o.x+o.nx*d,z=o.z+o.nz*d,y=Terrain.groundY(x,z),g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=Math.atan2(-o.tz,o.tx)+(d>0?PI:0);
-    if(Math.abs(Wharf.offset(s))<9&&d<0||HillSite.occupies(x,z)||TrailSites.occupies(x,z))continue;Market.build(g,i);scene.add(g);stalls.push({s,x,z,y:y+1.98})}signLight=Market.signMat}
+    if(Math.abs(Wharf.offset(s))<9&&d<0||HillSite.occupies(x,z)||TrailSites.occupies(x,z))continue;Market.build(g,i);scene.add(g);Look.entry('stall'+i,['湖畔茶寮','现烤栗子','风干鱼铺','橘子汽水','竹笼点心','山野鲜果','湖岸花铺'][i],g,'building',[0,1.24,0,3.1],[0,2.14,.97,1.72,0]);stalls.push({s,x,z,y:y+1.98})}signLight=Market.signMat}
   function hills(){Shore.build()}
   const lights=[...Array(4)].map(()=>{const l=new THREE.PointLight('#ff9a48',0,11,2);scene.add(l);return l});
   function update(){const rp=G.uRider.value;const near=lanterns.map(l=>({l,d:(l.x-rp.x)**2+(l.z-rp.z)**2})).sort((a,b)=>a.d-b.d).slice(0,8);
@@ -7881,7 +7999,7 @@ const Input=(()=>{
   el.addEventListener('contextmenu',e=>e.preventDefault());
   el.addEventListener('wheel',e=>{e.preventDefault();if(!Trips.active)Cam.zoom(Math.exp(clamp(e.deltaY,-120,120)*.0016))},{passive:false});
   const camKeys=Object.keys(Cam.PRESET);
-  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.getElementById('islandDialog').open||document.getElementById('friendsDialog').open)return;
+  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||document.getElementById('islandDialog').open||document.getElementById('friendsDialog').open||document.getElementById('lookDialog').open)return;
     if((Trips.active||Trips.near)&&(!e.target?.closest('input,select,textarea,button,summary,a')||e.target.closest('#trailCard')&&['KeyE','Escape'].includes(e.code))){
       if(e.repeat&&Trips.active){if(e.code.startsWith('Arrow')&&Trips.bird.lens)Trips.key(e.code);e.preventDefault();return}
       if(Trips.key(e.code)){e.preventDefault();return}}
@@ -8282,14 +8400,14 @@ const RideAccount=(()=>{
   return {name:p.name.trim(),island:p.island.trim(),sky:p.sky,cat:p.cat}}
  const cacheKey='kitten.login.last.v1',sessionKey='kitten.login.session.v1';let user=null,secret=null,box=null,mail='',profileTime=0;const pairKeys=new Map();
  function readSession(){try{const s=JSON.parse(sessionStorage.getItem(sessionKey));if(s&&H(s.k)&&H(s.mail)&&s.profile.pk===IslandCrypto.getPublicKey(bytes(s.k)))activate(s.k,s.mail,s.profile,s.box,s.time)}catch{}}
- function activate(k,m,p,v,t){secret=bytes(k);mail=m;user={...brief(p),pk:p.pk,code:code(p.pk)};box=v;profileTime=t;pairKeys.clear();IslandPost.useAccount(p.pk,m);
+ function activate(k,m,p,v,t){secret=bytes(k);mail=m;user={...brief(p),look:Look.pack(Look.unpack(p.look)),pk:p.pk,code:code(p.pk)};box=v;profileTime=t;pairKeys.clear();IslandPost.useAccount(p.pk,m);
   sessionStorage.setItem(sessionKey,JSON.stringify({k,mail,profile:user,box:v,time:t}));localStorage.setItem(cacheKey,user.code)}
  async function passKey(pass,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:600000},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
  async function lock(key,v,aad){const iv=crypto.getRandomValues(new Uint8Array(12));return b64(iv)+'.'+b64(new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(aad)},key,enc.encode(JSON.stringify(v)))))}
  async function unlock(key,v,aad){const [iv,c]=v.split('.');return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:unb(iv),additionalData:enc.encode(aad)},key,unb(c))))}
  function event(sk,tags,p,t=now(),kindNo=kind){return IslandCrypto.finalizeEvent({kind:kindNo,created_at:t,tags,content:typeof p==='string'?p:JSON.stringify(p)},sk)}
  const profileD=c=>'kitten-account-1:'+c;
- function unpack(e,c){if(!e||!H(e.pubkey)||code(e.pubkey)!==c||tag(e,'d')!==profileD(c)||e.content.length>3500||!IslandCrypto.verifyEvent(e))throw Error('骑手名片校验失败。');const p=JSON.parse(e.content);return {profile:{...brief(p),pk:e.pubkey,code:c},box:p.box,e}}
+ function unpack(e,c){if(!e||!H(e.pubkey)||code(e.pubkey)!==c||tag(e,'d')!==profileD(c)||e.content.length>14000||!IslandCrypto.verifyEvent(e))throw Error('骑手名片校验失败。');const p=JSON.parse(e.content);return {profile:{...brief(p),look:Look.pack(Look.unpack(p.look)),pk:e.pubkey,code:c},box:p.box,e}}
  async function lookup(c,local=false){c=norm(c);let saved;try{if(local){const v=localStorage.getItem('kitten.login.card.'+c);if(v)saved=unpack(JSON.parse(v),c)}}catch{}
   let rs;try{rs=await IslandPost.get({kinds:[kind],'#d':[profileD(c)],limit:16})}catch(e){if(saved)return saved;throw e}for(const e of rs){try{const r=unpack(e,c);return saved&&saved.e.created_at>r.e.created_at?saved:r}catch{}}if(saved)return saved;
   throw Error('没找到这个骑手号，请核对后重试。')}
@@ -8300,8 +8418,10 @@ const RideAccount=(()=>{
  async function login(c,pass){requirePassword(pass);const r=await lookup(c,true);let v;try{if(unb(r.box.s).length!==16)throw 0;v=await unlock(await passKey(pass,unb(r.box.s)),r.box.c,r.profile.pk);
    if(!H(v.k)||!H(v.mail)||IslandCrypto.getPublicKey(bytes(v.k))!==r.profile.pk)throw 0}catch{throw Error('密码不正确，未登录。')}
   localStorage.setItem('kitten.login.card.'+r.profile.code,JSON.stringify(r.e));activate(v.k,v.mail,r.profile,r.box,r.e.created_at);return user}
- async function update(name,island,cat=riderId||'ragdoll'){const p=brief({name,island,sky:sky(),cat}),e=event(secret,[['d',profileD(user.code)],['t',profileTag]],{...p,box},Math.max(now(),profileTime+1));await IslandPost.put(e);
+ async function publishCard(p){const e=event(secret,[['d',profileD(user.code)],['t',profileTag]],{...p,box},Math.max(now(),profileTime+1));await IslandPost.put(e);
   localStorage.setItem('kitten.login.card.'+user.code,JSON.stringify(e));activate(hex(secret),mail,{...p,pk:user.pk},box,e.created_at)}
+ async function update(name,island,cat=riderId||'ragdoll'){return publishCard({...brief({name,island,sky:sky(),cat}),look:user.look})}
+ async function saveLook(v){return publishCard({...brief(user),look:Look.pack(Look.unpack(v))})}
  function logout(){sessionStorage.removeItem(sessionKey);secret=null;user=null;box=null;mail='';pairKeys.clear();IslandPost.useAccount(null,null)}
  async function pair(pk){if(!H(pk)||!user||pk===user.pk)throw Error('无法读取此好友的信封。');if(!pairKeys.has(pk)){if(pairKeys.size>=180)pairKeys.delete(pairKeys.keys().next().value);
    const raw=IslandCrypto.secp256k1.getSharedSecret(secret,'02'+pk).slice(1,33);pairKeys.set(pk,crypto.subtle.digest('SHA-256',enc.encode('kitten-social/pair/v1/'+hex(raw))).then(k=>crypto.subtle.importKey('raw',k,'AES-GCM',false,['encrypt','decrypt'])))}return pairKeys.get(pk)}
@@ -8309,7 +8429,7 @@ const RideAccount=(()=>{
  async function packet(to,body,live,t=now()){const k=live?21078:kind,tags=live?[['p',to],['t','kitten-ride-v1'],['expiration',String(t+45)]]:[['d','kitten-bond-1:'+to],['t',bondTag],['p',to]];
   const cipher=await lock(await pair(to),body,bind(user.pk,to,k));return event(secret,tags,cipher,t,k)}
  async function unpackPeer(e,pk){return unlock(await pair(pk),e.content,bind(e.pubkey,tag(e,'p'),e.kind))}
- return {readSession,register,login,logout,update,lookup,norm,brief,validSky,sky,cats,code,packet,unpackPeer,tag,H,nonce,now,bondTag,get user(){return user},last(){try{return localStorage.getItem(cacheKey)||''}catch{return ''}}}
+ return {readSession,register,login,logout,update,saveLook,lookup,norm,brief,validSky,sky,cats,code,packet,unpackPeer,tag,H,nonce,now,bondTag,get user(){return user},last(){try{return localStorage.getItem(cacheKey)||''}catch{return ''}}}
 })();
 
 // Durable, signed two-sided friendships and short-lived encrypted rendezvous
@@ -8379,12 +8499,13 @@ function makeFriendAvatar(name){
  const root=new THREE.Group(),lean=new THREE.Group(),plate=document.getElementById('rideNameplate'),track=makeRideTrack(Path.L);
  root.name='同骑 · '+name;root.add(lean);root.visible=false;scene.add(root);plate.textContent=name;
  let pose=null,alive=true,s=0,lane=0,wheel=0,age=0,got=0,model='',cat=null,bike=null,token=0,retry=0,framing=false,slideAngle=0;
- function drop(v){if(v){lean.remove(v.mesh);v.dispose()}}
+ function drop(v){if(v){if(v.look)Look.clear(v.look);lean.remove(v.mesh);v.dispose()}}
+ function dress(){if(!cat||!bike)return;const a=pose?.wear||[];Look.use(cat.look,Look.valid(a[0])?a[0]:null);Look.use(bike.look,Look.valid(a[1])?a[1]:null)}
  async function load(id){const n=++token;model=id;const parts=await Promise.allSettled([companionMesh('bike'),companionMesh(id)]);
   if(!alive||n!==token||parts.some(x=>x.status==='rejected')){for(const x of parts)if(x.status==='fulfilled')x.value.dispose();if(alive&&n===token){model='';retry=performance.now()+3000}return}
-  drop(bike);drop(cat);[bike,cat]=parts.map(x=>x.value);lean.add(bike.mesh,cat.mesh)}
+  drop(bike);drop(cat);[bike,cat]=parts.map(x=>x.value);lean.add(bike.mesh,cat.mesh);cat.look=Look.entry('peer','骑友',cat.mesh,'cat',[],[.145,1.055,0,1,0],{remote:true});bike.look=Look.entry('peer-bike','骑友摩托',bike.mesh,'bike',[],[0,0,0,1,0],{remote:true});dress()}
  function receive(p,relay=false){if(!alive)return;pose=p;got=performance.now();if(track.push(p,p.ts,got,relay)){s=p.s;lane=p.l;framing=false}
-  if(model!==p.cat&&got>=retry)void load(p.cat)}
+  if(model!==p.cat&&got>=retry)void load(p.cat);else dress()}
  const delta=(a,b)=>mod(a-b+Path.L/2,Path.L)-Path.L/2,fr={},eye=V(),focus=V(),right=V(),at=V(),proj=V();
  function frame(view,dt,dual,portrait=false){if(!pose)return;const now=performance.now(),q=track.sample(now),ds=delta(q.s,s);s=q.s;lane=q.l;wheel+=ds/Scooter.R;
   Path.at(s,fr);root.position.set(fr.x+fr.nx*lane,fr.y+.009-.0042*lane*lane,fr.z+fr.nz*lane);root.rotation.set(0,Math.atan2(-fr.tz,fr.tx),0);root.rotateZ(Math.atan(fr.slope));lean.rotation.x=q.lean;
@@ -8405,7 +8526,7 @@ function makeRideRoom(wire,changed){
  const delta=(a,b)=>mod(a-b+Path.L*.5,Path.L)-Path.L*.5,clock=()=>performance.now();
  function applySky(c){if(!A.validSky(c))return;if(Atmos.st.day!==c.day)UI.setDate(c.day);if(Atmos.st.weather!==c.weather){document.getElementById('weather').value=c.weather;Atmos.setWeather(c.weather)}UI.freeze(c.minute)}
  function available(){return !dest&&!Island.visiting&&!Island.mode&&!document.getElementById('islandDialog').open}
- function state(){const st=Rider.st;return {ts:Math.round(clock()),s:+st.s.toFixed(3),l:+st.lane.toFixed(3),v:Act.paused||friendParked?0:+(st.v*(Act.slowmo?.25:1)).toFixed(2),steer:+st.steer.toFixed(3),lean:+st.lean.toFixed(3),cat:A.cats.includes(riderId)?riderId:'ragdoll',sky:A.sky()}}
+ function state(){const st=Rider.st;return {wear:Look.wearable(),ts:Math.round(clock()),s:+st.s.toFixed(3),l:+st.lane.toFixed(3),v:Act.paused||friendParked?0:+(st.v*(Act.slowmo?.25:1)).toFixed(2),steer:+st.steer.toFixed(3),lean:+st.lean.toFixed(3),cat:A.cats.includes(riderId)?riderId:'ragdoll',sky:A.sky()}}
  function validState(p){return p&&['s','l','v','steer','lean'].every(k=>Number.isFinite(p[k]))&&p.s>=0&&p.s<Path.L+.1&&Math.abs(p.l)<=5&&p.v>=0&&p.v<30&&Math.abs(p.steer)<2&&Math.abs(p.lean)<2&&A.cats.includes(p.cat)}
  function releaseStations(){if(Act.paused)Act.pause(false);if(Fx.feeding.phase!=='idle')return false;for(const x of [Gate,FishShop,Hill,Wharf,Trips])if(x.phase!=='ride'&&!x.leave())return false;return true}
  function placeBeside(p){if(!validState(p)||!releaseStations())return;const st=Rider.st,side=p.l>=0?-1.08:1.08;
@@ -8420,12 +8541,12 @@ function makeRideRoom(wire,changed){
  function parkToggle(){if(!releaseStations()){UI.say('等猫吃完再出发。');return}friendParked=!friendParked;if(!friendParked){Rider.st.v=Math.max(2.4,Rider.st.v);Rider.st.effort=Math.max(.4,Rider.st.effort)}changed();pump()}
  function say(s){note=s;changed()}
  function visit(p){if(Gate.phase!=='parked')throw Error('请从串岛灯门出发。');if(wire.relation(p.pk)!=='friend')throw Error('只有双方同意后才能串岛。');if(session||dest)throw Error('请先结束当前同骑。');
-  prepared=A.sky();sessionStorage.setItem(VISIT,JSON.stringify(prepared));dest=p;knock=A.nonce();knocked=0;note='正在找岛主，可以先逛岛';dual=true;friendParked=false;applySky(p.sky);Cam.set('side',true);changed();pump()}
+  prepared=A.sky();sessionStorage.setItem(VISIT,JSON.stringify(prepared));dest=p;Look.visit(p.look);knock=A.nonce();knocked=0;note='正在找岛主，可以先逛岛';dual=true;friendParked=false;applySky(p.sky);Cam.set('side',true);changed();pump()}
  function home(){const u=new URL(location.href);u.search='?visit=gate';u.hash='';if(riderId)u.searchParams.set('cat',riderId);location.replace(u.href)}
  function tell(pk,m){return wire.send(pk,m).catch(()=>false)}
  function destroy(){if(session){session.dc?.close();session.pc?.close()}session=null;avatar?.dispose();avatar=null;document.getElementById('rideNameplate').hidden=true;friendParked=false;dual=true}
- async function end(notify=true,back=true){const s=session,was=!!dest;dest=null;knock='';note='';destroy();changed();if(s&&notify)await Promise.race([tell(s.pk,{op:'bye',room:s.id}),new Promise(r=>setTimeout(r,700))]);if(was&&back)home()}
- function begin(pk,id,req,host){const p=wire.person(pk);if(!p)return null;const s={pk,id,req,host,follow:!host,flank:1.08,peer:p,seq:0,rx:-1,last:clock(),lastSend:0,lastRelay:0,lastAck:0,pc:null,dc:null,neg:null,busy:false,ring:0,seenRing:0,connected:false};session=s;avatar=makeFriendAvatar(p.name);note='已会合';changed();return s}
+ async function end(notify=true,back=true){const s=session,was=!!dest;dest=null;Look.leave();knock='';note='';destroy();changed();if(s&&notify)await Promise.race([tell(s.pk,{op:'bye',room:s.id}),new Promise(r=>setTimeout(r,700))]);if(was&&back)home()}
+ function begin(pk,id,req,host){const p=wire.person(pk);if(!p)return null;const s={pk,id,req,host,lookSent:-1,lookRx:-1,follow:!host,flank:1.08,peer:p,seq:0,rx:-1,last:clock(),lastSend:0,lastRelay:0,lastAck:0,pc:null,dc:null,neg:null,busy:false,ring:0,seenRing:0,connected:false};session=s;avatar=makeFriendAvatar(p.name);note='已会合';changed();return s}
  function read(s,m,relay=false){if(s!==session||m.room!==s.id||!Number.isSafeInteger(m.q)||m.q<=s.rx||!validState(m.x))return;
   const first=!s.connected;s.rx=m.q;s.last=clock();s.connected=true;s.lastPos=m.x;avatar.receive(m.x,relay);if(!s.host&&A.validSky(m.x.sky)&&clock()-lastSky>2000){const c=A.sky(),n=m.x.sky;if(c.day!==n.day||c.weather!==n.weather||Math.abs(c.minute-n.minute)>2)applySky(n);lastSky=clock()}
   if(Number.isInteger(m.b)&&m.b>s.seenRing){s.seenRing=m.b;UI.say(s.peer.name+' 按响了车铃');Fx.emit('bell')}if(first)changed()}
@@ -8443,11 +8564,11 @@ function makeRideRoom(wire,changed){
   if(m.op==='knock'&&validId(m.req)){if(s?.pk===pk&&s.host&&s.req===m.req){if(clock()-s.lastAck<900)return}
    else if(!open||!available()||s){await tell(pk,{op:'busy',req:m.req});return}
    else{s=begin(pk,A.nonce(),m.req,true);if(!s)return;UI.say(s.peer.name+' 穿过了你家的灯门')}
-   s.lastAck=clock();await tell(pk,{op:'welcome',req:m.req,room:s.id,x:state()});return}
+   s.lastAck=clock();await tell(pk,{op:'welcome',req:m.req,room:s.id,x:state(),look:Look.wire()});return}
   if(m.op==='busy'&&dest?.pk===pk&&knock===m.req&&!s){say('岛主暂时不便同骑，可先自由逛岛');return}
   if(m.op==='welcome'&&dest?.pk===pk&&knock===m.req&&!s&&validId(m.room)&&validState(m.x)){
-   s=begin(pk,m.room,m.req,false);if(!s)return;placeBeside(m.x);if(A.validSky(m.x.sky))applySky(m.x.sky);avatar.receive(m.x);s.lastPos=m.x;void offer(s);pump();return}
-  if(!s||s.pk!==pk||s.id!==m.room)return;if(m.op==='signal')await signal(s,m);if(m.op==='state')read(s,m,true);
+   s=begin(pk,m.room,m.req,false);if(!s)return;Look.visit(m.look);placeBeside(m.x);if(A.validSky(m.x.sky))applySky(m.x.sky);avatar.receive(m.x);s.lastPos=m.x;void offer(s);pump();return}
+  if(!s||s.pk!==pk||s.id!==m.room)return;if(m.op==='look'&&!s.host&&m.v>s.lookRx){Look.visit(m.look);s.lookRx=m.v}if(m.op==='signal')await signal(s,m);if(m.op==='state')read(s,m,true);
   if(m.op==='bye'){destroy();if(dest){knock='';say('岛主已结束同骑。可以继续逛岛，或回家。')}else say('骑友已回自己的岛');UI.say('骑友已离开')}
  }
  function pump(urgent=false){if(dead)return;const s=session,t=clock();if(!s){
@@ -8455,7 +8576,7 @@ function makeRideRoom(wire,changed){
    if(dest&&knock&&!pendingKnock&&(!knocked||t-knocked>8500)){if(knocked&&!note.includes('不便'))note='未与岛主连上，可以先自由逛岛';knocked=t;pendingKnock=true;void tell(dest.pk,{op:'knock',req:knock}).finally(()=>pendingKnock=false);changed()}return}
   if(wire.relation(s.pk)!=='friend'){void end(false);return}
   if(t-s.last>22000){destroy();if(dest){knock=A.nonce();knocked=0;say('暂时断线，正在等岛主重新连入')}else say('骑友暂时断线');return}
-  if(s.busy)return;const direct=s.dc?.readyState==='open',period=direct?75:1150;if(!urgent&&t-s.lastSend<period)return;s.lastSend=t;
+  if(s.host&&s.lookSent!==Look.rev&&s.connected&&t-(s.lookTry||0)>1500){const v=Look.rev;s.lookSent=v;s.lookTry=t;void tell(s.pk,{op:'look',room:s.id,v,look:Look.wire()}).then(ok=>{if(!ok&&s===session)s.lookSent=-1})}if(s.busy)return;const direct=s.dc?.readyState==='open',period=direct?75:1150;if(!urgent&&t-s.lastSend<period)return;s.lastSend=t;
   const m={op:'state',room:s.id,q:++s.seq,x:state(),b:s.ring};if(direct&&s.dc.bufferedAmount<12000){try{s.dc.send(JSON.stringify(m));if(t-s.last<4500||t-s.lastRelay<1150)return}catch{}}
   if(!urgent&&t-s.lastRelay<1000)return;s.lastRelay=t;s.busy=true;void tell(s.pk,m).finally(()=>s.busy=false)}
  const timer=setInterval(pump,80);
@@ -8471,7 +8592,7 @@ function makeRideRoom(wire,changed){
  function bell(){if(session)Act.bell()}
  function localBell(){if(session){session.ring++;UI.say('你向 '+session.peer.name+' 按响了铃');pump(true)}}
  function close(){dead=true;clearInterval(timer);window.removeEventListener('keydown',steerInput);document.getElementById('rEffort').removeEventListener('input',manual);friendMotion=null;destroy()}
- return {visit,refreshVisit(p){if(dest?.pk!==p.pk||session||dead)return;dest=p;if(performance.now()-knocked<4000)applySky(p.sky);changed()},home,end,meet,bell,localBell,portrait,restore,close,pump,message,parkToggle,frame:(v,dt)=>avatar?.frame(v,dt,dual&&!Island.mode),get guest(){return dest},get session(){return session},get avatar(){return avatar},get note(){return note},get open(){return open},
+ return {visit,refreshVisit(p){if(dest?.pk!==p.pk||session||dead)return;dest=p;Look.visit(p.look);if(performance.now()-knocked<4000)applySky(p.sky);changed()},home,end,meet,bell,localBell,portrait,restore,close,pump,message,parkToggle,frame:(v,dt)=>avatar?.frame(v,dt,dual&&!Island.mode),get guest(){return dest},get session(){return session},get avatar(){return avatar},get note(){return note},get open(){return open},
  setOpen(v){open=!!v;localStorage.setItem('kitten.ride.open.'+A.user.pk,open?'yes':'no');changed()},get stale(){return !!session&&clock()-session.last>5200},get parked(){return friendParked||[Gate,Wharf,Hill,Trips,FishShop].some(x=>x.phase==='parked')},
  toggleFollow(){if(!session||session.host)return;if(session.follow)manual();else if(session.lastPos){session.follow=true;placeBeside(session.lastPos);changed()}},depart(){const was=this.parked;manual();if(was){if(!releaseStations())return;friendParked=false;Rider.st.v=2.5;Rider.st.effort=.55}else friendParked=true;changed();pump()}}
 }
@@ -8508,8 +8629,8 @@ const Friends=(()=>{
    const go=task(async live=>{if(!name.value.trim()||!island.value.trim())throw Error('请填写昵称和岛名。');await A.register(name.value.trim(),island.value.trim(),pw.value,keeper?.checked,cat.value);if(live()){pw.value='';onlineStart();page('pass','登记完成 / 欢迎登岛','这是你的骑手号');card();
     p('把骑手号或好友名片发给朋友。密码只用于你自己登录。');btn(dlg,'rEnter','收好，进岛',()=>enter(true),true)}},'正在登记账号…');
    btn(dlg,'rRegister','注册并领骑手证',go,true);btn(dlg,'rGoLogin','已有账号，去登录',()=>auth(true));pw.onkeydown=e=>{if(e.key==='Enter')go()}}}
- function onlineStart(){if(wire)return;Trips.loadBook(A.user.pk);wire=makeRideWire(changed,(pk,v)=>room?.message(pk,v).catch(()=>{}));room=makeRideRoom(wire,changed);room.restore()}
- function enter(align=false){const u=new URL(location.href);if((align||!u.searchParams.has('cat'))&&A.user.cat!==(riderId||'ragdoll')){u.searchParams.set('cat',A.user.cat);location.replace(u.href);return}close();if(!origStarted){origStarted=true;Island.start()}const h=location.hash;if(h.startsWith('#friend=')){lookupView(h.slice(8));return}if(h.startsWith('#dock='))hub()}
+ function onlineStart(){if(wire)return;Look.home(A.user.pk,A.user.look);Trips.loadBook(A.user.pk);wire=makeRideWire(changed,(pk,v)=>room?.message(pk,v).catch(()=>{}));room=makeRideRoom(wire,changed);room.restore()}
+ function enter(align=false){const u=new URL(location.href);if((align||!u.searchParams.has('cat'))&&A.user.cat!==(riderId||'ragdoll')){u.searchParams.set('cat',A.user.cat);location.replace(u.href);return}close();if(!origStarted){origStarted=true;Island.start()}const h=location.hash;if(h.startsWith('#friend=')){lookupView(h.slice(8));return}if(h.startsWith('#dock='))hub();else if(!h&&u.searchParams.get('studio')==='looks')StyleUI.open()}
  function hub(){if(!online)return UI.say('真实好友与同骑需要打开联网游玩页。');if(!A.user)return auth();page('hub','串岛灯门 / 好友小岛','今天和谁一起骑？');
   const head=el('div',null,'rHead');head.append(el('strong',A.user.name+' · '+A.user.island));btn(head,'rAccount','我的骑手证',account);dlg.append(head);
   const onlineRow=p('',dlg,'rQuiet');onlineRow.id='rNet';btn(dlg,'rAdd','添加好友',()=>lookupView(),true);
@@ -8544,7 +8665,7 @@ const Friends=(()=>{
  function start(){if(started)return;started=true;by('rSocial').onclick=hub;if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(!badge.hidden)document.body.style.setProperty('--ride-h',badge.offsetHeight+'px')}).observe(badge);dlg.addEventListener('cancel',e=>{e.preventDefault();if(A.user&&!busy){if(view==='pass')enter(true);else close()}});
   document.querySelector('#tripLinks').addEventListener('click',e=>{if((room?.guest||room?.session)&&e.target.closest('a')){e.preventDefault();UI.say('同骑时请沿路前往站点，或先结束同骑。')}});
   if(!online){by('rSocial').hidden=true;origStarted=true;Island.start();return}A.readSession();if(A.user){onlineStart();enter()}else auth()}
- return {start,open:hub,localBell:()=>room?.localBell(),frame:(v,dt)=>{room?.frame(v,dt);const t=performance.now();if((room?.guest||room?.session)&&t>nextBadge){nextBadge=t+350;changed()}},get locked(){return online&&!A.user},get diagnostics(){const s=room?.session,a=room?.avatar;return {account:A.user?.code,online:wire?.online,role:s?(s.host?'host':'guest'):null,guest:room?.guest?.name,connected:!!s?.connected,channel:s?.dc?.readyState||'relay',remoteReady:!!a?.ready,remoteVisible:!!a?.root.visible,s:a?.s,lane:a?.lane,received:a?.state,position:a?.root.position.toArray()}}}
+ return {start,open:hub,localBell:()=>room?.localBell(),frame:(v,dt)=>{room?.frame(v,dt);const t=performance.now();if((room?.guest||room?.session)&&t>nextBadge){nextBadge=t+350;changed()}},get connected(){return !!room?.session?.connected},get locked(){return online&&!A.user},get diagnostics(){const s=room?.session,a=room?.avatar;return {account:A.user?.code,online:wire?.online,role:s?(s.host?'host':'guest'):null,guest:room?.guest?.name,connected:!!s?.connected,channel:s?.dc?.readyState||'relay',remoteReady:!!a?.ready,remoteVisible:!!a?.root.visible,s:a?.s,lane:a?.lane,received:a?.state,position:a?.root.position.toArray()}}}
 })();
 
 const Island=(()=>{
@@ -8648,8 +8769,72 @@ const Island=(()=>{
  return {tick,start,frameCamera,counterCamera,get mode(){return shoot},get visiting(){return !!visit}}
 })();
 
+const StyleUI=(()=>{
+ const $=id=>document.getElementById(id),dlg=$('lookDialog'),names=Look.collections,make=(tag,txt,cls)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e};
+ const pattern=Look.patterns,finish=Look.finishes,base=['80958a','f2d9b0',0,0,0];let sel='rider',cat='角色',tab='系列',busy=false,az=.68,el=.16,zoom=1,drag=null,stamp='',forced='',message='',cards=[];
+ const studio=new THREE.Scene(),lens=new THREE.PerspectiveCamera(34,1,.02,600),sample=Atelier.group(studio),stage=Atelier.group(studio);
+ studio.background=C('#d4d7cc');studio.add(new THREE.HemisphereLight('#fff4df','#afae9d',1.55));const key=new THREE.PointLight('#fff6e4',190,0,2);key.position.set(-3.5,6.8,5);studio.add(key);const rim=new THREE.PointLight('#c1d5df',95,0,2);rim.position.set(4,3,-4);studio.add(rim);
+ const ground=new THREE.Mesh(new THREE.CylinderGeometry(.65,.66,.024,68),new THREE.MeshStandardMaterial({color:'#a5ac9e',roughness:.92}));stage.add(ground);
+ const lineMat=new THREE.MeshBasicMaterial({color:'#828c78'});for(const r of [.56,.59]){const m=new THREE.Mesh(new THREE.TorusGeometry(r,.0015,5,72),lineMat);m.rotation.x=-PI/2;m.position.y=.013;stage.add(m)}
+ const button=(par,id,title,fn,cls='')=>{const b=make('button',title,cls);if(id)b.id=id;b.type='button';b.onclick=fn;par.append(b);return b};
+ const group=(par,name)=>{const s=make('section',null,'lookSection');s.append(make('h3',name));par.append(s);return s};
+ const selected=()=>Look.entries.get(sel),eligible=e=>!Look.away||['scooter','rider'].includes(e.id);
+ function bindModels(){const put=Look.entry;
+  put('rider','我的猫骑手',Cat.root,'cat',[.012,.92,0,1.52],[.145,1.055,0,1,0],{filter:(o,m)=>Cat.skin?o===Cat.skin||o===Cat.hair:o.parent!==Cat.headG||o===Cat.faceSkin});
+  put('scooter','我的小摩托',Scooter.root,'bike',[.06,.55,0,1.48],[0,0,0,1,0],{filter:(o,m)=>[Scooter.M.paint,Scooter.M.soft,Scooter.M.seat].includes(m)});
+  put('gate','串岛灯门',Gate.root,'building',[0,1.25,-3.48,3.9],[.70,2.30,-3.44,1.8,PI/2]);
+  put('park','听风里公园',Hill.art.root,'building',[.25,1.45,7.8,6],[.28,2.23,5.64,1.95,PI]);
+  put('pier','苇湾码头',Wharf.art.root,'building',[.8,1.22,-14.5,4.4],[.8,2.15,-13.1,2,0]);
+  for(const site of TrailSites.list){const a=site.art,r=a.K.root;if(site.id==='mill'){put('mill','山泉碾坊',r,'building',[-1,2.8,8.1,7.3],[-1.14,3.32,6.65,2,PI]);put('wheel','碾坊水车',a.wheel,'prop',[0,0,0,3.25],[0,0,-.30,.95,PI])}
+   if(site.id==='echo'){put('echo','回声小站',r,'building',[-2,2.3,8.0,6.8],[-4.55,2.63,7.43,2.37,PI]);put('cart','铁道检修车',a.cart,'cart',[0,.64,0,2.1],[-.31,1.27,0,.57,0]);a.tubes.forEach((g,i)=>put('tube'+i,['宫音管','商音管','角音管','徵音管'][i],g,'prop',[0,-.74,0,1.86],[0,-.34,-.196,.39,PI]))}
+   if(site.id==='hide'){put('hide','鹭影观察屋',r,'building',[-.3,1.38,-7.72,5.2],[-.27,2.36,-6.42,2.05,0]);put('egret','浅滩白鹭',a.bird,'bird',[.09,.65,0,1.36],[.236,.975,0,.53,0])}}
+  Look.home()}
+ function localKey(){return 'kitten.look.cards.1.'+(RideAccount.user?.pk||'solo')}
+ function start(){ $('openLooks').onclick=open;if(new URLSearchParams(location.search).get('studio')==='looks')setTimeout(()=>{if(!dlg.open&&!Friends.locked&&!document.querySelector('dialog[open]'))open()},0);dlg.addEventListener('cancel',e=>{e.preventDefault();if(!busy)exit(false)});dlg.addEventListener('close',()=>{cancelAnimationFrame(displayClock);document.body.classList.remove('lookOpen');if(!busy)Look.cancel();cleanSample()})}
+ let displayClock=0;function studioLoop(){if(!dlg.open)return;frame();renderer.render(studio,lens);displayClock=requestAnimationFrame(studioLoop)}
+ function cleanSample(){while(sample.children.length)sample.remove(sample.children[0]);stamp=''}
+ function open(){if(dlg.open||Friends.locked||document.querySelector('dialog[open]'))return;
+  Look.begin();sel='rider';cat='角色';tab='系列';message='';forced='';try{cards=JSON.parse(localStorage.getItem(localKey())||'[]').filter(c=>typeof c.n==='string'&&c.v).slice(0,8)}catch{cards=[]}document.getElementById('toast')?.classList.remove('on');document.body.classList.add('lookOpen');dlg.showModal();layout();choose(sel);cancelAnimationFrame(displayClock);studioLoop()}
+ function layout(){dlg.innerHTML='<header class="lookTop"><div><small>ISLAND ATELIER　/　01</small><h2 id="lookTitle">海岛造型工坊</h2></div><button id="lookCancel" type="button">退出预览</button></header><div class="lookStage" id="lookStage" tabindex="0" aria-label="三维模型展台：拖动或按左右键旋转"><div id="lookCaption"></div><div class="lookCamera"></div></div><aside class="lookTools"><div class="lookCatalog"><div id="lookCategories"></div><label class="lookObject">选一个对象<select id="lookObject"></select></label></div><div id="lookTabs"></div><div id="lookControls"></div></aside><footer class="lookFoot"><span id="lookStatus" role="status"></span><button type="button" id="lookReset">还原此件</button><button type="button" id="lookSave">保存外观</button></footer>';
+  $('lookCancel').onclick=()=>exit(false);$('lookSave').onclick=save;$('lookReset').onclick=()=>{Look.edit(sel,null);repaint('已预览此件原貌')};$('lookObject').onchange=e=>choose(e.target.value);
+  const box=$('lookStage'),cam=box.querySelector('.lookCamera');for(const [t,fn] of [['↶',()=>az-=.36],['↷',()=>az+=.36],['−',()=>zoom=clamp(zoom*1.15,.52,2)],['＋',()=>zoom=clamp(zoom/1.15,.52,2)]])button(cam,null,t,fn).setAttribute('aria-label',({'↶':'向左旋转','↷':'向右旋转','−':'拉远','＋':'拉近'})[t]);
+  box.onpointerdown=e=>{if(e.target.closest('button'))return;box.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};box.onpointermove=e=>{if(!drag)return;az-=(e.clientX-drag[0])*.011;el=clamp(el+(e.clientY-drag[1])*.008,-.04,1.12);drag=[e.clientX,e.clientY]};box.onpointerup=box.onpointercancel=()=>drag=null;
+  box.onwheel=e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(e.deltaY*.001),.52,2)};box.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();az+=e.key==='ArrowRight'?.22:-.22}};
+  for(const k of Look.catsOrder){if(![...Look.entries.values()].some(e=>eligible(e)&&e.category===k))continue;const b=button($('lookCategories'),null,k,()=>{cat=k;choose([...Look.entries.values()].find(e=>e.category===k&&eligible(e)).id)});b.dataset.cat=k}
+  for(const k of ['系列','细调','方案']){const b=button($('lookTabs'),null,k,()=>{tab=k;controls()});b.dataset.tab=k}}
+ function choose(id){if(!Look.entries.has(id)||!eligible(Look.entries.get(id)))return;sel=id;cat=selected().category;const list=[...Look.entries.values()].filter(e=>e.category===cat&&eligible(e)),o=$('lookObject');o.replaceChildren();for(const e of list){const opt=make('option',e.name);opt.value=e.id;o.append(opt)}o.value=id;
+  for(const b of $('lookCategories').children)b.setAttribute('aria-pressed',String(b.dataset.cat===cat));
+  az=selected().fixture[4]||0;az+=['cat','bike','cart','boat','bird'].includes(selected().kind)?1.03:.40;el=.17;zoom=1;repaint('')}
+ function repaint(note){message=note;forced='';stamp='';controls();status()}
+ function status(){const main=$('lookBatch');if(main&&tab==='细调'){main.disabled=!Look.read(sel)}const m=$('lookStatus');if(m)m.textContent=message||(Look.dirty?'预览中 · 尚未保存':Look.away?'做客中 · 仅可更换自己的骑手和车':'可拖动模型查看细节')}
+ function apply(v){Look.edit(sel,v);repaint('')}
+ function controls(){const dest=$('lookControls');if(!dest)return;dest.replaceChildren();for(const b of $('lookTabs').children)b.setAttribute('aria-pressed',String(b.dataset.tab===tab));const current=Look.read(sel),s=current||base,e=selected();
+  if(tab==='系列'){const g=group(dest,'挑一套搭配'),grid=make('div',null,'lookGrid');g.append(grid);
+   names.forEach((x,i)=>{const v=Look.config(i),b=button(grid,null,x[0],()=>apply(v),'lookChip');b.dataset.collection=i;b.style.setProperty('--dye','#'+x[1]);b.style.setProperty('--trim','#'+x[2]);b.dataset.pattern=x[3];b.setAttribute('aria-pressed',String(JSON.stringify(current)===JSON.stringify(v)))});
+   if(current)button(dest,'lookBatch','将当前搭配用于全部「'+cat+'」',()=>{const list=[...Look.entries.values()].filter(x=>eligible(x)&&x.category===cat);for(const x of list)Look.edit(x.id,current);repaint('已预览同类 '+list.length+' 件 · 退出可撤销')},'lookSecondary')}
+  if(tab==='细调'){const g=group(dest,'主色与点缀'),row=make('div',null,'lookColors');g.append(row);for(const [i,t] of [[0,'主色'],[1,'点缀']]){const l=make('label',t),v=make('input');v.type='color';v.id='lookColor'+i;v.value='#'+s[i];v.oninput=()=>{const a=(Look.read(sel)||base).slice();a[i]=v.value.slice(1);Look.edit(sel,a);stamp='';message='';status()};l.append(v);row.append(l)}
+   for(const [idx,title,options] of [[2,'表面图案',pattern],[3,'造型配件',Look.kitNames[e.kind]],[4,'材质质感',finish]]){const g=group(dest,title);for(const [i,n] of options.entries()){const b=button(g,null,n,()=>{const a=(Look.read(sel)||base).slice();a[idx]=i;apply(a)});b.dataset.option=idx+':'+i;b.setAttribute('aria-pressed',String(s[idx]===i))}}}
+  if(tab==='细调'){const multi=button(dest,'lookBatch','将当前搭配用于全部「'+cat+'」',()=>{const c=Look.read(sel);if(!c)return;for(const obj of Look.entries.values())if(eligible(obj)&&obj.category===cat)Look.edit(obj.id,c);repaint('已预览同类搭配 · 退出可撤销')},'lookSecondary');multi.disabled=!current}
+  if(tab==='方案'){const g=group(dest,'我的搭配册');g.append(make('p','记录当前整岛的搭配，也可以在保存前试穿。方案保存在这台设备。'));
+   const inp=make('input');inp.id='lookPresetName';inp.maxLength=20;inp.placeholder='给这套搭配起名';g.append(inp);
+   button(g,'lookBookmark','加入搭配册',()=>{const n=inp.value.trim();if(!n){message='请先填写方案名';status();return}if(cards.length>=8){message='搭配册已满，请先移除一套';status();return}const list=[...cards,{n,v:Look.work()}];try{localStorage.setItem(localKey(),JSON.stringify(list));cards=list;repaint('已加入搭配册')}catch{message='本机存储不可用';status()}});
+   cards.forEach((c,i)=>{const line=make('div',null,'lookBook');line.append(make('strong',c.n));button(line,null,'试穿',()=>{const data=Look.unpack(c.v);for(const x of Look.entries.values())if(eligible(x))Look.edit(x.id,data[x.id]||null);repaint('正在预览「'+c.n+'」')});button(line,null,'移除',()=>{const list=cards.filter((_,j)=>j!==i);try{localStorage.setItem(localKey(),JSON.stringify(list));cards=list;repaint('已移除方案')}catch{message='本机存储不可用';status()}});g.append(line)})}
+  const cap=$('lookCaption');cap.replaceChildren(make('small','装帧样本　/　'+cat),make('strong',e.name));status()}
+ function exit(done){if(busy)return;if(!done)Look.cancel();dlg.close();document.body.classList.remove('lookOpen');cleanSample();UI.say(done?'已换上新造型':'已返回骑行')}
+ async function save(){if(busy)return;if(!Look.dirty){exit(true);return}busy=true;dlg.querySelectorAll('button,select,input').forEach(x=>x.disabled=true);message=RideAccount.user?'正在保存到骑手账号…':'正在保存…';status();
+  try{if(RideAccount.user)await RideAccount.saveLook(Look.work());Look.commit();busy=false;exit(true)}catch(e){message=e.message||'保存失败，请重试';busy=false;dlg.querySelectorAll('button,select,input').forEach(x=>x.disabled=false);status()}}
+ function frame(){if(!dlg.open)return false;const e=selected(),k=e.id+'|'+e.key;if(k!==stamp){cleanSample();stamp=k;
+   function clone(o){if(o!==e.root&&[...Look.entries.values()].some(other=>other!==e&&other.root===o))return null;if(o.isLight)return null;
+    const n=o.clone(false);for(const c of o.children){const sub=clone(c);if(sub)n.add(sub)}return n}
+   const n=clone(e.root);n.position.set(-e.focus[0],-e.focus[1],-e.focus[2]);if(['bike','cat','boat','cart'].includes(e.kind)&&e.bound){const b=e.bound;n.position.set(-(b[0]+b[3])/2,-(b[1]+b[4])/2,-(b[2]+b[5])/2)}n.quaternion.identity();n.scale.set(1,1,1);sample.add(n);const span=e.focus[3];stage.scale.setScalar(span);let low=Infinity;const p=V();n.updateMatrixWorld(true);n.traverse(m=>{if(!m.isMesh||!m.visible)return;const g=m.geometry;if(!g.boundingBox)g.computeBoundingBox();const b=g.boundingBox;if(!b)return;for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z])low=Math.min(low,p.set(x,y,z).applyMatrix4(m.matrixWorld).y)});stage.position.y=Number.isFinite(low)?low-.021:-span*.41;
+   studio.environment=scene.environment}
+  const rect=$('lookStage').getBoundingClientRect(),w=innerWidth,h=innerHeight;if(!rect.width||!rect.height)return false;const span=e.focus[3],radius=span*.68*zoom/Math.tan(17*DEG)*Math.max(h/rect.width,h/rect.height);
+  lens.aspect=w/h;lens.setViewOffset(w,h,w*.5-rect.left-rect.width*.5,h*.5-rect.top-rect.height*.5,w,h);lens.position.set(radius*Math.sin(az)*Math.cos(el),radius*Math.sin(el),radius*Math.cos(az)*Math.cos(el));lens.lookAt(V());lens.updateProjectionMatrix();return true}
+ return {bindModels,start,frame,open,get hold(){return dlg.open&&!Friends.connected},get opened(){return dlg.open},draw(){renderer.render(studio,lens)}}
+})();
+
 let last=performance.now(),simT=0;
-function frame(dt,realDt=dt){const sim=Act.paused||Friends.locked?0:dt*(Act.slowmo?.25:1);simT+=sim;G.uTime.value=simT;
+function frame(dt,realDt=dt){const sim=Act.paused||Friends.locked||StyleUI.hold?0:dt*(Act.slowmo?.25:1);simT+=sim;G.uTime.value=simT;
   Input.update(dt);Act.update(dt);Wharf.prepare(sim);Hill.prepare(sim);Trips.prepare(sim);FishShop.prepare(sim);Fx.feeding.prepare(sim);if(sim>0)Rider.update(sim);
   Rider.root.updateMatrixWorld(true);
   LakePlay.update(sim,simT);Hill.update(simT,sim);UI.update(realDt);Atmos.tick(realDt);Wharf.update(simT,sim);Trips.tick(simT,sim);Gate.tick();Water.setWharfLamp(Wharf.art.worldLamp);Cam.update(dt,simT);Wharf.frameCamera(camera,sim);Hill.frameCamera(camera,sim);Trips.frameCamera(camera,sim);Gate.shot(camera,sim);callShot(camera);LakePlay.frameCamera(camera);Island.frameCamera(camera);Friends.frame(camera,dt);Cat.detail(camera);sky.position.copy(camera.position);
@@ -8657,9 +8842,10 @@ function frame(dt,realDt=dt){const sim=Act.paused||Friends.locked?0:dt*(Act.slow
   G.uTravel.value.set(Math.cos(Rider.st.heading),-Math.sin(Rider.st.heading));
   Scooter.headLight.intensity=.06+26*Atmos.st.lamp;Scooter.M.tail.emissiveIntensity=.12+2.8*Atmos.st.lamp;Scooter.M.lamp.emissiveIntensity=.045+3.1*Atmos.st.lamp;
   Props.update();Shore.update(simT);Fx.update(sim,simT);weatherFX.update(sim);Flora.items.forEach(im=>{im.userData.seasonUpdate?.();if(im.userData.grass)im.count=Math.round(im.userData.max*Flora.quality.grass)});
-  Sound.update();renderer.render(scene,camera);Island.tick(sim)}
+  Sound.update();if(!StyleUI.opened)renderer.render(scene,camera);Island.tick(sim)}
 loadTxt.textContent='点亮夜市';
 await nextFrame();
+StyleUI.bindModels();
 for(let i=0;i<3;i++)frame(1/60);
 loadTxt.textContent='正在准备沿途材质和同骑机位…';loadBar.style.setProperty('--p',.94);await nextFrame();
 await warmRideScene();renderer.render(scene,camera);last=performance.now();
@@ -8667,9 +8853,9 @@ let manual=false;
 renderer.setAnimationLoop(now=>{const raw=now-last;last=now;if(manual)return;Quality.tick(raw);frame(clamp(raw/1000,.001,.05),clamp(raw/1000,.001,.5))});
 loadBar.style.setProperty('--p',1);document.body.classList.add('ready');
 setTimeout(()=>{const l=document.getElementById('loader');if(l)l.remove();UI.say(FishShop.link&&FishShop.phase==='parked'?'风干鱼铺到了，按 F 或点「取鱼喂猫」':'拖动环绕，点它试试')},1400);
-window.APP={THREE,scene,camera,renderer,Atmos,Path,Terrain,Road,Water,Flora,Props,Scooter,Cat,Fx,Rider,Cam,Act,UI,Quality,G,sun,Wharf,Hill,LakePlay,Trips,FishShop,Gate,Island,Friends,
+window.APP={THREE,scene,camera,renderer,Atmos,Path,Terrain,Road,Water,Flora,Props,Scooter,Cat,Fx,Rider,Cam,Act,UI,Quality,G,sun,Wharf,Hill,LakePlay,Trips,FishShop,Gate,Island,Friends,Look,StyleUI,
   pause:v=>{manual=v},step:(sec,h=1/60)=>{for(let t=0;t<sec-1e-9;t+=h)frame(h)}};
-Friends.start();
+StyleUI.start();Friends.start();
 })().catch(e=>{console.error(e);const t=document.getElementById('loadTxt');if(t)t.textContent='场景启动失败：'+(e&&e.message?e.message:e)});
 </script>
 </body>
