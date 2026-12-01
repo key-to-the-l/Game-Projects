@@ -1,0 +1,4 @@
+runtime/*.onnx binary
+runtime/*.wasm binary
+runtime/ort.wasm.min.js -text -diff
+runtime/*.txt -text -diff

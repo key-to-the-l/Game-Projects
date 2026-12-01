@@ -1,4 +1,8 @@
-# OC 星球 · 行者猴角色工作室
+# OC 星球 · 桌宠工坊与角色工作室
+
+**新入口：[在线生成 2D 桌宠](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/main/oc-planet/pet-studio/index.html) · [下载 Windows 桌面版](https://raw.githubusercontent.com/key-to-the-l/Game-Projects/main/oc-planet/downloads/OC-Pet-Studio-win-x64.zip) · [桌宠使用说明](./pet-studio/)**。上传自己的图片，写房间设定，自动去底、绑定和生成动作。可让它住在置顶小屋，也可以只让宠物浮在桌面上。
+
+## 行者猴角色工作室
 
 把同一只原创角色带过设定稿、动作舞台和档案卡：给石蛋换一件靛蓝短褂，写下它的口头禅，再点「打招呼」，它就会穿着刚选的衣服说出那句话。
 
