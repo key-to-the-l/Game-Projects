@@ -1,16 +1,17 @@
 /* A cutaway 2D room. Projection is used for drawing and furniture hit targets. */
 const PetRoom=(()=>{
  const themes={
+  huaguo:{name:'花果山 · 水帘洞'},
   forest:{name:'林间温室',wall:'#c6d9b9',right:'#9abeb1',tint:'#e4b46d',accent:'#589380',sky:'#c0e5db',cush:'#e5aa65'},
   ocean:{name:'海盐小屋',wall:'#cadfdf',right:'#9cbacd',tint:'#ead2a6',accent:'#518b9d',sky:'#a3dcef',cush:'#eeae83'},
   space:{name:'星屑阁楼',wall:'#cfc9e5',right:'#a6a8ce',tint:'#d6bdd4',accent:'#79769d',sky:'#a4a7d0',cush:'#deb178'},
   library:{name:'暖木书房',wall:'#e2cdb0',right:'#c7b796',tint:'#d8ac80',accent:'#a16e56',sky:'#cde0d4',cush:'#e7bd68'},
   peach:{name:'蜜桃客厅',wall:'#edd1bf',right:'#d3b6ba',tint:'#e5bd9b',accent:'#ae7883',sky:'#f6d5b0',cush:'#d99986'}
  };
- const presets={forest:'林间的温室，窗边摆满绿植，午后的阳光落在木地板上。',ocean:'海边的清晨，蓝色小屋有圆窗、绿植和一盏阅读灯。',space:'夜晚的阁楼，紫色的墙上挂着星图，窗外有一弯月亮。',library:'傍晚的暖木书房，书架放满了书，沙发旁边有一盆绿植。'};
+ const presets={huaguo:'花果山，水帘洞前桃树结了果。石蛋爱坐树下的石台，渴了就去山泉喝水。',forest:'林间的温室，窗边摆满绿植，午后的阳光落在木地板上。',ocean:'海边的清晨，蓝色小屋有圆窗、绿植和一盏阅读灯。',space:'夜晚的阁楼，紫色的墙上挂着星图，窗外有一弯月亮。',library:'傍晚的暖木书房，书架放满了书，沙发旁边有一盆绿植。'};
  function design(text){
   const choices=[['space',/太空|宇宙|星空|星星|星图|阁楼|紫色|星际|cosmic|space/i],['ocean',/海|水族|蓝色|沙滩|ocean|beach/i],['library',/书|图书|阅读|咖啡|木屋|library/i],['peach',/粉|樱|桃|玫瑰|peach|pink/i],['forest',/森林|温室|绿植|林|花园|forest|garden/i]];
-  const theme=choices.find(v=>v[1].test(text))?.[0]||'forest';let seed=2166136261;for(const c of text)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
+  const theme=/花果山|水[帘簾]洞|huaguo|water curtain cave/i.test(text)?'huaguo':choices.find(v=>v[1].test(text))?.[0]||'forest';let seed=2166136261;for(const c of text)seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
   return {theme,night:/夜|月亮|星空|熄灯|night|moon/i.test(text),plant:/绿植|植物|花|藤|森林|温室|plant/i.test(text)||theme==='forest',book:/书|阅读|book/i.test(text)||theme==='library',round:/圆窗|圆形|舷窗|porthole/i.test(text),seed};
  }
  const P=(x,y,z=0)=>[410+295*(x-y),229+115*(x+y)-183*z];
@@ -52,7 +53,12 @@ const PetRoom=(()=>{
   }
  }
  const targets={sofa:[.21,.69,.15],water:[.66,.34,0],bed:[.76,.73,.05],lamp:[.82,.10,.46]};
+ const normalCopy={actions:{sofa:'▱ 坐沙发',water:'◌ 喝水',bed:'☾ 睡觉',feed:'✧ 喂零食'},titles:{sofa:'去坐沙发',water:'去喝水',bed:'回窝睡觉',lamp:'切换灯光'},said:{sofa:'这里很舒服。',water:'咕噜，咕噜。',bed:'呼……晚安。'},food:'零食',bite:'咔嚓，谢谢投喂！'};
+ const mountainCopy={actions:{sofa:'▱ 坐石台',water:'◌ 饮山泉',bed:'☾ 回水帘洞',feed:'✧ 喂山桃'},titles:{sofa:'到桃树下坐石台',water:'去喝山泉',bed:'回水帘洞歇脚',lamp:'切换山灯与昼夜'},said:{sofa:'树荫下的石台，正好乘凉。',water:'咕噜，好甜的山泉！',bed:'听着水帘声，睡一会儿。'},food:'山桃',bite:'这山桃熟透啦！'};
+ const copy=r=>r?.theme==='huaguo'?mountainCopy:normalCopy;
+ const route=(r,from,key)=>r.theme==='huaguo'?FlowerMountain.route(from,key):[targets[key]];
  function backdrop(c,r){
+  if(r.theme==='huaguo'){FlowerMountain.paint(c.getContext('2d'),r);return;}
   const g=c.getContext('2d'),p=themes[r.theme],night=r.night;g.clearRect(0,0,820,520);g.save();g.lineJoin='round';
   const grad=g.createLinearGradient(0,0,820,520);grad.addColorStop(0,night?'#293448':'#f5f4e9');grad.addColorStop(1,night?'#53536a':'#efe2d4');g.fillStyle=grad;g.fillRect(0,0,820,520);
   for(let y=9;y<520;y+=19)for(let x=(y%3)*7+8;x<820;x+=19)oval(g,x,y,.8,.8,night?'#ffffff19':'#96806d2b');
@@ -98,18 +104,20 @@ const PetRoom=(()=>{
   g.restore();
  }
  function render(g,bg,atlas,r,actor,time,showGuide,rig) {
-  g.drawImage(bg,0,0);const p=themes[r.theme],items=Object.keys(targets).map(key=>({key,z:targets[key][0]+targets[key][1]-.045}));items.push({key:'pet',z:actor.x+actor.y+.05});items.sort((a,b)=>a.z-b.z);
+  g.drawImage(bg,0,0);const mountain=r.theme==='huaguo',p=themes[r.theme],items=mountain?[]:Object.keys(targets).map(key=>({key,z:targets[key][0]+targets[key][1]-.045}));items.push({key:'pet',z:actor.x+actor.y+.05});items.sort((a,b)=>a.z-b.z);
+  if(mountain)FlowerMountain.breathe(g,r,time);
   const [x,y]=P(actor.x,actor.y,actor.elev||0),h=actor.kind==='sleep'?118:132;
   for(const item of items)if(item.key==='pet'){
-   shadow(g,actor.x,actor.y,26);PetEngine.draw(g,atlas,actor.kind,time,x,y,h,actor.flip);
+   if(mountain)oval(g,x,y+1,24,6,'#34473930');else shadow(g,actor.x,actor.y,26);PetEngine.draw(g,atlas,actor.kind,time,x,y,h,actor.flip);
    if(showGuide&&rig){const pos=a=>[x+(a[0]/192-.5)*h*(actor.flip?-1:1),y+(a[1]/192-1+18/192)*h];const pts=[rig.head,rig.chest,rig.hip,rig.left,rig.right].map(pos);path(g,pts.slice(0,4),'#127f70',2);path(g,[pts[2],pts[4]],'#127f70',2);pts.forEach(([a,b])=>oval(g,a,b,3,3,'#f8d183','#196251'));}
    if(actor.kind==='happy'){g.font='bold 17px sans-serif';g.fillStyle='#ba5c5e';g.fillText('♥',x+22,y-h*.77-5*Math.sin(time*4));}
    if(actor.kind==='sleep'){g.font='bold 14px sans-serif';g.fillStyle=r.night?'#fff1d6':'#675d7e';g.fillText('z Z',x+13,y-72-3*Math.sin(time*2));}
   }else furniture(g,item.key,p,r.night);
-  if(r.night){const [lx,ly]=P(...targets.lamp);let a=g.createRadialGradient(lx,ly,0,lx,ly,77);a.addColorStop(0,'#ffd4775e');a.addColorStop(1,'#ffd47700');g.fillStyle=a;g.fillRect(lx-77,ly-77,154,154);}
+  if(r.night&&!mountain){const [lx,ly]=P(...targets.lamp);let a=g.createRadialGradient(lx,ly,0,lx,ly,77);a.addColorStop(0,'#ffd4775e');a.addColorStop(1,'#ffd47700');g.fillStyle=a;g.fillRect(lx-77,ly-77,154,154);}
   return {x,y,h};
  }
- function hit(x,y,actor){if(actor && Math.abs(x-actor.x)<36 && y<actor.y+4&&y>actor.y-actor.h*.88)return 'pet';
+ function hit(x,y,actor,room){if(actor && Math.abs(x-actor.x)<36 && y<actor.y+4&&y>actor.y-actor.h*.88)return 'pet';
+  if(room?.theme==='huaguo'){for(const [key,{hit:[a,b,rx,ry]}] of Object.entries(FlowerMountain.sites))if(((x-a)/rx)**2+((y-b)/ry)**2<1)return key;return null;}
   let closest=null,best=1;for(const [key,p] of Object.entries(targets)){const [a,b]=P(...p),rx=key==='sofa'?61:key==='bed'?48:34,ry=key==='lamp'?45:key==='sofa'?34:22;const v=((x-a)/rx)**2+((y-b)/ry)**2;if(v<best){best=v;closest=key;}}return closest;}
- return {themes,presets,design,backdrop,render,hit,targets,project:P};
+ return {themes,presets,design,backdrop,render,hit,targets,copy,route,project:P};
 })();

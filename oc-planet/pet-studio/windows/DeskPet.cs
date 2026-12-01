@@ -26,7 +26,7 @@ internal sealed class Studio : Form {
     const string Host="room.orbit.local";
     readonly WebView2 web=new WebView2(); readonly JavaScriptSerializer json=new JavaScriptSerializer { MaxJsonLength=16*1024*1024 };
     readonly string log; readonly bool test; readonly NotifyIcon tray=new NotifyIcon();string pendingPack;
-    PetWindow pet; Bitmap atlas; Rectangle oldBounds; bool mini=false, testing=false,closing=false; string petName="桌宠";
+    PetWindow pet; Bitmap atlas; Rectangle oldBounds; bool mini=false, testing=false,closing=false; string petName="桌宠",food="零食";
     [DllImport("user32.dll")] static extern bool ReleaseCapture();
     [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr w,int msg,IntPtr p,IntPtr l);
     public Studio(string report,string pack) {
@@ -69,7 +69,7 @@ internal sealed class Studio : Form {
           using(var ms=new MemoryStream(Convert.FromBase64String(uri.Substring(pre.Length))))
           using(var input=new Bitmap(ms)){
             if(input.Width!=192*16||input.Height!=192*6)return;
-            var replacement=new Bitmap(input);var old=atlas;atlas=replacement;petName=Field(m,"name");if(pet!=null)pet.SetArt(atlas,petName);if(old!=null)old.Dispose();
+            var replacement=new Bitmap(input);var old=atlas;atlas=replacement;petName=Field(m,"name");food=Field(m,"food")=="山桃"?"山桃":"零食";if(pet!=null)pet.SetArt(atlas,petName,food);if(old!=null)old.Dispose();
           }break;
          case "studio": Mode(false);break;
          case "compact": Mode(true);break;
@@ -101,7 +101,7 @@ internal sealed class Studio : Form {
     }
     void FloatPet(){
       if(atlas==null)return;if(pet==null||pet.IsDisposed)pet=new PetWindow(this,test);
-      pet.SetArt(atlas,petName);pet.Show();pet.DrawFrame();Hide();
+      pet.SetArt(atlas,petName,food);pet.Show();pet.DrawFrame();Hide();
     }
     async Task SelfTest(){
       if(atlas==null)throw new Exception("桌宠动画未到达宿主。");
@@ -133,20 +133,20 @@ internal sealed class PetWindow : Form {
     [DllImport("gdi32.dll")] static extern bool DeleteObject(IntPtr obj);
     [DllImport("gdi32.dll")] static extern bool DeleteDC(IntPtr dc);
     [DllImport("user32.dll",SetLastError=true)] static extern bool UpdateLayeredWindow(IntPtr h,IntPtr dst,ref Pt p,ref Sz sz,IntPtr src,ref Pt from,int key,ref Blend blend,int flags);
-    readonly Studio studio; readonly Timer timer=new Timer{Interval=80};readonly Stopwatch clock=Stopwatch.StartNew(); Bitmap art;
+    readonly Studio studio; readonly Timer timer=new Timer{Interval=80};readonly Stopwatch clock=Stopwatch.StartNew();readonly ToolStripItem feedMenu; Bitmap art;
     readonly string[] acts={"idle","walk","happy","eat","drink","sleep"};public string Current="idle";double until;public bool LastBlit;
     Point click,origin;bool pressed,moved;
     public PetWindow(Studio s,bool test){studio=s;FormBorderStyle=FormBorderStyle.None;ShowInTaskbar=false;TopMost=!test;StartPosition=FormStartPosition.Manual;
       Size=new Size(186,186);var a=Screen.FromControl(s).WorkingArea;
       Location=test?new Point(-23000,-21000):new Point(a.Right-Width-48,a.Bottom-Height-24);
-      var menu=new ContextMenuStrip();menu.Items.Add("摸摸它",null,delegate {studio.Interact("pet");});menu.Items.Add("喂一份零食",null,delegate {studio.Interact("feed");});
+      var menu=new ContextMenuStrip();menu.Items.Add("摸摸它",null,delegate {studio.Interact("pet");});feedMenu=menu.Items.Add("喂一份零食",null,delegate {studio.Interact("feed");});
       menu.Items.Add("记一条待办",null,delegate {studio.Journal();});menu.Items.Add("回桌面小屋",null,delegate {studio.Open(true);});menu.Items.Add("打开工作台",null,delegate {studio.Open(false);});
       menu.Items.Add(new ToolStripSeparator());menu.Items.Add("退出工坊",null,delegate {studio.Close();});ContextMenuStrip=menu;
       timer.Tick+=delegate {if(Visible)DrawFrame();};
       VisibleChanged+=delegate{if(Visible)timer.Start();else timer.Stop();};
     }
     protected override CreateParams CreateParams {get{var cp=base.CreateParams;cp.ExStyle|=0x80000|0x80;return cp;}}
-    public void SetArt(Bitmap b,string name){art=b;Text=name;Current="idle";}
+    public void SetArt(Bitmap b,string name,string food){art=b;Text=name;feedMenu.Text="喂一份"+food;Current="idle";}
     public void Motion(string kind){if(Array.IndexOf(acts,kind)<0)return;Current=kind;until=clock.Elapsed.TotalSeconds+(kind=="sleep"?12:2.5);if(Visible)DrawFrame();}
     public void DrawFrame(){
       if(art==null||!IsHandleCreated)return;double t=clock.Elapsed.TotalSeconds;if(t>until)Current="idle";int k=Array.IndexOf(acts,Current),f=(int)(t*(k==0?6:k==5?4:12))%16;

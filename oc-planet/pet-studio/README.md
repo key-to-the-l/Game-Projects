@@ -2,9 +2,13 @@
 
 [在线体验小屋](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/main/oc-planet/pet-studio/index.html) · [下载 Windows 桌面版 ZIP](https://raw.githubusercontent.com/key-to-the-l/Game-Projects/main/oc-planet/downloads/OC-Pet-Studio-win-x64.zip)
 
-![桌宠工坊工作台](../media/pet-studio.jpg)
+![石蛋站在花果山的桃树和水帘洞之间](../media/pet-studio.jpg)
 
 **第一次收养：** 将 Windows 版完整解压，双击 `OCDeskPet.exe`。选择一张宠物或 OC 图片，给它取名，在房间设定中写「夜晚的海边小屋，有圆窗和绿植」，再点「生成桌宠并入住」。系统依次处理主体、绑定、六组动画和房间，不需要手工逐帧制作。
+
+**石蛋的老家是花果山。** 打开工坊，或选「用石蛋示例」后生成，就能看到桃树、齐天旗和瀑布后的水帘洞。点树下的石台让它乘凉，点泉眼让它喝水，点洞中的石榻让它回去打盹。点山灯可以看月下的水帘。完成待办得到的山桃可以直接投喂。
+
+也可以给石蛋另选房间，或给其他宠物选择「花果山」预设。升级时，仍使用石蛋原图、原名和旧版默认温室文案的旧存档会搬回花果山；自定义房间、待办、奖励及昼夜选择会保留。
 
 | 想做什么 | 操作 |
 |---|---|
