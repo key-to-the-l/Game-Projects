@@ -1,5 +1,7 @@
 # OC 星球 · 桌宠工坊与角色工作室
 
+**[观看桌宠工坊新实录（约 59 秒）](https://key-to-the-l.github.io/Game-Projects/oc-planet/#demo)** · [下载 MP4](./media/pet-studio-demo.mp4) · [字幕与章节](./media/pet-studio-demo.md)。这次从石蛋入住花果山拍起，演示小屋互动、待办投喂与海边房间，最后回到行者猴角色工作室生成档案卡。
+
 **新入口：[在线生成 2D 桌宠](https://htmlpreview.github.io/?https://github.com/key-to-the-l/Game-Projects/blob/main/oc-planet/pet-studio/index.html) · [下载 Windows 桌面版](https://raw.githubusercontent.com/key-to-the-l/Game-Projects/main/oc-planet/downloads/OC-Pet-Studio-win-x64.zip) · [桌宠使用说明](./pet-studio/)**。上传自己的图片，写房间设定，自动去底、绑定和生成动作。可让它住在置顶小屋，也可以只让宠物浮在桌面上。
 
 桌宠工坊的石蛋以孙悟空为原型，默认住在花果山水帘洞。可以让它坐石台、饮山泉、吃山桃，或回洞中歇脚。
