@@ -8598,7 +8598,8 @@ function makeRideRoom(wire,changed){
 }
 
 const Friends=(()=>{
- const A=RideAccount,by=id=>document.getElementById(id),dlg=by('friendsDialog'),badge=by('rideBadge'),online=location.protocol!=='file:';
+ const A=RideAccount,by=id=>document.getElementById(id),dlg=by('friendsDialog'),badge=by('rideBadge'),online=location.protocol!=='file:'&&(()=>{const u=new URL(location.href),m=u.searchParams.get('mode');try{if(m==='online'||m==='solo')sessionStorage.setItem('keygames-ride-mode',m);return(sessionStorage.getItem('keygames-ride-mode')||'solo')==='online'}catch{return m==='online'}})();
+ function rideMode(mode){const u=new URL(location.href);u.searchParams.set('mode',mode);location.assign(u.href)}
  let wire=null,room=null,view='',serial=0,busy=false,started=false,origStarted=false,rosterKey='',badgeKey='',nextBadge=0;
  const el=(t,s,c)=>{const v=document.createElement(t);if(s!=null)v.textContent=s;if(c)v.className=c;return v};
  function p(s,parent=dlg,cls=''){const n=el('p',s,cls);parent.append(n);return n}
@@ -8619,7 +8620,7 @@ const Friends=(()=>{
  function card(){const d=el('div',null,'rPass');d.append(el('small','环岛骑手证'),el('strong',A.user.name),el('span',A.user.island));const c=el('code',A.user.code);c.id='rMyCode';d.append(c);dlg.append(d);
   btn(dlg,'rCopy','复制骑手号',()=>copy(A.user.code));btn(dlg,'rInvite','复制好友名片链接',()=>copy(link()))}
  function catField(selected){const l=el('label','一起上岛的猫'),i=el('select');i.id='rCat';for(const [k,n] of [['ragdoll','海豹布偶'],['classic','橘猫'],['wheat','麦穗'],['chestnut','栗团'],['apricot','杏绒']]){const o=el('option',n);o.value=k;i.append(o)}i.value=selected||'ragdoll';l.append(i);dlg.append(l);return i}
- function auth(login=!!A.last()){page('auth','小猫骑车 / 骑手登记处',login?'欢迎回岛':'领一张环岛骑手证');p(login?'输入骑手号和密码。换浏览器或换设备，也能回到同一座岛。':'用昵称登记一座小岛。凭骑手号加好友，再从灯门骑去找对方。');
+ function auth(login=!!A.last()){page('auth','小猫骑车 / 骑手登记处',login?'欢迎回岛':'领一张环岛骑手证');btn(dlg,'guestRide','先单人骑一圈',()=>rideMode('solo'));p(login?'输入骑手号和密码。换浏览器或换设备，也能回到同一座岛。':'用昵称登记一座小岛。凭骑手号加好友，再从灯门骑去找对方。');
   if(login){const n=field('骑手号','rLoginCode','text',A.last(),36),pw=field('密码','rPassword','password');n.autocomplete='username';pw.autocomplete='current-password';
    const go=task(async live=>{await A.login(n.value,pw.value);if(live()){pw.value='';onlineStart();enter(true)}} ,'正在打开骑手证…');btn(dlg,'rLogin','登录',go,true);btn(dlg,'rGoRegister','注册新账号',()=>auth(false));pw.onkeydown=e=>{if(e.key==='Enter')go()}}
   else{const name=field('骑手昵称（可重名）','rNick','text','',18),island=field('我的岛名','rIsland','text','',22),pw=field('密码（必填）','rPassword','password');pw.placeholder='1 位也可以';
@@ -8631,7 +8632,7 @@ const Friends=(()=>{
    btn(dlg,'rRegister','注册并领骑手证',go,true);btn(dlg,'rGoLogin','已有账号，去登录',()=>auth(true));pw.onkeydown=e=>{if(e.key==='Enter')go()}}}
  function onlineStart(){if(wire)return;Look.home(A.user.pk,A.user.look);Trips.loadBook(A.user.pk);wire=makeRideWire(changed,(pk,v)=>room?.message(pk,v).catch(()=>{}));room=makeRideRoom(wire,changed);room.restore()}
  function enter(align=false){const u=new URL(location.href);if((align||!u.searchParams.has('cat'))&&A.user.cat!==(riderId||'ragdoll')){u.searchParams.set('cat',A.user.cat);location.replace(u.href);return}close();if(!origStarted){origStarted=true;Island.start()}const h=location.hash;if(h.startsWith('#friend=')){lookupView(h.slice(8));return}if(h.startsWith('#dock='))hub();else if(!h&&u.searchParams.get('studio')==='looks')StyleUI.open()}
- function hub(){if(!online)return UI.say('真实好友与同骑需要打开联网游玩页。');if(!A.user)return auth();page('hub','串岛灯门 / 好友小岛','今天和谁一起骑？');
+ function hub(){if(!online){page('guest','环岛骑行 / 单人模式','一起上岛吗？');p('单人骑行不用登记。要和好友串岛，请联网并登记骑手。');btn(dlg,'onlineRide','进入联机模式',()=>rideMode('online'),true);btn(dlg,'guestRide','继续单人骑行',close);return;}if(!A.user)return auth();page('hub','串岛灯门 / 好友小岛','今天和谁一起骑？');
   const head=el('div',null,'rHead');head.append(el('strong',A.user.name+' · '+A.user.island));btn(head,'rAccount','我的骑手证',account);dlg.append(head);
   const onlineRow=p('',dlg,'rQuiet');onlineRow.id='rNet';btn(dlg,'rAdd','添加好友',()=>lookupView(),true);
   const openBtn=btn(dlg,'rOpenDoor','',()=>{room.setOpen(!room.open);changed()});openBtn.title='开门时，已同意的好友可以在你在线时加入；每次两人。';
