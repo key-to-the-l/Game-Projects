@@ -2,8 +2,8 @@ extends RefCounted
 # Local game discovery: a client asks once on its LAN; the host replies directly
 # to that client's ephemeral port. No accounts, public service or IP range scan.
 const PORT=24782
-const REQUEST="SUMMERTV/1 rooms?"
-const PREFIX="SUMMERTV/1 room "
+const REQUEST="SUMMERTV/2 rooms?"
+const PREFIX="SUMMERTV/2 room "
 var server:PacketPeerUDP
 var client:PacketPeerUDP
 var addresses={}
@@ -46,7 +46,7 @@ func poll(size,rule,adult,playing):
 		var v=[]
 		for s in fields:
 			if s.is_valid_int():v.append(int(s))
-		if v.size()!=4 or v[0]<0 or v[0]>3 or v[1]<0 or v[1]>2 or v[2] not in [0,1] or v[3] not in [0,1]:continue
+		if v.size()!=4 or v[0]<0 or v[0]>3 or v[1]<0 or v[1]>3 or v[2] not in [0,1] or v[3] not in [0,1]:continue
 		var ip=client.get_packet_ip()
 		if addresses.size()<12 or addresses.has(ip):addresses[ip]=v
 	if now>=until:client.close();client=null

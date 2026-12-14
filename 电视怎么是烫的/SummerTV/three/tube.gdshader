@@ -31,7 +31,14 @@ void fragment(){
 		else if(frame<180.) c=texture(cel2,reel).rgb;
 		else c=texture(cel3,reel).rgb;
 	}
-	c*=.975+.025*sin(u.y*300.);
+	// Faint phosphor grille, a slow roll and a curved reflection in the glass.
+	float scan = sin(u.y*565.48);
+	float detail = 1.0-smoothstep(.002,.009,fwidth(u.y));
+	float roll = 1.0 - smoothstep(.0,.052,abs(fract(program_time*.16)-u.y));
+	c *= 1.015 + detail*(.052*scan + .037*roll);
+	vec2 glass_dist = (u-.5)*vec2(1.15,1.0);
+	c *= 1.055-.44*dot(glass_dist,glass_dist);
 	float edge=smoothstep(.01,.085,min(min(u.x,1.-u.x),min(u.y,1.-u.y)));
-	ALBEDO=channel<.5?mix(vec3(.052,.094,.088),vec3(.115,.17,.16),(1.-u.y)*.75):mix(c*.72,c,edge);
+	float streak=.065*(1.0-smoothstep(.0,.094,abs(u.x+u.y*.5-.24)));
+	ALBEDO=vec3(streak)+(channel<.5?mix(vec3(.052,.094,.088),vec3(.115,.17,.16),(1.-u.y)*.75):mix(c*.72,c,edge));
 }

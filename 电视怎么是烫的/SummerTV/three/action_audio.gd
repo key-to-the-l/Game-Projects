@@ -3,8 +3,8 @@ extends Node3D
 # Adjacent server-time samples are compared, so a contact plays exactly once even if
 # a network snapshot skips the frame on which it happened.
 const M=preload("res://three/metrics.gd")
-const LEVEL={"write":-13.,"page":-13.,"paper":-15.,"chair":-9.,"chair_up":-11.,"open":-9.,"close":-10.,"bite":-9.,"chew":-11.,"button":-15.,"take":-17.,"put":-12.,"step1":-9.,"step2":-9.,"step3":-7.,"step4":-10.,"ignite":-5.,"knob":-9.,"crack":-7.,"shell":-8.,"egg_in":-6.,"flip_sizzle":-6.,"scrape1":-9.,"scrape2":-9.,"scrape3":-15.,"metal":-13.,"plate":-8.,"tv_on":-14.,"tv_off":-17.,"curtain":-10.,"yawn":-8.,"door":-6.,"lock":-9.,"keys":-11.}
-const LOOPS={"cartoon":["../afternoon/paper_swallow",-17.,1.4,3.,7.],"fry":["fry_loop",-8.,2.6,5.,1.4],"hum":["tv_hum",-24.,1.2,6.,6.],"game":["game_loop",-19.,1.5,8.,8.],"snore":["snore",-17.,1.6,.7,2.],"shower":["shower",-12.,2.4,2.,2.]}
+const LEVEL={"whistle":-10.,"tape_key":-10.,"write":-13.,"page":-13.,"paper":-15.,"chair":-9.,"chair_up":-11.,"open":-9.,"close":-10.,"bite":-9.,"chew":-11.,"button":-15.,"take":-17.,"put":-12.,"step1":-9.,"step2":-9.,"step3":-7.,"step4":-10.,"ignite":-5.,"knob":-9.,"crack":-7.,"shell":-8.,"egg_in":-6.,"flip_sizzle":-6.,"scrape1":-9.,"scrape2":-9.,"scrape3":-15.,"metal":-13.,"plate":-8.,"tv_on":-14.,"tv_off":-17.,"curtain":-10.,"yawn":-8.,"door":-6.,"lock":-9.,"keys":-11.}
+const LOOPS={"landline":["landline",-8.,4.2,9.,10.],"tape":["cassette_side_a",-9.,3.5,7.,8.],"fan":["fan_motor",-17.,2.4,1.8,1.],"outside":["courtyard",-17.,4.6,.6,.5],"cartoon":["../afternoon/paper_swallow",-17.,1.4,3.,7.],"fry":["fry_loop",-8.,2.6,5.,1.4],"hum":["tv_hum",-24.,1.2,6.,6.],"game":["game_loop",-19.,1.5,8.,8.],"snore":["snore",-17.,1.6,.7,2.],"shower":["shower",-12.,2.4,2.,2.]}
 const MASTER=5. # overall level of the room mix
 var bank={}
 var voices=[]
@@ -106,7 +106,7 @@ func update_actor(i,act,t,evt,et,pos,mouth,mute,_speed):
 			sound_at(i,e[1],mouth if e[1] in ["bite","chew"] else pos+Vector3.UP*.60,mute)
 	var sig=str(evt)
 	var last=m.ea if sig==m.evt else maxf(-.01,et-.09)
-	for e in {"press":[[.05,"button"]],"clicker":[[.05,"button"]],"panel":[[.10,"button"]],"wipe":[[.20,"paper"]],"touch":[[.20,"take"]]}.get(evt[0],[]):
+	for e in {"fan":[[.18,"button"]],"phone":[[.18,"take"]],"whistle":[[.05,"whistle"]],"tape":[[.18,"tape_key"]],"press":[[.05,"button"]],"clicker":[[.05,"button"]],"panel":[[.10,"button"]],"wipe":[[.20,"paper"]],"touch":[[.20,"take"]]}.get(evt[0],[]):
 		if last<float(e[0]) and et>=float(e[0]): sound_at(i,e[1],pos+Vector3.UP*.8,mute)
 	# Footfalls follow distance walked. An adult takes longer, heavier steps than a child.
 	if m.last!=Vector3.ZERO:
@@ -161,9 +161,16 @@ func room_loss(at):
 	if acoustics==null or ear_at.distance_squared_to(at)<.08:return 0.
 	var d=ear_at.direction_to(at)
 	return 0. if acoustics.sight_ray(ear_at+d*.035,at-d*.105) else -9.
+func summer_sounds(state,dt,mute,preview=false):
+	const Places=preload("res://three/summer_calls.gd").SWITCHES
+	fade("landline",Places.phone,1. if not preview and state[1]==1 else 0.,mute,dt)
+	fade("tape",Places.tape,.42 if preview else float(state[6]>0),mute,dt)
+	fade("fan",Places.fan,.50 if preview else float(state[5]>0),mute,dt)
+	fade("outside",Vector3(5.41,1.6,11.45),.83,mute,dt)
+
 func house_sounds(view,layout,ear,mute,dt):
 	ear_at=ear;acoustics=layout
-	var level=1.
+	var level=.68 if view.has("summer") and view.summer[6]>0 else 1.
 	var music=loops.cartoon.node
 	var starting=not music.playing
 	fade("cartoon",layout.items.tv,level if view.tv_on else 0.,mute or not view.tv_on,dt)

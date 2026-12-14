@@ -199,7 +199,8 @@ func perform_actor(i,pos,yaw,act,cream,low,hidden,dt,t,age,evt,ea,pad,local,who=
 		return
 	rig.root.show()
 	var asleep=bed_blend(act,age)>.89 or (i==3 and act=="sleep" and float(rig.get("lie",0.))>.89)
-	m.head.get_child(0).mesh=model_meshes[("K"+str(i) if i<3 else parent_style)+("SleepHead" if asleep else "Head")]
+	var blink=fmod(t*1.07+float(i)*.731,3.91)<.095
+	m.head.get_child(0).mesh=model_meshes[("K"+str(i) if i<3 else parent_style)+("SleepHead" if asleep or blink else "Head")]
 	m.body.visible=not local
 	for arm in m.arms: arm.hide()
 	m.ice.hide(); m.pad.hide(); m.book.hide()
@@ -267,6 +268,11 @@ func perform_actor(i,pos,yaw,act,cream,low,hidden,dt,t,age,evt,ea,pad,local,who=
 		m.body.rotation.x-=lean*.54
 		if k.hand_point.y<.10:
 			m.body.position.y-=lean*.25;m.legs[0].rotation.x+=lean*.83;m.legs[1].rotation.x+=lean*.83
+	if evt in ["fan","phone","tape"] and ea<.64 and not low:
+		var operate=wave(ea,.0,.18,.34,.64)
+		m.body.rotation.x-=operate*(.47 if i==3 else .31)
+		m.body.position.y-=operate*(.12 if i==3 else .034)
+		m.head.rotation.x+=operate*.12
 	var touching=wave(ea,0,.20,.46,.72) if i==3 and evt=="touch" and ea<.72 else 0.
 	if touching>0.:
 		m.body.rotation.x-=touching*.31
@@ -447,6 +453,14 @@ func perform_actor(i,pos,yaw,act,cream,low,hidden,dt,t,age,evt,ea,pad,local,who=
 		var hand_dst=map.doors[handle_id].handle
 		if held!="":left=left.lerp(hand_dst,wave(ea,0,.15,.39,.65))
 		else:right=right.lerp(hand_dst,wave(ea,0,.15,.39,.65))
+	if evt in ["fan","phone","tape"] and ea<.64:
+		var dst=preload("res://three/summer_calls.gd").SWITCHES[evt]
+		var reach=wave(ea,.0,.18,.34,.64)
+		if held!="": left=left.lerp(dst,reach)
+		else: right=right.lerp(dst,reach)
+	if evt=="whistle" and ea<.69:
+		left=left.lerp(mouth+Vector3.UP*.015,wave(ea,0.,.12,.48,.69))
+		m.mouth.scale.y=.027
 	if evt=="talk" and ea<.75:
 		m.mouth.scale.y=.018+.032*absf(sin(ea*16.))
 	var elbow_bias=Vector3(.78,-1,.28).lerp(Vector3(.74,.05,1.0),cw)

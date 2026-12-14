@@ -18,7 +18,7 @@ func init_art():
 	bold.font_names=font.font_names
 	bold.font_weight=700
 	if OS.has_feature("web"):
-		font.fallbacks=[preload("res://three/print/SummerHouseSC.otf")];bold.fallbacks=font.fallbacks
+		font.fallbacks=[preload("res://three/print/SummerHouseSC.otf"),preload("res://three/print/PhoneSC.ttf")];bold.fallbacks=font.fallbacks
 
 func box(x,y,w,h,c):
 	draw_rect(Rect2(x,y,w,h),c)

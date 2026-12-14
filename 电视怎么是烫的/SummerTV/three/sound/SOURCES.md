@@ -31,3 +31,7 @@
 两类声音由脚本合成：game_loop 是卡带机自己发出的方波小曲，ui_gain、ui_caught、ui_wrong、ui_finish 是得分、被抓、指认失败和结算的短提示音。
 
 [制作脚本](../../tools/build_foley.py)记录每个切片的起点、长度、淡入淡出和循环处理。把上表录音的预览文件按 Freesound 编号存成 `<编号>.mp3`（书写声存成 `scribble.ogg`），即可重新生成全部 WAV。
+
+## 暑假来电 · 1.2
+
+新增六段原创合成音频，采样率 24 kHz。`landline` 是双频座机铃，`whistle` 为两声口哨，`tape_key` 是卡键声，`fan_motor` 叠加电机低频与风声，`courtyard` 混合蝉鸣和自行车铃。`cassette_side_a` 为 12 秒的原创磁带曲。所有声音从发声位置播放。
