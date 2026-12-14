@@ -137,4 +137,4 @@ func run():
 	r.p=P.units(Vector2(l.tv_panel.x-.46,l.tv_panel.z));look(-1,l.tv_panel)
 	r.action(-1,"panel");check(r.power!=was_on,"parent switches real cabinet power independently from heat inspection")
 	if not bad:print("PASS: shared remote, two seated viewers, independent CRT heat/power, shelf pickup, mobile ice, hand/mouth contact, spatial audio and evidence")
-	g.foley_bus.reset();h.queue_free();await process_frame;quit(1 if bad else 0)
+	g.foley_bus.reset();await preload("res://tests/audio_teardown.gd").finish(self, h);quit(1 if bad else 0)

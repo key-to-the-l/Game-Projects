@@ -59,7 +59,7 @@ func run():
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://.testlogs"))
 	var f=FileAccess.open("res://.testlogs/"+(args[0] if args.size() else "frame-times")+".json",FileAccess.WRITE)
 	f.store_string(JSON.stringify(data,"  "));f.close()
-	g.foley_bus.reset();house.queue_free();await process_frame;quit()
+	g.foley_bus.reset();await preload("res://tests/audio_teardown.gd").finish(self, house);quit()
 func pct(a,p): return a[clampi(ceili(a.size()*p)-1,0,a.size()-1)]
 func over(a,x):
 	var n=0

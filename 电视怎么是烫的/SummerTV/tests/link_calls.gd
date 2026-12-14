@@ -48,6 +48,5 @@ func run():
 func leave(game,home):
 	game.close_link()
 	game.foley_bus.reset()
-	home.queue_free()
-	await create_timer(.24).timeout
+	await preload("res://tests/audio_teardown.gd").finish(self, home)
 	quit()

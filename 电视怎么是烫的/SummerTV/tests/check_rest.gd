@@ -133,7 +133,5 @@ func run():
 	check(r.snapshot(0).stamina==-1.,"children see no stamina number")
 	if not fails: print("PASS: two catches in one visit, exhausted parent, bed, shower and work in the 3D flat")
 	g.foley_bus.reset()
-	house.queue_free()
-	await process_frame
-	await process_frame
+	await preload("res://tests/audio_teardown.gd").finish(self, house)
 	quit(1 if fails else 0)

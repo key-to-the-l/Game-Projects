@@ -22,12 +22,14 @@ func run():
 				print("PASS: 3D host received movement, aim, TV interaction and scored")
 				await create_timer(.6).timeout
 				g.close_link()
+				await preload("res://tests/audio_teardown.gd").finish(self, flat)
 				quit()
 				return
 		elif g.page=="play" and g.view.has("yaw"):
 			if g.view.kids[g.role].score>=5:
 				print("PASS: child walked from spawn to the CRT over ENet and received private score")
 				g.close_link()
+				await preload("res://tests/audio_teardown.gd").finish(self, flat)
 				quit()
 				return
 			interval+=1

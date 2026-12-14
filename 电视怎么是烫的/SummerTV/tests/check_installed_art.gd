@@ -45,4 +45,4 @@ func run():
 	for j in 5: await process_frame
 	check(g.actors.parent_style=="K3","mother outfit restored")
 	if not fails: print("PASS: ",ids.size()," furniture anchors; ",instances.size()," mesh instances; three visible children, both parent appearances, FPS hands")
-	g.foley_bus.reset();h.queue_free();await process_frame;quit(1 if fails else 0)
+	g.foley_bus.reset();await preload("res://tests/audio_teardown.gd").finish(self, h);quit(1 if fails else 0)

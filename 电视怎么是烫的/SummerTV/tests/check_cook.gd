@@ -129,7 +129,5 @@ func run():
 		check(audio.bank[n]!=null and audio.bank[n].get_length()>.05,"recording "+n)
 	if not fails: print("PASS: light, crack, fry, glance, flip, plate, burner off; hands on task and one sound per contact")
 	audio.reset()
-	house.queue_free()
-	await process_frame
-	await process_frame
+	await preload("res://tests/audio_teardown.gd").finish(self, house)
 	quit(1 if fails else 0)

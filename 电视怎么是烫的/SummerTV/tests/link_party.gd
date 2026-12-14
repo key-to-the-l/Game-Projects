@@ -30,7 +30,7 @@ func run():
 				if Time.get_ticks_msec()>=done_at:
 					if g.wire_peak>1150:printerr("FAIL: excessive state bytes ",g.wire_peak);g.close_link();quit(1);return
 					print("PASS: peak packed state ",g.wire_peak," bytes; three processes; two discovered clients paid once, remaining bites crossed hands, recipient earned the only reward")
-					g.close_link();quit();return
+					g.close_link();await preload("res://tests/audio_teardown.gd").finish(self, home);quit();return
 			continue
 		var i=g.role;var k=g.view.kids[i];var target=l.items.ice
 		if i==1 or stage>=2:
@@ -49,5 +49,5 @@ func run():
 			if touch and k.hand=="ice" and k.act=="roam" and k.bites>0:g.send("in_hand")
 		if g.view.stock==2 and g.view.kids[1].score==12 and offer and touch and fport and menu_rule and g.view.party[0]==1:
 			print("PASS: child ",i," discovered host, saw lobby rule, offer, physical transfer and authoritative result")
-			await create_timer(.48).timeout;g.close_link();quit();return
+			await create_timer(.48).timeout;g.close_link();await preload("res://tests/audio_teardown.gd").finish(self, home);quit();return
 	printerr("FAIL: ",host," ",g.page," stage ",stage," discovery/offer/touch/rule ",[fport,offer,touch,menu_rule]);g.close_link();quit(1)

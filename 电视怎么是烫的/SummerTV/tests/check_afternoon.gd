@@ -117,4 +117,4 @@ func run():
 		await shot("cartoon-"+str(j),at,center,43.)
 	place(0,l.marks.TVSeat);aim(0,l.items.tv);r.action(0,"use","tv");await tick(8);check(not r.power and not g.foley_bus.loops.cartoon.node.playing,"power off silences the cartoon")
 	if not fails:print("PASS: eight operable doors, collisions and sight, anti-pinch, NPC passage, three usable beds, persistent writing and all four broadcast shots")
-	g.foley_bus.reset();h.queue_free();await process_frame;quit(1 if fails else 0)
+	g.foley_bus.reset();await preload("res://tests/audio_teardown.gd").finish(self, h);quit(1 if fails else 0)
