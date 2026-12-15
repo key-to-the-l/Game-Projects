@@ -316,7 +316,7 @@ def scene(k,installed=False):
     else:
         # Floor lamp with pleated peach shade and pull-chain.
         m.node="ReadingLamp"
-        x,z=3.77,9.73
+        x,z=(6.78,11.18) if installed else (3.77,9.73)
         m.lathe((x,0,z),[(0,.185,.185),(.038,.20,.20),(.065,.135,.135),(.088,.065,.065)],'71513f','beech')
         rod((x,.08,z),(x,1.30,z),.022,'9c7951')
         rings=[]
@@ -328,7 +328,7 @@ def scene(k,installed=False):
         m.node='ReadingLamp';rod((x+.09,1.25,z),(x+.09,1.09,z),.002,'bd9b69')
         # Blue rim enamel dish & triangular slices with skin, pulp and watermelon seeds.
         m.node="MelonPlate"
-        x,z=5.30,7.943;y=.4065
+        x,z=(5.54,7.925) if installed else (5.30,7.943);y=.4065
         m.lathe((x,y,z),[(0,.082,.082),(.013,.118,.118),(.024,.131,.131),(.029,.127,.127),(.018,.097,.097)],'e0d6b1')
         m.lathe((x,y+.024,z),[(0,.130,.130),(.005,.132,.132)],'54728b')
         for j in [-1,0,1]:

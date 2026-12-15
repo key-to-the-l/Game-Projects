@@ -1,14 +1,14 @@
 # 电视怎么是烫的？ · 二〇〇〇年的暑假
 
-**[在线玩暑假来电](https://key-to-the-l.github.io/Game-Projects/play/summer-tv/) · [Windows 免安装版 1.2.0](https://raw.githubusercontent.com/key-to-the-l/Game-Projects/windows-builds/downloads/SummerTV-1.2.0-Windows-x64.zip)**
+**[在线玩客厅追逐](https://key-to-the-l.github.io/Game-Projects/play/summer-tv/) · [Windows 免安装版 1.3.0](https://raw.githubusercontent.com/key-to-the-l/Game-Projects/windows-builds/downloads/SummerTV-1.3.0-Windows-x64.zip)**
 
 [![暑假来电 · 游戏主菜单](试玩预览/summer-call.jpg)](https://key-to-the-l.github.io/Game-Projects/play/summer-tv/)
 
-一家四口，一台电视。听见厨房里没了动静，赶紧关电视。可电视后盖还烫着，沙发边上倒是有台落地扇……
+从沙发旁边进主卧，或从电视背后穿过小宝房，都能绕回走廊。人能穿过门帘，视线会被挡住。
 
-点「暑假来电」再选角色。玄关电话一响，按 F2 找鞋柜，走近按 E。一个孩子接电话，另一个有 30 秒帮忙。家长也能抢先接听。用 V 吹口哨提醒同伴，或按下收录机，听听谁会过来。
+家长近身按 E 抓现行，事后按 F 点名。追逐时按 Shift 冲刺，追上再按 E。孩子躲开视线 2.5 秒或撑过 7 秒就能脱身，同伴也能过来求情。拿遥控器用 E，开关电视用 F。
 
-Windows 版完整解压后打开 SummerTV.exe。四人联机请统一使用 1.2.0。浏览器版支持单人和电脑伙伴。[玩法说明](SummerTV/README.md)
+Windows 版完整解压后打开 SummerTV.exe。四人联机请统一使用 1.3.0。浏览器版支持单人和电脑伙伴。[玩法说明](SummerTV/README.md)
 
 ## 早期玩法录像
 
@@ -18,7 +18,7 @@ Windows 版完整解压后打开 SummerTV.exe。四人联机请统一使用 1.2.
 
 ![夏夜客厅实机画面](SummerTV/docs/2000/34-summer-night.jpg)
 
-**运行：** 用 Godot 4.7.1 导入 [SummerTV/project.godot](SummerTV/project.godot)，导入资源后按 **F5** 开始。
+**运行：** 用 Godot 4.8 导入 [SummerTV/project.godot](SummerTV/project.godot)，导入资源后按 **F5** 开始。
 
 - [玩法、操作与局域网说明](SummerTV/README.md)
 - [原作对照、新房规、实机结算和性能验收](SummerTV/docs/对标验收/对标报告.md)

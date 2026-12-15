@@ -76,10 +76,10 @@ def dress(models,prop,box,solid,marker,node,imgs):
     for s in [-1,1]:
         a.box((x+s*.282,.397,z),(.005,.013,1.038),'91b2a5','glass',.001)
         a.box((x,.397,z+s*.522),(.555,.013,.005),'91b2a5','glass',.001)
-    solid('TeaTable',(x,.23,z),(.57,.46,1.05))
+    solid('TeaTable',(x,.23,z),(.57*.82,.46,1.05))
     a.box((x-.098,.411,z+.095),(.227,.010,.274),'dbcdb0','paper')
     top('TVGuide',x-.098,.417,z+.095,.219,.264,'guide00')
-    marker('RemoteRest',x+.13,z-.17,.422)
+    marker('RemoteRest',x+.13*.82,z-.17,.422)
     lat(a,(x-.082,.4065,z-.29),.05,.099,'e3e0c6')
     a.line([(x-.033,.482,z-.29),(x-.007,.481,z-.29),(x-.006,.445,z-.29),(x-.034,.439,z-.29)],.006,'c5ccbc')
     # Floor fan: radial wire basket, two rims, three blades and a telescoping upright.
@@ -179,7 +179,7 @@ def dress(models,prop,box,solid,marker,node,imgs):
     for k,x,z,face,lounge in [('DiningNorth',3.80,-3.51,-1,False),('DiningSouth',3.80,-1.29,1,False),
                               ('TeaNorth',5.20,5.37,-1,True),('TeaSouth',5.20,8.57,1,True)]:
         chair(k,x,z,face,lounge)
-    pot('LoungePlant',3.90,0,8.87,.90);solid('LoungePlant',(3.90,.10,8.87),(.30,.20,.30))
+    pot('LoungePlant',7.94,0,11.57,.90);solid('LoungePlant',(7.94,.10,11.57),(.30,.20,.30))
     top('ParentsFlowers',.42,.521,9.22,1.47,1.25,'red')
     # A cloth-covered treadle sewing machine under the parents' north wall, next to its wardrobe.
     x,z=-.64,6.79;a=m('Treadle')

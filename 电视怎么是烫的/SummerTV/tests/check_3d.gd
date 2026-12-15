@@ -54,7 +54,7 @@ func run():
 	aim(r,-1,heat); r.action(-1,"touch")
 	expect(r.item_for(-1)!="tv" and r.gestures[0][0]!="touch","cannot feel the rear through the screen")
 	r.p=P.units(rear); aim(r,-1,heat); r.action(-1,"touch")
-	expect(not map.blocked(rear,-1) and r.item_for(-1)=="tv" and r.gestures[0][0]=="touch" and "电视后盖" in r.tips[0],"rear vent reachable from walkable floor")
+	expect(not map.blocked(rear,-1) and r.item_for(-1)=="tv" and r.gestures[0][0] in ["touch","warm","recoil"] and not r.tips[0].contains("电视后盖"),"rear vent reachable from walkable floor")
 	r.p=P.units(a)
 	r.kids[0].pos=P.units(b)
 	aim(r,-1,r.eye(0))

@@ -1,5 +1,5 @@
 extends SceneTree
-const R=preload("res://three/summer_calls.gd")
+const R=preload("res://three/chase.gd")
 const S=preload("res://three/space.gd")
 func _initialize(): run.call_deferred()
 func run():

@@ -9,6 +9,11 @@ const LEGACY_CELL=.18
 const MINIMUM=Vector2(-9.677,-5.426)  # north half's left and rear inner faces
 const MAXIMUM=Vector2(8.756,21.446)   # south wing's right and public corridor inner faces
 
+# Both openings complete a loop via the hall. Cloth occludes sight and
+# breaks a tag, but never blocks walking or gets baked into the static grid.
+const PASSAGES=[Vector2(3.24,9.49),Vector2(8.44,9.47)]
+const CLEAR_WIDTH=[1.53,1.21]
+var curtain_mask=0
 var low_obstacles={}
 # Local queries only visit obstacles that can intersect the caller's neighbourhood.
 const BIN_WIDTH=2.
@@ -239,16 +244,51 @@ func blocked(p,role=-1,low=false,margin=0.):
 		var c=Vector2(clampf(p.x,b.position.x,b.end.x),clampf(p.y,b.position.z,b.end.z))
 		if c.distance_squared_to(p)<radius*radius: return true
 	return false
+func curtain_between(a:Vector3,b:Vector3) -> bool:
+	if curtain_mask==0:return false
+	for j in PASSAGES.size():
+		if (curtain_mask & (1<<j))==0:continue
+		var mid=PASSAGES[j]
+		var cloth=AABB(Vector3(mid.x-.014,.09,mid.y-CLEAR_WIDTH[j]*.5),Vector3(.028,2.20,CLEAR_WIDTH[j]))
+		if cloth.intersects_segment(a,b):return true
+	return false
+
+# At a convex corner use the local tangent instead of cancelling both axes.
+# Project the requested step rather than adding a sideways push on flat walls.
+func glide(p:Vector2,d:Vector2,role:int,low:bool) -> Vector2:
+	var dest=p+d
+	if not blocked(dest,role,low):return dest
+	var radius=radius_for(role,low)
+	var height=height_for(role,low)
+	for b in walk_bins.get(bin_at(dest),[]):
+		if b.position.y>=height or (b.end.y<=.12 and not low_obstacles.has(b)):continue
+		var bound=dest.clamp(Vector2(b.position.x,b.position.z),Vector2(b.end.x,b.end.z))
+		var delta=dest-bound
+		if delta.length_squared()>=radius*radius:continue
+		var normal=(p-bound).normalized()
+		if is_zero_approx(normal.x) or is_zero_approx(normal.y):continue
+		var along=d.slide(normal)
+		if along.dot(d)>.025*d.length_squared() and not blocked(p+along,role,low):return p+along
+	var nx=p+Vector2(d.x,0)
+	if not blocked(nx,role,low):p=nx
+	var nz=p+Vector2(0,d.y)
+	if not blocked(nz,role,low):p=nz
+	return p
+
 func slide(p,d,role=-1,low=false):
 	var n=maxi(1,ceili(d.length()/.14))
 	d/=n
 	for j in n:
-		var nx=p+Vector2(d.x,0)
-		if not blocked(nx,role,low): p=nx
-		var nz=p+Vector2(0,d.y)
-		if not blocked(nz,role,low): p=nz
+		if home00:
+			p=glide(p,d,role,low)
+		else:
+			var nx=p+Vector2(d.x,0)
+			if not blocked(nx,role,low):p=nx
+			var nz=p+Vector2(0,d.y)
+			if not blocked(nz,role,low):p=nz
 	return p
 func clear_ray(a,b,skip=null):
+	if curtain_between(a,b):return false
 	for leaf in doors:
 		if leaf!=skip and leaf.hits(a,b):return false
 	var candidates=ray_bins.get(bin_at(Vector2(a.x,a.z)),[]) if a.distance_squared_to(b)<=SHORT_RAY*SHORT_RAY and indexed_solids==solids.size() else solids
@@ -256,6 +296,7 @@ func clear_ray(a,b,skip=null):
 		if solid.intersects_segment(a,b): return false
 	return true
 func sight_ray(a,b):
+	if curtain_between(a,b):return false
 	for leaf in doors:
 		if leaf.blocks_view(a,b):return false
 	var candidates=view_bins.get(bin_at(Vector2(a.x,a.z)),[]) if a.distance_squared_to(b)<=SHORT_RAY*SHORT_RAY and indexed_opaque==opaque.size() else opaque

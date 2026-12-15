@@ -117,15 +117,23 @@ func build():
 			legs.append(leg)
 			knees.append(knee)
 			ankles.append(ankle)
-		var cream=pivot(head,Vector3(.044,-.108,-.191))
-		shape(cream,"ball",Vector3.ZERO,Vector3(.036,.013,.013),"f6e6c6")
-		shape(cream,"ball",Vector3(.011,-.005,.001),Vector3(.014,.017,.009),"e8d9b9")
-		shape(cream,"ball",Vector3(.022,.006,.002),Vector3(.008,.008,.009),"fff0d3")
+		var cream=pivot(head,Vector3(.041,-.106,-.197))
+		var smear=shape(cream,"ball",Vector3.ZERO,Vector3(.079,.029,.022),"fffae9")
+		smear.rotation.z=.17
+		shape(cream,"ball",Vector3(.021,-.013,.004),Vector3(.024,.043,.016),"fff4ca")
+		shape(cream,"ball",Vector3(.048,.012,.009),Vector3(.019,.016,.019),"fffbe0")
+		shape(cream,"ball",Vector3(-.078,.006,-.001),Vector3(.034,.015,.016),"fff6dd")
+		var cheeks=pivot(head,Vector3.ZERO)
+		for side in [-1.,1.]:
+			var blush=shape(cheeks,"ball",Vector3(side*.142,-.045,-.174),Vector3(.069,.028,.013),"ee9074")
+			blush.rotation.y=-side*.6
+		cheeks.hide()
 		var ice=prop(arms[1],"ice",Vector3(0,-.28,-.05),size_mult)
 		var pad=prop(body,"pad",Vector3(0,.64,-.23),size_mult)
 		var book=prop(body,"book",Vector3(0,.64,-.26),size_mult)
 		members.append({"node":a,"body":body,"head":head,"legs":legs,"knees":knees,"ankles":ankles,"arms":arms,"cream":cream,"ice":ice,"pad":pad,"book":book,"last":Vector3.ZERO,"speed":0.0})
 		members.back()["mouth"]=mouth
+		members.back()["cheeks"]=cheeks
 func pose(i,pos,a,act,cream,low,hidden,dt,t,who="妈妈"):
 	var m=members[i]
 	m.node.visible=not hidden

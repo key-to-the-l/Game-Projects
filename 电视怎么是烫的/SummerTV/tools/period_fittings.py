@@ -74,7 +74,7 @@ def finish_home(models,solid):
     for j in range(5):m.box((x-.138,y+.038,z+.053+j*.027),(.003,.008,.015),'626563','iron',.001)
     for j in range(2):m.ball((x-.136,y+.039,z-.196+j*.03),(.003,.011,.011),'41433f')
     # Old blue 18.9 L bottle, ribbed PET, inverted neck, separate red and blue taps.
-    m.node='WaterDispenser';x,z=8.08,9.23
+    m.node='WaterDispenser';x,z=8.08,10.92
     for s in [-1,1]:
         for t in [-1,1]:m.box((x+s*.135,.025,z+t*.129),(.055,.05,.055),'6e7068','enamel',.003)
     m.box((x,.416,z),(.355,.74,.34),'e0ddc8','enamel',.022)

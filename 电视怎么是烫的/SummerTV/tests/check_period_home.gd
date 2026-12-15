@@ -20,7 +20,7 @@ func run():
 	check(mesh("LitShade").cast_shadow==GeometryInstance3D.SHADOW_CASTING_SETTING_OFF and mats("LitShade").any(func(m):return m.emission_enabled),"parchment shade passes warm light")
 	for id in ["TapeShelf","CassettePlayer","PalmFan","MelonPlate","LitShade","WindowDressing"]:check(mesh(id)!=null,"missing summer fitting: "+id)
 	check(absf(bounds("MelonPlate").position.y-.4065)<.003 and absf(bounds("PalmFan").position.y-.157)<.003,"plate and fan supported by table")
-	check(layout.blocked(Vector2(3.78,9.75),0) and layout.blocked(Vector2(7.02,6.29),-1),"lamp and cassette shelf have physical footprints")
+	check(layout.blocked(Vector2(6.78,11.18),0) and layout.blocked(Vector2(7.02,6.29),-1),"lamp and cassette shelf have physical footprints")
 	check(mats("WestJamb01")[0].roughness<.32 and mats("ParentsWardrobe").any(func(m):return m.roughness<.31),"polished entry casings and built-in wardrobes")
 	var cabinet=bounds("HiFiCabinet");var deck=bounds("VCDDeck")
 	check(absf(deck.position.y-cabinet.end.y)<.002 and cabinet.get_center().distance_to(deck.get_center())<.42,"VCD feet supported by TV side cabinet")
@@ -38,7 +38,7 @@ func run():
 			for y in [-1,1]:
 				var c=bb.get_center()+Vector3(0,y*bb.size.y*.48,z*bb.size.z*.48)
 				check(not layout.clear_ray(c+normal*.035,c-normal*.061),"backed wall art "+key)
-	check(layout.blocked(Vector2(8.08,9.23),0) and bounds("WaterDispenser").position.y<.004,"standing dispenser and physical footprint")
+	check(layout.blocked(Vector2(8.08,10.92),0) and bounds("WaterDispenser").position.y<.004,"standing dispenser and physical footprint")
 	check(bounds("PlasterCornice").position.y>2.65 and bounds("PlasterCornice").end.y<=2.801,"real soffit clear of adults")
 	if issues.is_empty():print("PASS: period fittings physically installed; varnish, floor finish, glass, printed door, CRT and sofa lace, wall contact, VCD and dispenser")
 	g.foley_bus.reset();main.queue_free();await process_frame;quit(0 if issues.is_empty() else 1)

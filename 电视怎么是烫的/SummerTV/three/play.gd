@@ -1,7 +1,7 @@
 extends "res://scripts/main.gd"
 
 const M=preload("res://three/metrics.gd")
-const Spatial=preload("res://three/summer_calls.gd")
+const Spatial=preload("res://three/chase.gd")
 var summer_room=preload("res://three/neighborhood.gd").new()
 var call_selected=false
 var kid_choice=0
@@ -78,7 +78,6 @@ var last_page=""
 var feedback=""
 var feedback_until=0.0
 var tip_seen=""
-var touch_stamp=-1.
 var door_pivot
 var foley_bus
 var observed_stamp=-1.
@@ -95,7 +94,7 @@ var lie=0.
 var dim=0.
 # Bits 0–2 hold the three bedroom PCs; the remaining bits carry binary room state.
 const WIRE_FLAGS=["flipped","tv_on","game_on","pan_egg","burner","remote_on_floor"]
-const WIRE_TOP=["parent","name","phase","egg","window","cool","question","asked","marked","stock","bridge","time","win","msg","sn","fx","tip","yaw","low","item","focus","near_parent","stamp","gesture","served","sear","stamina","rest","rest_t","leaving","shield","near_rest","doors","broadcast","handle","road","totals","party","errand","claim","summer"]
+const WIRE_TOP=["parent","name","phase","egg","window","cool","question","asked","marked","stock","bridge","time","win","msg","sn","fx","tip","yaw","low","item","focus","near_parent","stamp","gesture","served","sear","stamina","rest","rest_t","leaving","shield","near_rest","doors","broadcast","handle","road","totals","party","errand","claim","summer","chase"]
 const WIRE_KID=["pos","act","near","live","cream","score","used","penalty","prog","pulse","since","gesture","pad","intent","hand","bites","bite_start","shelf","slot","posture","seat_time","hand_point","bunk","pencil","handle"]
 var wire_peak=0
 func send_snapshot(id):
@@ -247,7 +246,6 @@ func enter_3d():
 	reward_until=0
 	feedback=""
 	tip_seen=""
-	touch_stamp=-1.
 	last_cam=Vector3.ZERO
 	walking_speed=0.
 	control_help=false
@@ -321,6 +319,8 @@ func _process(dt):
 	if finder.server or finder.client:finder.poll(peers.size(),choice(),adult,page=="play")
 	if cam==null: return
 	var live=page=="play" and view.has("yaw")
+	if live:layout.curtain_mask=view.chase[3]
+	else:layout.curtain_mask=0
 	bump=move_toward(bump,0,dt*3)
 	if not live:
 		cam.position=Vector3(3.15+sin(clock*.12)*.15,1.53,3.94)
@@ -343,6 +343,7 @@ func _process(dt):
 		screen_game.set_shader_parameter("channel",2.0)
 		screen_game.set_shader_parameter("crossing",fmod(clock*.1,1.0))
 		if layout.home00:
+			summer_room.curtains([],clock,dt,foley_bus,muted)
 			summer_room.update([],clock,dt,true)
 			foley_bus.ear_at=cam.position
 			foley_bus.summer_sounds([],dt,muted or DisplayServer.get_name()=="headless",true)
@@ -375,7 +376,9 @@ func _process(dt):
 		var evt=view.gesture if r<0 else k.gesture
 		var idx=3 if r<0 else r
 		var ea=contact_time-float(evt[1])
-		if r>=0:k.writing_at=view.kids[k.station].pencil
+		if r>=0:
+			k.writing_at=view.kids[k.station].pencil
+			k["startled"]=view.chase[0]==r or (view.shield[r] and k.penalty<=0)
 		var heard=actors.perform_actor(idx,pos,view.yaw[r+1],act,false if r<0 else k.cream,view.low[r+1],act=="hidden",dt,contact_time,age,evt[0],ea,k.get("pad",-1),role==r and cam.current,view.name,view.stock,k)
 		if view.win=="":
 			foley_bus.update_actor(idx,act,age if heard==null else heard,evt,ea,pos,actors.rigs[idx].mouth,muted,actors.members[idx].speed)
@@ -422,9 +425,11 @@ func _process(dt):
 			else: cam.position=cam.position.lerp(desired,1-exp(-dt*(24 if mode=="client" else 42)))
 			last_cam=head
 			var seated_read=act=="desk" or act=="sit"
-			cam.fov=lerpf(cam.fov,32. if act=="computer" else (53. if seated_read else 71.),1.-exp(-5.*dt))
-			cam.rotation=Vector3(lerpf(tilt,1.12+tilt*.15,bw),az,0)
+			cam.fov=lerpf(cam.fov,32. if act=="computer" else (53. if seated_read else (77. if view.chase[7] else 71.)),1.-exp(-5.*dt))
+			var jolt=actors.wave(ea,.20,.27,.31,.61) if r<0 and evt[0]=="recoil" else 0.
+			cam.rotation=Vector3(lerpf(tilt,1.12+tilt*.15,bw)+jolt*.062,az,jolt*.026)
 	if layout.home00 and view.has("summer"):
+		summer_room.curtains(view.chase,contact_time,dt,foley_bus,muted or view.win!="")
 		summer_room.update(view.summer,contact_time,dt if view.win=="" else 0.,false)
 		foley_bus.summer_sounds(view.summer,dt,muted or view.win!="")
 	var listener=get_viewport().get_camera_3d()
@@ -446,9 +451,8 @@ func _process(dt):
 	if crt_spill:crt_spill.visible=view.tv_on
 	screen_game.set_shader_parameter("channel",2.0 if view.game_on else 0.0)
 	screen_game.set_shader_parameter("crossing",view.bridge/10.0)
-	var new_touch=role<0 and view.gesture[0]=="touch" and touch_stamp!=float(view.gesture[1])
-	if new_touch: touch_stamp=float(view.gesture[1])
-	if view.tip!="" and (tip_seen!=view.tip or new_touch):
+	if view.tip=="":tip_seen=""
+	if view.tip!="" and tip_seen!=view.tip:
 		tip_seen=view.tip
 		message(view.tip,4)
 func message(s,secs=2.3):
@@ -463,7 +467,9 @@ func perform():
 			if view.rest=="sleep": send("wake")
 			else: message("洗完澡才能出来。" if view.rest=="bath" else "还在单位上班……")
 			return
-		if (id.begins_with("door") or id.begins_with("pc") or Spatial.SWITCHES.has(id)) and (view.focus<0 or not view.kids[view.focus].live):
+		if view.chase[0]>=0 and view.focus==view.chase[0]:
+			send("tag");return
+		if id.begins_with("curtain") or (view.focus<0 and (id.begins_with("door") or id.begins_with("pc") or Spatial.SWITCHES.has(id))):
 			send("use",id);return
 		if view.near_rest!="" and view.item=="" and view.focus<0:
 			send("rest",view.near_rest)
@@ -476,8 +482,9 @@ func perform():
 			elif not view.flipped and view.egg<6: message("第一面还没熟，再煎一会儿。")
 			elif view.flipped and view.egg<14: message("第二面还差一点。")
 		elif id=="pan" and view.phase=="inspect": send("pan")
-		elif view.focus>=0 and view.kids[view.focus].live:
-			if view.stamina<Rules.CATCH_COST: message("体力不足，先去煎蛋或休息。")
+		elif view.focus>=0:
+			if view.chase[0]>=0:send("tag")
+			elif view.stamina<Rules.CATCH_COST: message("体力不足，先去煎蛋或休息。")
 			else: send("live",str(view.focus))
 		elif id=="tv":
 			send("touch")
@@ -486,15 +493,14 @@ func perform():
 	else:
 		var k=view.kids[role]
 		if k.bunk>=0 or k.act=="computer":send("leave")
-		elif k.act=="desk":
-			if k.cream: send("use","desk")
-			else: send("leave")
-		elif k.act=="game" and (id=="game" or id==""): send("pulse")
+		elif k.act=="desk":send("leave")
+		elif k.act=="game":send("leave_pad")
 		elif id!="": send("use",id)
-		elif k.hand!="":send("in_hand")
 		elif k.posture=="sat":send("leave")
+		elif k.hand!="":return
 		else: message("走近家具，让准星对准它。")
 func accusation():
+	if view.chase[0]>=0:return
 	if role!=-1 or view.focus<0 or view.question>0 or view.rest!="":
 		message("靠近并对准要指认的孩子。")
 		return
@@ -603,9 +609,11 @@ func _unhandled_input(ev):
 				if view.summer[11]>0: message("等 %d 秒再吹口哨。"%view.summer[11])
 				elif view.summer[11]==-1:send("warn")
 				else:message("看到附近的家长才能报信。")
+		KEY_SHIFT: send("burst")
 		KEY_E: perform()
 		KEY_F:
 			if role<0: accusation()
+			elif view.kids[role].act=="desk":send("use","desk")
 			else:send("in_hand")
 		KEY_G:
 			if role>=0:send("put_remote")
@@ -620,12 +628,12 @@ func _unhandled_input(ev):
 				elif k.used:message("这局你已经问过一次了。")
 				elif view.rest!="":message("家长正在忙，等家长回来再问。")
 				elif not view.near_parent:message("你已满 60。再靠近家长，按 Q 问作业。")
-				elif k.act not in ["roam","tv"]:message("先放下手里的事、离开座位，再问作业。")
+				elif k.act not in ["roam","tv"]:message("先离开座位，再问作业。")
 				else:send("ask")
 		KEY_1:
 			if role>=0: send("talk","我一直在写作业！")
 		KEY_2:
-			if role>=0: send("talk","看他的嘴角！")
+			if role>=0: send("talk","我来打掩护！")
 		KEY_M: click("mute")
 
 func card(x,y,w,h):
@@ -655,7 +663,7 @@ func _draw():
 			txt(541,y,str(view.kids[i].score),20,MILK)
 			txt(645,y,str(view.totals[i]),20,GOLD,true)
 			txt(720,y,Rules.LABEL.get(view.marked[i],"未查实"),18,MILK)
-		txt(455,425,"被抓只清空剩余快乐，本局获得保留。",16,MINT)
+		txt(455,425,"甩开家长 %d 次     帮忙解围 %d 次"%[view.chase[9],view.chase[8]],16,MINT)
 		if view.summer[0]:txt(455,450,"电话约定 %d 次   家长接听 %d 次"%[view.summer[8],view.summer[9]],15,GOLD)
 		if view.party[0]:txt(455,450,"本局完成 %d 次三人接力"%view.party[5],15,GOLD)
 		if view.errand[0]:txt(455,450,"本局替同伴买了 %d 根冰棍"%view.errand[3],15,GOLD)
@@ -667,7 +675,7 @@ func _draw():
 	var t=int(view.time)
 	draw_summer_hud()
 	card(18,16,220 if role<0 else 238,80)
-	txt(32,43,(view.name+"  ·  查实三个孩子") if role<0 else Rules.NAMES[role]+"  ·  每人攒到 60",19,MILK,true)
+	txt(32,43,(view.name+"  ·  抓到 %d 回"%view.summer[13]) if role<0 else Rules.NAMES[role]+"  ·  每人攒到 60",19,MILK,true)
 	card(995,16,267,42)
 	txt(1011,44,"%02d:%02d"%[int(t/60.0),t%60],20,ROSE if t<31 else GOLD,true)
 	txt(1092,43,"F1 帮助    F2 户型图",16,MILK,true)
@@ -677,7 +685,7 @@ func _draw():
 			var x=32+i*65
 			txt(x,68,"%s %d"%[Rules.NAMES[i],view.kids[i].score],14,GOLD if i==role else MILK)
 			bar(x,78,48,4,view.kids[i].score/60.,GOLD if i==role else MINT)
-		if k.penalty>0: tag(522,20,"阳台罚站 · %d 秒"%ceili(k.penalty),ROSE)
+		if k.penalty>0: tag(522,20,"罚站 · %d 秒"%ceili(k.penalty),ROSE)
 		var where={"sleep":view.name+"在卧室睡觉","bath":view.name+"在洗澡","work":view.name+"上班去了"}
 		if view.rest in where and not view.leaving: tag(503,20,where[view.rest],DARK)
 		elif view.stamina==0.: tag(514,20,view.name+"累得直打哈欠",DARK)
@@ -705,10 +713,15 @@ func _draw():
 		circ(640,360,4.2,Color(.07,.10,.09,.8))
 		circ(640,360,2.5,GOLD if view.item!="" or view.focus>=0 else MILK)
 	var prompt=""
-	if role<0 and view.rest=="" and view.focus>=0:
-		var kid=view.kids[view.focus]
-		prompt=("E  抓现行（-%d）   /   "%int(Rules.CATCH_COST) if kid.live else "")+"F  指认"+Rules.NAMES[view.focus]+"（-%d）"%int(Rules.NAME_COST)
-		if kid.cream: prompt+=" · 嘴角有奶油"
+	if role<0 and view.chase[0]>=0 and view.focus==view.chase[0]:
+		prompt="E  拉住"+Rules.NAMES[view.focus]
+	elif view.item.begins_with("curtain"):
+		var j=int(view.item.right(1))
+		prompt="E  掀开门帘" if view.chase[3]&(1<<j) else "E  放下门帘"
+	elif view.item=="assist":prompt="E  帮忙求情"
+	elif role<0 and view.rest=="" and view.focus>=0:
+		prompt="E  抓现行     F  指认"+Rules.NAMES[view.focus]
+		if view.chase[0]>=0:prompt="E  拉住"+Rules.NAMES[view.focus] if view.chase[0]==view.focus else ""
 		if view.shield[view.focus]: prompt=Rules.NAMES[view.focus]+"还委屈着呢"
 	elif role<0 and view.rest=="sleep" and not view.leaving: prompt="E  起床"
 	elif role<0 and view.near_rest!="" and view.item=="":
@@ -718,7 +731,7 @@ func _draw():
 		# Offer the turn only once this side is done, so the prompt never covers a raw egg.
 		if view.phase=="cook" and ((not view.flipped and view.egg>=6) or view.egg>=14): prompt="E  "+("出锅装盘" if view.flipped else "翻面")
 	elif Spatial.SWITCHES.has(view.item):
-		var options={"phone":"接玄关电话","fan":"关风扇" if view.summer[5] else "开风扇，给关掉的电视降温","tape":"按停录音机" if view.summer[6]>0 else "放磁带，引开家长"}
+		var options={"phone":"接玄关电话","fan":"关风扇" if view.summer[5] else "开风扇","tape":"按停录音机" if view.summer[6]>0 else "放磁带"}
 		if role<0:
 			options.phone="接电话，恢复 15 体力"
 			options.fan="关闭风扇" if view.summer[5] else "开风扇"
@@ -732,7 +745,7 @@ func _draw():
 	elif view.item.begins_with("arcade"):prompt="E  坐下玩《暑假公路》" if int(view.pc_mask)&(1<<int(view.item.substr(6))) else "E  开机玩《暑假公路》"
 	elif view.item.begins_with("bed"):prompt="E  上床睡一会儿"
 	elif view.item!="":
-		prompt="E  "+{"pan":"出锅装盘" if view.flipped else "翻面","tv":"摸电视后盖" if role<0 else ("关电视" if view.tv_on else "开电视"),"panel":"按机身电源 · "+("关电视" if view.tv_on else "开电视"),"ice":"开冰箱拿一根雪糕","game":"拿起手柄","desk":"写作业 / 擦嘴","remote":"拿遥控器","sofa":"坐到沙发上","armchair":"坐到扶手椅上","change":"从碟里拿五角钱","kiosk":"付五角，买一根冰棍"}[view.item]
+		prompt="E  "+{"pan":"出锅装盘" if view.flipped else "翻面","tv":"摸散热口" if role<0 else "按机身开关","panel":"按机身电源 · "+("关电视" if view.tv_on else "开电视"),"ice":"开冰箱拿一根雪糕","game":"拿起手柄","desk":"坐下写作业","remote":"拿遥控器","sofa":"坐到沙发上","armchair":"坐到扶手椅上","change":"从碟里拿五角钱","kiosk":"付五角，买一根冰棍"}[view.item]
 	if role>=0:
 		match view.kids[role].act:
 			"ice": prompt="正在咀嚼"
@@ -752,11 +765,11 @@ func _draw():
 			"tuck": prompt="坐上床沿，躺到枕头上"
 			"nap": prompt="E / WASD 起床"
 			"untuck": prompt="撑起身，双脚落地"
-			"game": prompt="空格 操作手柄  ·  移动放下"
+			"game": prompt="空格 操作手柄  ·  E 放下"
 			"approach": prompt="正在走到位置 · 移动可取消"
 			"sit": prompt="扶桌坐下"
 			"rise": prompt="起身离座"
-			"desk": prompt="E 擦嘴 · WASD 离座" if view.kids[role].cream else "E / WASD 起身离座"
+			"desk": prompt="E 离座  ·  F 用纸巾"
 		var k=view.kids[role]
 		if k.act in ["roam","tv","sofa"]:
 			var options=[]
@@ -766,7 +779,7 @@ func _draw():
 			elif pass_hint==2:options.append(Rules.NAMES[other]+"递来雪糕 · R 接过")
 			elif pass_hint==3:options.append("等"+Rules.NAMES[other]+"接过")
 			if k.hand=="ice":options.append("F 吃一口（剩 %d 口）"%k.bites)
-			if k.hand=="remote":options.append("F 对准电视开关 · G 放下遥控器")
+			if k.hand=="remote":options.append("F 遥控开关   G 放下")
 			if k.posture=="sat":options.append("WASD 起身")
 			prompt="   /   ".join(options)
 	if prompt!="":
@@ -828,7 +841,7 @@ func _draw():
 		txt(32,134,hint,16,MILK)
 	if control_help:
 		card(18,160,422,181)
-		txt(32,318,"V 看到家长吹口哨示警 · 录音机可引开家长" if role>=0 else "风扇能给电视降温 · 别被录音机骗走",15,GOLD)
+		txt(32,318,"Shift 冲刺　V 示警　E 拉门帘或帮同伴解围" if role>=0 else "Shift 冲刺　E 拉门帘或追上拉住孩子",15,GOLD)
 		txt(32,184,"WASD 走动  ·  鼠标环顾  ·  C 蹲低",16,MILK)
 		txt(32,210,"E 交互  ·  "+("F 指认孩子" if role<0 else "空格 手柄  ·  Q 问题"),16,MILK)
 		txt(32,236,"M 声音  ·  Esc 菜单"+("" if role<0 else "  ·  T 悄悄话  ·  1 / 2 喊话"),16,MILK)
@@ -861,7 +874,7 @@ func _draw():
 			button(635,421,36,39,"−","vol_minus");button(676,421,113,39,"静音" if muted else "音量 %d%%"%(volume_step*25),"mute");button(794,421,37,39,"+","vol_plus")
 		else:
 			txt(439,267,Rules.NAMES[locked_target]+"，你刚才在做什么？",25,MILK,true)
-			txt(439,306,"指认消耗 %d 体力，说错再扣 %d。"%[int(Rules.NAME_COST),int(Rules.WRONG_COST)],17,MINT)
+			txt(439,306,"指认后要追上他。猜错会扣体力。",17,MINT)
 			for i in 3: button(433+i*144,342,128,44,["1 电视","2 雪糕","3 玩游戏"][i],"charge_"+["tv","ice","game"][i],"gold")
 			button(438,421,401,37,"再观察一下","back_charge")
 func draw_menu_3d():
@@ -930,14 +943,7 @@ func draw_summer_hud():
 		txt(980,right_y+23,title,17,GOLD,true)
 		txt(980,right_y+49,info,14,MILK)
 		right_y+=75
-	if s[5] or s[6]>0:
-		var sounds=[]
-		if s[5]:sounds.append("风扇在转")
-		if s[6]>0:sounds.append("磁带还剩 %d 秒"%s[6])
-		var caption="  ·  ".join(sounds)
-		var w=font.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+28
-		card(1262-w,right_y,w,36)
-		txt(1276-w,right_y+24,caption,15,MILK)
+	draw_chase_hud()
 	if role>=0:
 		if s[10]>0:
 			var y=289.-(1.25-clampf(reward_until-clock,0.,1.25))*22.
@@ -985,9 +991,9 @@ func draw_summer_menu():
 	if home_guide:
 		txt(55,121,"怎么玩",36,pine,true)
 		var sections=[
-			["当孩子", "看动画片，吃雪糕，或者去卧室玩电脑。", "三个人都攒到 60 快乐就赢。被抓会清零。"],
-			["当家长", "看见谁在偷玩，靠近按 E 抓现行。", "也能按 F 指认。三个孩子各抓过一次就赢。"],
-			["客厅里的小把戏", "电视旁边放磁带能引开电脑家长。", "沙发边开风扇，电视关机后凉得更快。"],
+			["当孩子", "看动画片，吃雪糕，或者去卧室玩电脑。", "每人攒够 60。被抓扣 18，同伴能来解围。"],
+			["当家长", "近身 E 抓现行。事后按 F 选人指认。", "三人各抓一次，或抓够四次且涉及两人。"],
+			["绕路与追逐", "Shift 冲刺，E 放门帘。主卧、小宝房互通。", "甩开视线两秒半，或撑过七秒就脱身。"],
 			["暑假来电", "玄关的电话响了，空手靠近，瞄准按 E。", "一个接，另一个完成约定，两人各加 10。"]]
 		for j in sections.size():
 			var y=173+j*106
@@ -1024,7 +1030,7 @@ func draw_summer_menu():
 	menu_key(54,636,174,36,fullscreen_caption(),"fullscreen")
 	menu_key(242,636,174,36,"打开声音" if muted or volume_step==0 else "静音","vol_plus" if volume_step==0 else "mute")
 	txt(56,704,"空位由电脑补上。Esc 菜单",14,soft)
-	txt(349,704,"v1.2.0",14,soft,true)
+	txt(349,704,"v1.3.0",14,soft,true)
 
 const CREAM_INK=Color("fff2d6")
 
@@ -1054,6 +1060,14 @@ func draw_floor_plan():
 	# The lounge and the hall share an open arch, not a swinging door.
 	for opening in [[Vector2(3.31,5.20),Vector2(8.37,5.20)],[Vector2(2.48,3.60),Vector2(5.62,3.60)],[Vector2(2.46,1.78),Vector2(2.46,5.12)]]:
 		draw_line(origin+opening[0]*scale_px,origin+opening[1]*scale_px,Color("fcf1d5"),3.)
+	for j in Space.PASSAGES.size():
+		var center=origin+Space.PASSAGES[j]*scale_px
+		var side=Vector2.DOWN*Space.CLEAR_WIDTH[j]*scale_px*.5
+		draw_line(center-side,center+side,Color("fcf1d5"),5.)
+		draw_line(center-Vector2(12,0),center+Vector2(12,0),red,2.)
+		for sign_x in [-1,1]:
+			var tip=center+Vector2(12*sign_x,0)
+			for sign_y in [-1,1]:draw_line(tip,tip+Vector2(-4*sign_x,4*sign_y),red,2.)
 	for door in layout.doors:
 		var gap=origin+Spatial.xz(door.anchor)*scale_px
 		var closed=door.open_axis.rotated(Vector3.UP,door.angle)
@@ -1082,5 +1096,22 @@ func draw_floor_plan():
 	draw_colored_polygon(PackedVector2Array([spot+front*14.,spot-front*7.+right*7.,spot-front*4.,spot-front*7.-right*7.]),red)
 	txt(828,475,"红箭头是你",16,red,true)
 	txt(827,502,"箭头指向正前方",14,ink)
-	txt(303,641,"看电视、吃雪糕、玩游戏都能攒快乐。被抓了就得重新攒。" if role>=0 else "家电会响，人也会走动。听听哪间屋里有动静。",16,ink)
+	txt(303,641,"两侧门帘能挡视线。穿过去有声音，按 E 可以拉开或放下。",16,ink)
 
+func draw_chase_hud():
+	var chase=view.chase
+	var who=int(chase[0])
+	if who>=0:
+		var title=Rules.NAMES[who]+"，站住！"
+		if role==who:title="甩开"+view.name
+		elif role<0:title="追上"+Rules.NAMES[who]+"  ·  E 拉住"
+		else:title=Rules.NAMES[who]+"在引开家长"
+		card(482,72,316,63)
+		txt(498,97,title,17,MILK,true)
+		txt(731,97,"%.1f 秒"%(chase[1]*.1),15,GOLD)
+		bar(498,108,284,6,chase[1]/(Spatial.CHASE_TIME*10.),GOLD)
+		if chase[2]>0:bar(498,119,284,5,chase[2]/(Spatial.HIDE_TIME*10.),MINT)
+	if who>=0 or chase[6]>0:
+		var label="Shift  冲刺" if chase[6]==0 else "冲刺  %d 秒"%chase[6]
+		card(1110,613,152,37)
+		txt(1126,638,label,16,GOLD if chase[6]==0 else MILK,true)

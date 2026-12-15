@@ -13,21 +13,19 @@ config_version=5
 config/name="电视怎么是烫的 · 3D 客厅"
 config/description="暑假家庭观察手册 · 不对称派对游戏"
 run/main_scene="res://Summer3D.tscn"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/enable_toggle_fullscreen_shortcut=false
 window/size/mode=2
-window/size/mode.web=0
-window/size/resizable=true
 window/size/window_width_override=1152
 window/size/window_height_override=648
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
-window/stretch/scale_mode="fractional"
+window/size/mode.web=0
 
 [rendering]
 

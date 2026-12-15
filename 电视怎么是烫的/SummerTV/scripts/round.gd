@@ -207,8 +207,11 @@ func finish_rest(done):
 		"bath": say("水声停了，"+parent_name+"擦着头发走出卫生间。","steps")
 		"work": say("门锁转动——"+parent_name+"下班回来了！","steps")
 
+func paid_challenge(_i,_activity):return false
+
 func judge(i,activity,live):
-	var cost=CATCH_COST if live else NAME_COST
+	var confirmed=paid_challenge(i,activity)
+	var cost=0. if confirmed else (CATCH_COST if live else NAME_COST)
 	if not can_act(cost) or i<0 or i>2 or not close_to(i): return false
 	var k=kids[i]
 	if k.shield>0:
@@ -216,7 +219,7 @@ func judge(i,activity,live):
 		return false
 	var now_playing=doing(i,activity)
 	if live and not now_playing: return false
-	var correct=now_playing or (not live and time-float(k.history.get(activity,-100.0))<=20.0)
+	var correct=confirmed or now_playing or (not live and time-float(k.history.get(activity,-100.0))<=20.0)
 	spend(cost)
 	if correct:
 		recover(RIGHT_GAIN)
@@ -298,7 +301,7 @@ func action(role,cmd,arg=""):
 		questioned=true
 		question=4.0
 		say("%s举手：%s，这道题怎么写？"%[NAMES[role],parent_name],"ask")
-	elif cmd=="talk" and arg in ["去摸电视后盖！","我一直在写作业！","看他的嘴角！"]:
+	elif cmd=="talk" and arg in ["去摸电视后盖！","我一直在写作业！","看他的嘴角！","我来打掩护！"]:
 		say(NAMES[role]+"："+arg)
 
 func step(dt):

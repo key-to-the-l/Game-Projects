@@ -185,6 +185,7 @@ func install(room,cast,stage):
 	build_phone()
 	build_stereo()
 	decorate_kids()
+	fit_curtains()
 	var entry=OmniLight3D.new()
 	add_child(entry)
 	entry.position=Vector3(.13,1.98,2.54)
@@ -201,7 +202,7 @@ func install(room,cast,stage):
 	tv_light.light_color=Color("a6e5ff")
 	balcony.position=Vector3(5.7,2.13,11.24)
 	balcony.omni_range=6.2
-	sunlamp.position=Vector3(3.99,1.5,9.61)
+	sunlamp.position=Vector3(6.63,1.52,10.91)
 	sunlamp.light_color=Color("ffaf64")
 	porch.light_color=Color("889edd")
 	living.light_color=Color("ffdfb4")
@@ -253,3 +254,54 @@ func update(state,stamp,dt,preview):
 	living.light_energy=.53-.16*dusk
 	summer.get_node("Daylight").environment.ambient_light_energy=.41-.14*dusk
 	tv_light.light_energy=.81+.086*sin(stamp*3.6)+.054*sin(stamp*8.4)
+
+const MapData=preload("res://three/space.gd")
+var panels=[]
+var heard_at=[-50,-50]
+var fullness=[0.,0.]
+
+func fit_curtains():
+	for j in 2:
+		var mid=MapData.PASSAGES[j]
+		var width=MapData.CLEAR_WIDTH[j]
+		var arch=actors.pivot(self,Vector3(mid.x,0.,mid.y))
+		arch.name="兰花布帘" if j==0 else "格子布帘"
+		block(arch,Vector3(0,2.27,0),Vector3(.039,.035,width),"744531")
+		var halves=[]
+		for direction in [-1.,1.]:
+			var edge=actors.pivot(arch,Vector3(0.,0.,direction*width*.5))
+			var cloth=actors.pivot(edge,Vector3.ZERO)
+			var length=width*.5
+			for k in 6:
+				var z=-direction*length*(k+.5)/6.
+				var col=["307269","528e83"] if j==0 else ["a14133","cc6750"]
+				var fold=block(cloth,Vector3(0.,1.18,z),Vector3(.017,2.16,length/5.65),col[k%2])
+				fold.rotation.y=.19 if k%2 else -.19
+				block(cloth,Vector3(0.,2.27,z),Vector3(.045,.093,.032),"f5d5a1")
+				if k%2==1:
+					block(cloth,Vector3(0.,1.18,z),Vector3(.043,2.15,.009),"e3ca92")
+			for y in [.19,.255,1.87,1.96]:
+				block(cloth,Vector3(0.,y,-direction*length*.5),Vector3(.046,.027,length),"f5d8a5")
+			for k in 3:
+				var pos=Vector3(0.,1.57-k*.47,-direction*length*.54)
+				var diamond=block(cloth,pos,Vector3(.048,.115,.115),"f6dcaa")
+				diamond.rotation.x=PI*.25
+				ball(cloth,pos,Vector3(.062,.063,.063),"c0653d" if j==0 else "475f65")
+			halves.append(edge)
+			cloth.scale.z=.065
+		panels.append(halves)
+
+func curtains(state,stamp,dt,foley,mute):
+	for j in 2:
+		var active=not state.is_empty() and bool(state[3] & (1<<j))
+		var sound_at=-50 if state.is_empty() else state[4+j]
+		var age=stamp-.1*sound_at
+		if sound_at!=heard_at[j]:
+			heard_at[j]=sound_at
+			if age<.35 and not state.is_empty():
+				foley.room_sound("curtain",MapData.v3(MapData.PASSAGES[j],1.24),mute,1.16 if j==0 else .84)
+		fullness[j]=move_toward(fullness[j],1. if active else .0,dt*7.)
+		for side in 2:
+			var leaf=panels[j][side]
+			leaf.get_child(0).scale.z=lerpf(.065,1.,fullness[j])
+			leaf.rotation.y=sin(age*14.)*exp(-maxf(0.,age)*3.7)*(.27 if side else -.27)

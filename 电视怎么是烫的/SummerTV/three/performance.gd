@@ -273,7 +273,7 @@ func perform_actor(i,pos,yaw,act,cream,low,hidden,dt,t,age,evt,ea,pad,local,who=
 		m.body.rotation.x-=operate*(.47 if i==3 else .31)
 		m.body.position.y-=operate*(.12 if i==3 else .034)
 		m.head.rotation.x+=operate*.12
-	var touching=wave(ea,0,.20,.46,.72) if i==3 and evt=="touch" and ea<.72 else 0.
+	var touching=wave(ea,0,.20,.46,.72) if i==3 and evt in ["touch","warm","recoil"] and ea<.72 else 0.
 	if touching>0.:
 		m.body.rotation.x-=touching*.31
 		m.body.position.y-=touching*.12
@@ -442,9 +442,18 @@ func perform_actor(i,pos,yaw,act,cream,low,hidden,dt,t,age,evt,ea,pad,local,who=
 			right=right.lerp(c.right,cw)
 			tool_dir=tool_dir.slerp(c.dir,cw)
 		if c.item!="" and (cw>0. or c.hold): held=c.item
-	if i==3 and evt in ["point","touch"] and ea<.72:
-		var dst=map.tv_heat if evt=="touch" else origin+rot*Vector3(.20,1.32,-.62)
-		var weight=wave(ea,0,.17,.47,.72)
+	if i==3 and evt in ["point","touch","warm","recoil"] and ea<.91:
+		var dst=map.tv_heat if evt!="point" else origin+rot*Vector3(.20,1.32,-.62)
+		var weight=wave(ea,0,.17,.52,.78)
+		if evt=="recoil":
+			var flick=wave(ea,.18,.27,.54,.86)
+			dst=dst.lerp(origin+rot*Vector3(.15,1.15+.07*sin(36.*ea),-.32),flick)
+			weight=wave(ea,0,.16,.62,.90)
+			m.head.rotation.x+=flick*.28
+			m.mouth.scale.y=.018+flick*.049
+		elif evt=="warm":
+			dst+=Vector3.BACK*.042*sin(ea*18.)
+			weight=wave(ea,0,.18,.37,.58)
 		if held=="spatula": left=left.lerp(dst,weight)
 		else: right=right.lerp(dst,weight)
 	if i==3 and evt=="panel" and ea<.46:left=left.lerp(map.tv_panel,wave(ea,0,.13,.24,.45))
@@ -458,11 +467,29 @@ func perform_actor(i,pos,yaw,act,cream,low,hidden,dt,t,age,evt,ea,pad,local,who=
 		var reach=wave(ea,.0,.18,.34,.64)
 		if held!="": left=left.lerp(dst,reach)
 		else: right=right.lerp(dst,reach)
+	if evt in ["curtain0","curtain1"] and ea<.57:
+		var lift=wave(ea,0.,.14,.30,.56)
+		left=left.lerp(origin+rot*Vector3(-.22+.39*ea,.83*rest,-.34),lift)
 	if evt=="whistle" and ea<.69:
 		left=left.lerp(mouth+Vector3.UP*.015,wave(ea,0.,.12,.48,.69))
 		m.mouth.scale.y=.027
 	if evt=="talk" and ea<.75:
 		m.mouth.scale.y=.018+.032*absf(sin(ea*16.))
+	var uneasy=i<3 and k.get("startled",false) and not asleep
+	m.cheeks.visible=uneasy or (i<3 and act=="ice" and age<.72)
+	if uneasy:
+		m.head.rotation.z+=sin(t*6.+i)*.09
+		m.head.rotation.y+=sin(t*4.3)*.18
+		m.mouth.scale.y=.034+.013*absf(sin(t*8.))
+		m.mouth.scale.x=.039
+	else:
+		m.mouth.scale.x=.062
+	if i<3 and cream and not asleep:
+		m.cream.scale.y=1.+.12*sin(4.*t+i)
+		if act=="roam" and k.get("hand","")=="":
+			var fidget=wave(fmod(t+float(i),4.5),.05,.34,.72,1.)
+			left=left.lerp(mouth+rot*Vector3(-.082,-.01,-.017),fidget)
+			m.head.rotation.x-=.095*fidget
 	var elbow_bias=Vector3(.78,-1,.28).lerp(Vector3(.74,.05,1.0),cw)
 	if domestic and act in ["walk","roam","approach","escort"] and cw==0.:elbow_bias=Vector3(.10,-.25,1.)
 	var b=arm_to(i,1,right,rot*elbow_bias,held!="" or act in ["game","putpad"],w>.8 or act=="game")

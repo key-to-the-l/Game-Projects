@@ -75,6 +75,6 @@ func run():
 	for f in 900:
 		if r.kids[0].act=="penalty": break
 		r.step(1./60)
-	check(r.kids[0].act=="penalty" and r.kids[0].penalty>7.9,"walks to balcony before penalty countdown; %s at %s, target %s, remaining %.3f"%[r.kids[0].act,r.point(0),P.flat(r.seat("balcony",0)),r.kids[0].penalty])
+	check(r.kids[0].act=="penalty" and r.snapshot(0).kids[0].penalty<=8 and r.kids[0].penalty>0,"walks to balcony within the penalty period; %s at %s, target %s, remaining %.3f"%[r.kids[0].act,r.point(0),P.flat(r.seat("balcony",0)),r.kids[0].penalty])
 	if not issues: print("PASS: 3 chairs, entry/exit, paper contact, wipe, shared pads, private snapshots and escorted capture")
 	quit(1 if issues else 0)

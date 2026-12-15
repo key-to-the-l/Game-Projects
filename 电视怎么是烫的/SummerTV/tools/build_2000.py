@@ -116,7 +116,7 @@ def wall(n,axis,f,a,b,openings=(),paint='eeeae1'):
         top=2.34 if kind=='door' else 2.35
         piece('Header'+str(j),lo,hi,top,H,paint)
         if sill:piece('Apron'+str(j),lo,hi,0,sill,paint)
-        trim='944e35' if kind in ('door','baldoor') else 'b6b5a1'; thick=.045
+        trim='975335' if kind in ('door','baldoor','arch') else 'b6b5a1'; thick=.045
         for s in [-1,1]:
             low=sill+.0215 if sill else 0.
             prop(n+'Jamb'+str(j)+str(s),xyz(c+s*(w/2-thick/2),(top-.044+low)/2),dims(thick,top-.044-low,T+.043),trim,mat='beech' if kind in ('door','baldoor') else 'timber',block=True,rad=.001)
@@ -215,7 +215,10 @@ mounts=[
  ('ShoeCupboard|Landline',(0,0),(0,-1.42),0),
  ('CassetteShelf|CassetteRadio',(0,0),(1,0),0),
  ('TelevisionDoily',(0,0),(.47,.60),0),
- ('SofaLace[0-2]|SofaCrochet[0-2]|SofaSeatMat|TeaTable|TeaNorth(?:Back)?|TeaSouth(?:Back)?|TVGuide|RemoteRest',(0,0),(0,.60),0),
+ ('SofaLace[0-2]|SofaCrochet[0-2]|SofaSeatMat',(0,0),(0,.60),0),
+ ('TeaTable|TVGuide|RemoteRest',(0,0),(.26,.60),0),
+ ('TeaNorth(?:Back)?',(0,0),(.26,.22),0),
+ ('TeaSouth(?:Back)?',(0,0),(.26,1.36),0),
  ('SummerFan|Fan',(0,0),(0,-2.22),0),
  ('LoungeCurtains',(0,0),(0,2.47),0),('LaundryPole|SpiderPlant',(0,0),(0,2.40),0),
  ('GrannyCurtains|SchoolCurtains|ShowerTray|Shower00',(0,0),(0,-3.90),0),
@@ -267,6 +270,15 @@ for j,(x,z) in enumerate(PAGES):
     node('HomeworkLight'+str(j),'OmniLight3D','position = '+V((x+(-.23 if j==0 else .23),1.91,z))+'\nlight_color = Color(1,0.90,0.74,1)\nlight_energy = 0.57\nomni_range = 2.65')
 from corner_shop import fit_shop
 fit_shop(models,imgs,solid,marker,node)
+# Keep the table, its shelf, the tray and the objects on it on one footprint.
+for name in ('TeaTable','TVGuide'):
+    for parts in models['household'].groups[name].values():
+        for verts,normal,_,_ in parts:
+            verts[:,0]=5.46+(verts[:,0]-5.46)*.82
+            normal[:,0]/=.82
+            normal[:]/=np.maximum(np.linalg.norm(normal,axis=1,keepdims=True),1e-9)
+for parts in night.groups['PalmFan'].values():
+    for verts,_,_,_ in parts:verts[:,0]+=.26
 for k,m in models.items():
     m.save(OUT/(k+'.glb'),imgs,pack_tints=True);inst('Decor_'+k,'summer00/'+k+'.glb',(0,0,0))
 ex='\n'.join(f'[ext_resource type="PackedScene" path="res://three/{path}" id="{rid}"]' for path,rid in ext.items())

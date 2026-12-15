@@ -28,7 +28,7 @@ func run():
 	r.kids[0].pos=P.units(l.sofa_step(1));aim(0,l.sofa_cushion(1)+Vector3.UP*.08);r.action(0,"use","sofa");tick(100)
 	ck(r.slot[0]==1 and r.seat_phase[0]=="sat","sofa seated")
 	var watcher=r.eye(0);var from=Vector2(watcher.x,watcher.z);var end=Vector2(l.tv_center.x,l.tv_center.z)
-	var front=from.lerp(end,.73);var clear=Vector2(6.12,8.19);var side=Vector2(6.01,6.23)
+	var front=from.lerp(end,.79);var clear=Vector2(6.12,8.19);var side=Vector2(6.01,6.23)
 	move(1,front);move(2,side);r.action(1,"use","tv");move(1,clear);aim(0,l.tv_center);tick(130)
 	var partial=r.watch_secs[0];ck(r.power and partial>1. and r.watching(0),"clear screen accrues time")
 	await snap("clear")

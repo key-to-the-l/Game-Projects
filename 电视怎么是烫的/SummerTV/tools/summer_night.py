@@ -28,7 +28,7 @@ def finish_assets():
         ix=(x*.75*ww if wood else (xx+.5)*ww/w).astype(int)%ww
         iy=(z*.75*hh if wood else (zz+.5)*hh/h).astype(int)%hh
         dark=np.ones_like(x)
-        for cx,cz,rx,rz in [(3.86,7.35,.60,1.18),(7.02,7.39,.55,.85),(7.02,8.40,.46,.45),(7.02,6.29,.45,.535),(5.2,7.57,.445,.66),(5.2,5.97,.4,.37),(5.2,9.17,.4,.37),(3.77,9.73,.32,.32)]:
+        for cx,cz,rx,rz in [(3.86,7.35,.60,1.18),(7.02,7.39,.55,.85),(7.02,8.40,.46,.45),(7.02,6.29,.45,.535),(5.46,7.57,.37,.66),(5.46,5.59,.4,.37),(5.46,9.93,.4,.37),(6.78,11.18,.32,.32)]:
             dark-=.26*np.maximum(0.,1.-((x-cx)/rx)**2-((z-cz)/rz)**2)**1.85
         return png(Image.fromarray((tex[iy,ix]*dark[:,:,None]).astype('uint8')))
     images['nightFloor']=floor_print('floor',1024,1344,(x0,z0,x1,z1),True)
@@ -72,9 +72,9 @@ def sofa_cover(m,p,angle):
 def install_collisions(solid):
     solid('TapeShelf',(7.02,.310,6.29),(.36,.62,.74))
     solid('Radio',(7.035,.762,6.33),(.119,.286,.468))
-    solid('LampFoot',(3.77,.045,9.73),(.36,.09,.36))
-    solid('LampStem',(3.77,.67,9.73),(.044,1.27,.044))
-    solid('LampShade',(3.77,1.39,9.73),(.51,.34,.51))
+    solid('LampFoot',(6.78,.045,11.18),(.36,.09,.36))
+    solid('LampStem',(6.78,.67,11.18),(.044,1.27,.044))
+    solid('LampShade',(6.78,1.39,11.18),(.51,.34,.51))
     # Fabric hangs above the floor, and clear of the 1.24 m balcony door.
     solid('SideDrape',(5.12,1.49,11.61),(.77,1.97,.13))
     solid('BambooBlind',(6.03,2.15,11.74),(2.59,.68,.024))

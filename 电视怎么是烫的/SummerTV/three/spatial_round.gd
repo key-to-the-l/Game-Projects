@@ -125,7 +125,7 @@ func spawn_player(i):
 	kids[i].pos=Space.units(Vector2(3.20+i*.50,3.30+i*.28)*M.PLAN)
 	yaw[i+1]=.72
 	if layout.home00:
-		var start_at=layout.marks.ChildStart+([Vector2(-.32,.18),Vector2(.83,-.67),Vector2(1.25,1.85)][i] if humans.count(true)>1 else Vector2.ZERO)
+		var start_at=layout.marks.ChildStart+([Vector2(-.32,.18),Vector2(.83,-.67),Vector2(1.45,1.85)][i] if humans.count(true)>1 else Vector2.ZERO)
 		kids[i].pos=Space.units(start_at)
 		face(i,Vector2(layout.items.tv.x,layout.items.tv.z)-start_at)
 	pitch[i+1]=-.06
@@ -207,6 +207,7 @@ func input_motion(r,dir,a,b,low):
 	if r>=0 and kids[r].act in ["approach","sit","rise","desk","ice","game"]: crouch[r+1]=false
 	wishes[r+1]=dir.limit_length()
 	expires[r+1]=time+.32
+func walk_speed(r):return 3.5 if r<0 else 3.9
 func drive(r,dt):
 	var k=r+1
 	motion[k]=false
@@ -217,7 +218,7 @@ func drive(r,dt):
 		if kids[r].act=="game" and action_age(r)>.42: put_pad(r,"roam"); return
 		if kids[r].act in ["sit","rise","putpad"]: return
 	if (r<0 and question>0) or (r>=0 and (kids[r].penalty>0 or kids[r].act=="explain")): return
-	var d=wishes[k].rotated(-yaw[k])*(2.0 if crouch[k] else (3.5 if r<0 else 3.9))*dt
+	var d=wishes[k].rotated(-yaw[k])*(2.0 if crouch[k] else walk_speed(r))*dt
 	var start_pos=point(r)
 	var dest=layout.slide(start_pos,d,r,crouch[k])
 	if start_pos.distance_to(dest)<.001: return
@@ -307,9 +308,11 @@ func use_item(i,id):
 	var k=kids[i]
 	if k.act in ["sit","rise","approach","putpad"]: return
 	if k.act==id:
-		if id=="desk" and k.cream>0:
+		if id=="desk":
 			gesture(i,"wipe")
-			super.action(i,"wash")
+			k.cream=0
+			k.history.erase("ice")
+			tips[i+1]=""
 		return
 	if k.act=="desk": leave_chair(i,"roam"); return
 	if k.act=="game": put_pad(i,"roam"); return
@@ -342,8 +345,8 @@ func action(r,cmd,arg=""):
 		elif cmd=="rest" and arg in REST and near_rest(arg): super.action(r,cmd,arg)
 		elif cmd=="pan" and usable(r,"pan"): super.action(r,cmd)
 		elif cmd=="touch" and usable(r,"tv") and not plating():
-			gesture(-1,"touch")
-			tips[0]="电视后盖："+("烫手！刚才有人看过。" if heat>11 else ("还有一点温。" if heat>0 else "凉的。"))
+			gesture(-1,"recoil" if heat>11. else ("warm" if heat>0. else "touch"))
+			tips[0]=""
 		elif cmd=="live" and arg==str(aim_kid()) and aim_kid()>=0: super.action(r,cmd,arg)
 		elif cmd=="name" and arg.get_slice(":",0).is_valid_int():
 			var i=int(arg.get_slice(":",0))
@@ -354,7 +357,7 @@ func action(r,cmd,arg=""):
 	elif cmd in ["talk","pulse"]:
 		super.action(r,cmd,arg)
 		if cmd=="pulse" and kids[r].act=="game": gesture(r,"press")
-		if cmd=="talk" and arg in ["我一直在写作业！","看他的嘴角！"]: gesture(r,"talk")
+		if cmd=="talk" and arg in ["我一直在写作业！","我来打掩护！"]: gesture(r,"talk")
 	if r<0 and cmd=="pan": turned(was_flip,old_phase)
 func turned(was_flip,old_phase):
 	if old_phase=="cook" and phase=="inspect":

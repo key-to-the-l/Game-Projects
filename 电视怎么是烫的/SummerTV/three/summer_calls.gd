@@ -176,8 +176,8 @@ func follow_sound(id,dt):
 # child. Do not infer the operator from the sound or from past scores.
 func inspect_sound():
 	var places=[]
-	if power: places.append(Vector2(5.94,7.05))
-	if not players_at("game").is_empty(): places.append(Vector2(9.75,9.62))
+	if power: places.append(Vector2(6.19,7.06))
+	if not players_at("game").is_empty(): places.append(Vector2(9.59,9.86))
 	if places.is_empty():return
 	patrol_at=places[rng.randi_range(0,places.size()-1)]
 	inspection_end=time+7.1

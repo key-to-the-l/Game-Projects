@@ -106,7 +106,7 @@ func update_actor(i,act,t,evt,et,pos,mouth,mute,_speed):
 			sound_at(i,e[1],mouth if e[1] in ["bite","chew"] else pos+Vector3.UP*.60,mute)
 	var sig=str(evt)
 	var last=m.ea if sig==m.evt else maxf(-.01,et-.09)
-	for e in {"fan":[[.18,"button"]],"phone":[[.18,"take"]],"whistle":[[.05,"whistle"]],"tape":[[.18,"tape_key"]],"press":[[.05,"button"]],"clicker":[[.05,"button"]],"panel":[[.10,"button"]],"wipe":[[.20,"paper"]],"touch":[[.20,"take"]]}.get(evt[0],[]):
+	for e in {"fan":[[.18,"button"]],"phone":[[.18,"take"]],"whistle":[[.05,"whistle"]],"tape":[[.18,"tape_key"]],"press":[[.05,"button"]],"clicker":[[.05,"button"]],"panel":[[.10,"button"]],"wipe":[[.20,"paper"]],"touch":[[.20,"take"]],"warm":[[.18,"take"],[.32,"scrape1"]],"recoil":[[.17,"take"],[.29,"paper"]]}.get(evt[0],[]):
 		if last<float(e[0]) and et>=float(e[0]): sound_at(i,e[1],pos+Vector3.UP*.8,mute)
 	# Footfalls follow distance walked. An adult takes longer, heavier steps than a child.
 	if m.last!=Vector3.ZERO:

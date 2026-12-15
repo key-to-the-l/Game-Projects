@@ -21,9 +21,9 @@ def enclose(wall,solid,surface_box,marker):
     wall('CookEast','z',COOK_E,N+.07,1.70,[(-2.0,2.30,'window')]);wall('CookSouth','x',1.70,W+.07,COOK_E,[(1.71,1.24,'door')])
     for i,x in enumerate([5.70,BATH_R,SISTER_R]):wall('NorthSplit'+str(i),'z',x,N+.07,HALL_N)
     wall('RoomDoors','x',HALL_N,5.70,E-.07,[(6.44,1.24,'door'),(10.44,1.24,'door'),(11.98,1.24,'door')])
-    wall('ParentNorth','x',HALL_S,W+.07,3.24,[(2.50,1.24,'door')]);wall('LoungeWest','z',3.24,HALL_S,S)
+    wall('ParentNorth','x',HALL_S,W+.07,3.24,[(2.50,1.24,'door')]);wall('LoungeWest','z',3.24,HALL_S,S,[(9.49,1.62,'arch')])
     wall('ParentSouth','x',PARENTS_S,W,3.24,[(1.47,1.72,'window')])
-    wall('LoungeEast','z',8.44,SOUTH_N,S);wall('SouthBedDoor','x',SOUTH_N,8.44,SOUTH_E,[(9.23,1.24,'door')])
+    wall('LoungeEast','z',8.44,SOUTH_N,S,[(9.47,1.30,'arch')]);wall('SouthBedDoor','x',SOUTH_N,8.44,SOUTH_E,[(9.23,1.24,'door')])
     wall('SouthBedEast','z',SOUTH_E,SOUTH_N,S);wall('SouthBedWindow','x',S,8.44,SOUTH_E,[(10.46,1.72,'window')])
     wall('EastEndWindow','x',END_Z,SOUTH_E,E,[(13.82,1.50,'window')])
     wall('BalconyDoors','x',BAL,3.31,8.37,[(4.02,1.24,'baldoor'),(5.94,2.42,'view')])
@@ -33,4 +33,4 @@ def enclose(wall,solid,surface_box,marker):
     void('OutsideNorth',W-3.85,N,W-.07,1.55);void('OutsideSouth',W-3.85,6.65,W-.07,S)
     for n,p,d in [('LandingWest',(W-3.85,1.4,4.10),(.12,2.8,5.22)),('LandingN',(W-1.93,1.4,1.55),(3.72,2.8,.12)),('LandingS',(W-1.93,1.4,6.65),(3.72,2.8,.12))]:
         surface_box(n,p,d,'c9bba2',True)
-    for n,x,z in [('Plan2000',0,0),('BoundsMin',W-3.85,N+.07),('BoundsMax',E-.07,S-.07),('FrontDoorpost0',W,3.48),('FrontDoorpost1',W,4.72),('InsideEntry',W+.65,4.10),('OutsideEntry',W-.65,4.10),('KitchenPatrol',.96,-.50),('StudyPatrol',12.66,1.36),('LoungePatrol',6.05,5.88),('TVSeat',6.18,7.38),('Penalty',5.65,13.41),('ChildStart',4.70,5.45),('Attract',4.61,4.87)]:marker(n,x,z)
+    for n,x,z in [('Plan2000',0,0),('BoundsMin',W-3.85,N+.07),('BoundsMax',E-.07,S-.07),('FrontDoorpost0',W,3.48),('FrontDoorpost1',W,4.72),('InsideEntry',W+.65,4.10),('OutsideEntry',W-.65,4.10),('KitchenPatrol',.96,-.50),('StudyPatrol',12.66,1.36),('LoungePatrol',6.23,5.96),('TVSeat',6.18,7.38),('Penalty',5.65,13.41),('ChildStart',4.70,5.45),('Attract',4.61,4.87)]:marker(n,x,z)

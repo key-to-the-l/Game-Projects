@@ -2,8 +2,8 @@ extends RefCounted
 # Local game discovery: a client asks once on its LAN; the host replies directly
 # to that client's ephemeral port. No accounts, public service or IP range scan.
 const PORT=24782
-const REQUEST="SUMMERTV/2 rooms?"
-const PREFIX="SUMMERTV/2 room "
+const REQUEST="SUMMERTV/3 rooms?"
+const PREFIX="SUMMERTV/3 room "
 var server:PacketPeerUDP
 var client:PacketPeerUDP
 var addresses={}

@@ -2892,389 +2892,433 @@ material = SubResource("StandardMaterial3D634")
 size = Vector3(3.06000, 2.80000, 0.14000)
 
 [sub_resource type="BoxMesh" id="BoxMesh715"]
-size = Vector3(0.14000, 2.80000, 9.70000)
+size = Vector3(0.14000, 2.80000, 3.48000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D716"]
-size = Vector3(0.14000, 2.80000, 9.70000)
+size = Vector3(0.14000, 2.80000, 3.48000)
 
 [sub_resource type="BoxMesh" id="BoxMesh717"]
-size = Vector3(1.93000, 2.80000, 0.14000)
+size = Vector3(0.14000, 0.45000, 1.62000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D718"]
-size = Vector3(1.93000, 2.80000, 0.14000)
+size = Vector3(0.14000, 0.45000, 1.62000)
 
-[sub_resource type="BoxMesh" id="BoxMesh719"]
-size = Vector3(1.72000, 0.45000, 0.14000)
-material = SubResource("StandardMaterial3D634")
+[sub_resource type="BoxShape3D" id="BoxShape3D719"]
+size = Vector3(0.18300, 2.30600, 0.04500)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D720"]
-size = Vector3(1.72000, 0.45000, 0.14000)
+size = Vector3(0.18300, 0.04400, 1.62000)
 
 [sub_resource type="BoxMesh" id="BoxMesh721"]
-size = Vector3(1.72000, 1.02000, 0.14000)
+size = Vector3(0.14000, 2.80000, 4.60000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D722"]
-size = Vector3(1.72000, 1.02000, 0.14000)
+size = Vector3(0.14000, 2.80000, 4.60000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D723"]
-size = Vector3(1.72000, 0.04400, 0.18300)
+[sub_resource type="BoxMesh" id="BoxMesh723"]
+size = Vector3(1.93000, 2.80000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D724"]
-size = Vector3(1.72000, 1.33000, 0.02500)
+size = Vector3(1.93000, 2.80000, 0.14000)
 
 [sub_resource type="BoxMesh" id="BoxMesh725"]
-size = Vector3(0.98000, 2.80000, 0.14000)
+size = Vector3(1.72000, 0.45000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D726"]
-size = Vector3(0.98000, 2.80000, 0.14000)
+size = Vector3(1.72000, 0.45000, 0.14000)
 
 [sub_resource type="BoxMesh" id="BoxMesh727"]
-size = Vector3(0.14000, 2.80000, 9.40000)
+size = Vector3(1.72000, 1.02000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D728"]
-size = Vector3(0.14000, 2.80000, 9.40000)
+size = Vector3(1.72000, 1.02000, 0.14000)
 
-[sub_resource type="BoxMesh" id="BoxMesh729"]
-size = Vector3(0.24000, 2.80000, 0.14000)
-material = SubResource("StandardMaterial3D634")
+[sub_resource type="BoxShape3D" id="BoxShape3D729"]
+size = Vector3(1.72000, 0.04400, 0.18300)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D730"]
-size = Vector3(0.24000, 2.80000, 0.14000)
+size = Vector3(1.72000, 1.33000, 0.02500)
 
 [sub_resource type="BoxMesh" id="BoxMesh731"]
-size = Vector3(2.70000, 2.80000, 0.14000)
+size = Vector3(0.98000, 2.80000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D732"]
-size = Vector3(2.70000, 2.80000, 0.14000)
+size = Vector3(0.98000, 2.80000, 0.14000)
 
 [sub_resource type="BoxMesh" id="BoxMesh733"]
-size = Vector3(1.23000, 2.80000, 0.14000)
+size = Vector3(0.14000, 2.80000, 3.32000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D734"]
-size = Vector3(1.23000, 2.80000, 0.14000)
+size = Vector3(0.14000, 2.80000, 3.32000)
 
 [sub_resource type="BoxMesh" id="BoxMesh735"]
-size = Vector3(0.66000, 2.80000, 0.14000)
+size = Vector3(0.14000, 0.45000, 1.30000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D736"]
-size = Vector3(0.66000, 2.80000, 0.14000)
+size = Vector3(0.14000, 0.45000, 1.30000)
 
-[sub_resource type="BoxMesh" id="BoxMesh737"]
-size = Vector3(1.50000, 0.45000, 0.14000)
+[sub_resource type="BoxShape3D" id="BoxShape3D737"]
+size = Vector3(0.18300, 0.04400, 1.30000)
+
+[sub_resource type="BoxMesh" id="BoxMesh738"]
+size = Vector3(0.14000, 2.80000, 4.78000)
 material = SubResource("StandardMaterial3D634")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D738"]
-size = Vector3(1.50000, 0.45000, 0.14000)
+[sub_resource type="BoxShape3D" id="BoxShape3D739"]
+size = Vector3(0.14000, 2.80000, 4.78000)
 
-[sub_resource type="BoxMesh" id="BoxMesh739"]
-size = Vector3(1.50000, 1.02000, 0.14000)
+[sub_resource type="BoxMesh" id="BoxMesh740"]
+size = Vector3(0.24000, 2.80000, 0.14000)
 material = SubResource("StandardMaterial3D634")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D740"]
-size = Vector3(1.50000, 1.02000, 0.14000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D741"]
-size = Vector3(1.50000, 0.04400, 0.18300)
+size = Vector3(0.24000, 2.80000, 0.14000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D742"]
-size = Vector3(1.50000, 1.33000, 0.02500)
-
-[sub_resource type="BoxMesh" id="BoxMesh743"]
-size = Vector3(0.70000, 2.80000, 0.14000)
+[sub_resource type="BoxMesh" id="BoxMesh742"]
+size = Vector3(2.70000, 2.80000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D744"]
-size = Vector3(0.70000, 2.80000, 0.14000)
+[sub_resource type="BoxShape3D" id="BoxShape3D743"]
+size = Vector3(2.70000, 2.80000, 0.14000)
 
-[sub_resource type="BoxMesh" id="BoxMesh745"]
-size = Vector3(0.09000, 2.80000, 0.14000)
+[sub_resource type="BoxMesh" id="BoxMesh744"]
+size = Vector3(0.14000, 2.80000, 9.40000)
 material = SubResource("StandardMaterial3D634")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D746"]
-size = Vector3(0.09000, 2.80000, 0.14000)
+[sub_resource type="BoxShape3D" id="BoxShape3D745"]
+size = Vector3(0.14000, 2.80000, 9.40000)
 
-[sub_resource type="BoxMesh" id="BoxMesh747"]
-size = Vector3(1.24000, 0.45000, 0.14000)
+[sub_resource type="BoxMesh" id="BoxMesh746"]
+size = Vector3(1.23000, 2.80000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D748"]
-size = Vector3(1.24000, 0.45000, 0.14000)
+[sub_resource type="BoxShape3D" id="BoxShape3D747"]
+size = Vector3(1.23000, 2.80000, 0.14000)
+
+[sub_resource type="BoxMesh" id="BoxMesh748"]
+size = Vector3(0.66000, 2.80000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D749"]
-size = Vector3(0.04500, 2.30600, 0.18300)
+size = Vector3(0.66000, 2.80000, 0.14000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D750"]
-size = Vector3(0.03800, 2.28000, 1.12500)
-
-[sub_resource type="BoxMesh" id="BoxMesh751"]
-size = Vector3(2.42000, 0.45000, 0.14000)
+[sub_resource type="BoxMesh" id="BoxMesh750"]
+size = Vector3(1.50000, 0.45000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D752"]
-size = Vector3(2.42000, 0.45000, 0.14000)
+[sub_resource type="BoxShape3D" id="BoxShape3D751"]
+size = Vector3(1.50000, 0.45000, 0.14000)
 
-[sub_resource type="BoxMesh" id="BoxMesh753"]
-size = Vector3(2.42000, 0.44000, 0.14000)
+[sub_resource type="BoxMesh" id="BoxMesh752"]
+size = Vector3(1.50000, 1.02000, 0.14000)
 material = SubResource("StandardMaterial3D634")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D753"]
+size = Vector3(1.50000, 1.02000, 0.14000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D754"]
-size = Vector3(2.42000, 0.44000, 0.14000)
+size = Vector3(1.50000, 0.04400, 0.18300)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D755"]
-size = Vector3(0.04500, 1.84450, 0.18300)
+size = Vector3(1.50000, 1.33000, 0.02500)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D756"]
-size = Vector3(2.42000, 0.04400, 0.18300)
+[sub_resource type="BoxMesh" id="BoxMesh756"]
+size = Vector3(0.70000, 2.80000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D757"]
-size = Vector3(2.42000, 1.91000, 0.02500)
+size = Vector3(0.70000, 2.80000, 0.14000)
 
 [sub_resource type="BoxMesh" id="BoxMesh758"]
-size = Vector3(1.22000, 2.80000, 0.14000)
+size = Vector3(0.09000, 2.80000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D759"]
-size = Vector3(1.22000, 2.80000, 0.14000)
+size = Vector3(0.09000, 2.80000, 0.14000)
 
 [sub_resource type="BoxMesh" id="BoxMesh760"]
-size = Vector3(0.22000, 2.80000, 0.14000)
+size = Vector3(1.24000, 0.45000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D761"]
-size = Vector3(0.22000, 2.80000, 0.14000)
+size = Vector3(1.24000, 0.45000, 0.14000)
 
-[sub_resource type="BoxMesh" id="BoxMesh762"]
-size = Vector3(4.90000, 0.45000, 0.14000)
-material = SubResource("StandardMaterial3D634")
+[sub_resource type="BoxShape3D" id="BoxShape3D762"]
+size = Vector3(0.04500, 2.30600, 0.18300)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D763"]
-size = Vector3(4.90000, 0.45000, 0.14000)
+size = Vector3(0.03800, 2.28000, 1.12500)
 
 [sub_resource type="BoxMesh" id="BoxMesh764"]
-size = Vector3(4.90000, 0.44000, 0.14000)
+size = Vector3(2.42000, 0.45000, 0.14000)
 material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D765"]
-size = Vector3(4.90000, 0.44000, 0.14000)
+size = Vector3(2.42000, 0.45000, 0.14000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D766"]
-size = Vector3(4.90000, 0.04400, 0.18300)
+[sub_resource type="BoxMesh" id="BoxMesh766"]
+size = Vector3(2.42000, 0.44000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D767"]
-size = Vector3(4.90000, 1.91000, 0.02500)
+size = Vector3(2.42000, 0.44000, 0.14000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D768"]
-size = Vector3(0.57000, 0.46000, 1.05000)
+size = Vector3(0.04500, 1.84450, 0.18300)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D769"]
-size = Vector3(0.35000, 0.96000, 0.38000)
+size = Vector3(2.42000, 0.04400, 0.18300)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D770"]
-size = Vector3(1.45000, 0.87000, 0.55000)
+size = Vector3(2.42000, 1.91000, 0.02500)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D771"]
-size = Vector3(0.54000, 0.79000, 0.78000)
+[sub_resource type="BoxMesh" id="BoxMesh771"]
+size = Vector3(1.22000, 2.80000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D772"]
-size = Vector3(0.67400, 0.85500, 1.83100)
+size = Vector3(1.22000, 2.80000, 0.14000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D773"]
-size = Vector3(0.72000, 0.04500, 1.84300)
+[sub_resource type="BoxMesh" id="BoxMesh773"]
+size = Vector3(0.22000, 2.80000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D774"]
-size = Vector3(0.67400, 0.85500, 1.45800)
+size = Vector3(0.22000, 2.80000, 0.14000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D775"]
-size = Vector3(0.72000, 0.04500, 1.47000)
+[sub_resource type="BoxMesh" id="BoxMesh775"]
+size = Vector3(4.90000, 0.45000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D776"]
-size = Vector3(0.77800, 0.83400, 0.54200)
+size = Vector3(4.90000, 0.45000, 0.14000)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D777"]
-size = Vector3(0.79000, 0.04500, 0.58800)
+[sub_resource type="BoxMesh" id="BoxMesh777"]
+size = Vector3(4.90000, 0.44000, 0.14000)
+material = SubResource("StandardMaterial3D634")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D778"]
-size = Vector3(1.15800, 0.83400, 0.54200)
+size = Vector3(4.90000, 0.44000, 0.14000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D779"]
-size = Vector3(1.17000, 0.04500, 0.58800)
+size = Vector3(4.90000, 0.04400, 0.18300)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D780"]
-size = Vector3(1.45000, 0.34000, 1.95000)
+size = Vector3(4.90000, 1.91000, 0.02500)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D781"]
-size = Vector3(1.46400, 0.94000, 0.07200)
+size = Vector3(0.46740, 0.46000, 1.05000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D782"]
-size = Vector3(1.39000, 1.19000, 0.50000)
+size = Vector3(0.35000, 0.96000, 0.38000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D783"]
-size = Vector3(1.40000, 0.34000, 1.94000)
+size = Vector3(1.45000, 0.87000, 0.55000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D784"]
-size = Vector3(1.41400, 0.94000, 0.07200)
+size = Vector3(0.54000, 0.79000, 0.78000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D785"]
-size = Vector3(1.43000, 1.74000, 0.49000)
+size = Vector3(0.67400, 0.85500, 1.83100)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D786"]
-size = Vector3(1.37000, 0.34000, 1.98000)
+size = Vector3(0.72000, 0.04500, 1.84300)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D787"]
-size = Vector3(1.38400, 0.94000, 0.07200)
+size = Vector3(0.67400, 0.85500, 1.45800)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D788"]
-size = Vector3(1.12000, 1.76000, 0.59000)
+size = Vector3(0.72000, 0.04500, 1.47000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D789"]
-size = Vector3(2.40000, 1.93000, 0.57000)
+size = Vector3(0.77800, 0.83400, 0.54200)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D790"]
-size = Vector3(0.41000, 0.52000, 0.40000)
+size = Vector3(0.79000, 0.04500, 0.58800)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D791"]
-size = Vector3(0.42000, 0.43800, 0.40000)
+size = Vector3(1.15800, 0.83400, 0.54200)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D792"]
-size = Vector3(0.42000, 0.39000, 0.05400)
+size = Vector3(1.17000, 0.04500, 0.58800)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D793"]
-size = Vector3(0.56000, 0.43800, 0.47000)
+size = Vector3(1.45000, 0.34000, 1.95000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D794"]
-size = Vector3(0.56000, 0.39000, 0.05400)
+size = Vector3(1.46400, 0.94000, 0.07200)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D795"]
-size = Vector3(0.30000, 0.20000, 0.30000)
+size = Vector3(1.39000, 1.19000, 0.50000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D796"]
-size = Vector3(0.80000, 0.72000, 0.46000)
+size = Vector3(1.40000, 0.34000, 1.94000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D797"]
+size = Vector3(1.41400, 0.94000, 0.07200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D798"]
+size = Vector3(1.43000, 1.74000, 0.49000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D799"]
+size = Vector3(1.37000, 0.34000, 1.98000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D800"]
+size = Vector3(1.38400, 0.94000, 0.07200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D801"]
+size = Vector3(1.12000, 1.76000, 0.59000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D802"]
+size = Vector3(2.40000, 1.93000, 0.57000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D803"]
+size = Vector3(0.41000, 0.52000, 0.40000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D804"]
+size = Vector3(0.42000, 0.43800, 0.40000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D805"]
+size = Vector3(0.42000, 0.39000, 0.05400)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D806"]
+size = Vector3(0.56000, 0.43800, 0.47000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D807"]
+size = Vector3(0.56000, 0.39000, 0.05400)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D808"]
+size = Vector3(0.30000, 0.20000, 0.30000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D809"]
+size = Vector3(0.80000, 0.72000, 0.46000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D810"]
 size = Vector3(0.42000, 0.49000, 0.42000)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D798"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D811"]
 albedo_color = Color(0.80000, 0.83529, 0.78824, 1)
 roughness = 0.88
 
-[sub_resource type="BoxMesh" id="BoxMesh799"]
+[sub_resource type="BoxMesh" id="BoxMesh812"]
 size = Vector3(0.80000, 0.06200, 0.93000)
-material = SubResource("StandardMaterial3D798")
-
-[sub_resource type="BoxShape3D" id="BoxShape3D800"]
-size = Vector3(0.80000, 0.06200, 0.93000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D801"]
-size = Vector3(0.31000, 1.66000, 0.02000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D802"]
-size = Vector3(0.25000, 0.03300, 0.93000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D803"]
-size = Vector3(0.25000, 0.22000, 0.25000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D804"]
-size = Vector3(0.51000, 0.52000, 0.50000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D805"]
-size = Vector3(0.40000, 0.70000, 0.56000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D806"]
-size = Vector3(1.05000, 0.73000, 0.37000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D807"]
-size = Vector3(0.49000, 0.48000, 0.50000)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D808"]
-size = Vector3(0.27000, 0.60000, 0.04500)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D809"]
-size = Vector3(0.14000, 0.30000, 0.04500)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D810"]
-size = Vector3(0.41000, 0.52000, 0.04500)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D811"]
-size = Vector3(0.29000, 0.63000, 0.04500)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D812"]
-size = Vector3(0.78000, 0.79000, 0.54000)
+material = SubResource("StandardMaterial3D811")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D813"]
-size = Vector3(1.95000, 0.34000, 1.45000)
+size = Vector3(0.80000, 0.06200, 0.93000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D814"]
-size = Vector3(0.07200, 0.94000, 1.46400)
+size = Vector3(0.31000, 1.66000, 0.02000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D815"]
-size = Vector3(1.94000, 0.34000, 1.40000)
+size = Vector3(0.25000, 0.03300, 0.93000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D816"]
-size = Vector3(0.07200, 0.94000, 1.41400)
+size = Vector3(0.25000, 0.22000, 0.25000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D817"]
-size = Vector3(1.98000, 0.34000, 1.37000)
+size = Vector3(0.51000, 0.52000, 0.50000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D818"]
-size = Vector3(0.07200, 0.94000, 1.38400)
+size = Vector3(0.40000, 0.70000, 0.56000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D819"]
-size = Vector3(0.40000, 0.52000, 0.41000)
+size = Vector3(1.05000, 0.73000, 0.37000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D820"]
-size = Vector3(0.63500, 0.63200, 0.65000)
+size = Vector3(0.49000, 0.48000, 0.50000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D821"]
-size = Vector3(0.41100, 1.21200, 0.34000)
+size = Vector3(0.27000, 0.60000, 0.04500)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D822"]
-size = Vector3(0.36000, 0.62000, 0.74000)
+size = Vector3(0.14000, 0.30000, 0.04500)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D823"]
-size = Vector3(0.11900, 0.28600, 0.46800)
+size = Vector3(0.41000, 0.52000, 0.04500)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D824"]
-size = Vector3(0.36000, 0.09000, 0.36000)
+size = Vector3(0.29000, 0.63000, 0.04500)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D825"]
-size = Vector3(0.04400, 1.27000, 0.04400)
+size = Vector3(0.78000, 0.79000, 0.54000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D826"]
-size = Vector3(0.51000, 0.34000, 0.51000)
+size = Vector3(1.95000, 0.34000, 1.45000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D827"]
-size = Vector3(0.77000, 1.97000, 0.13000)
+size = Vector3(0.07200, 0.94000, 1.46400)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D828"]
-size = Vector3(2.59000, 0.68000, 0.02400)
+size = Vector3(1.94000, 0.34000, 1.40000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D829"]
-size = Vector3(1.57000, 0.04600, 0.79000)
+size = Vector3(0.07200, 0.94000, 1.41400)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D830"]
-size = Vector3(0.05400, 0.65400, 0.70000)
+size = Vector3(1.98000, 0.34000, 1.37000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D831"]
-size = Vector3(0.19800, 0.44000, 0.40000)
+size = Vector3(0.07200, 0.94000, 1.38400)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D832"]
-size = Vector3(0.79000, 0.04600, 1.57000)
+size = Vector3(0.40000, 0.52000, 0.41000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D833"]
-size = Vector3(0.70000, 0.65400, 0.05400)
+size = Vector3(0.63500, 0.63200, 0.65000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D834"]
-size = Vector3(0.40000, 0.44000, 0.19800)
+size = Vector3(0.41100, 1.21200, 0.34000)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D835"]
+size = Vector3(0.36000, 0.62000, 0.74000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D836"]
+size = Vector3(0.11900, 0.28600, 0.46800)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D837"]
+size = Vector3(0.36000, 0.09000, 0.36000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D838"]
+size = Vector3(0.04400, 1.27000, 0.04400)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D839"]
+size = Vector3(0.51000, 0.34000, 0.51000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D840"]
+size = Vector3(0.77000, 1.97000, 0.13000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D841"]
+size = Vector3(2.59000, 0.68000, 0.02400)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D842"]
+size = Vector3(1.57000, 0.04600, 0.79000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D843"]
+size = Vector3(0.05400, 0.65400, 0.70000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D844"]
+size = Vector3(0.19800, 0.44000, 0.40000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D845"]
+size = Vector3(0.79000, 0.04600, 1.57000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D846"]
+size = Vector3(0.70000, 0.65400, 0.05400)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D847"]
+size = Vector3(0.40000, 0.44000, 0.19800)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D848"]
 size = Vector3(0.76000, 0.85000, 3.07000)
 
 [node name="Home2000" type="Node3D"]
@@ -5262,7 +5306,7 @@ position = Vector3(0.96000, 0.00000, -0.50000)
 position = Vector3(12.66000, 0.00000, 1.36000)
 
 [node name="LoungePatrol" type="Marker3D" parent="."]
-position = Vector3(6.05000, 0.00000, 5.88000)
+position = Vector3(6.23000, 0.00000, 5.96000)
 
 [node name="TVSeat" type="Marker3D" parent="."]
 position = Vector3(6.18000, 0.00000, 7.38000)
@@ -6044,21 +6088,63 @@ position = Vector3(3.21500, 1.40000, 5.20000)
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentNorthEnd"]
 shape = SubResource("BoxShape3D706")
 
-[node name="LoungeWestEnd" type="MeshInstance3D" parent="."]
-position = Vector3(3.24000, 1.40000, 10.05000)
+[node name="LoungeWest0" type="MeshInstance3D" parent="."]
+position = Vector3(3.24000, 1.40000, 6.94000)
 mesh = SubResource("BoxMesh715")
 layers = 0
 cast_shadow = 0
 
+[node name="Solid_LoungeWest0" type="StaticBody3D" parent="."]
+position = Vector3(3.24000, 1.40000, 6.94000)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeWest0"]
+shape = SubResource("BoxShape3D716")
+
+[node name="LoungeWestHeader0" type="MeshInstance3D" parent="."]
+position = Vector3(3.24000, 2.57500, 9.49000)
+mesh = SubResource("BoxMesh717")
+layers = 0
+cast_shadow = 0
+
+[node name="Solid_LoungeWestHeader0" type="StaticBody3D" parent="."]
+position = Vector3(3.24000, 2.57500, 9.49000)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeWestHeader0"]
+shape = SubResource("BoxShape3D718")
+
+[node name="Solid_LoungeWestJamb0-1" type="StaticBody3D" parent="."]
+position = Vector3(3.24000, 1.15300, 8.70250)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeWestJamb0-1"]
+shape = SubResource("BoxShape3D719")
+
+[node name="Solid_LoungeWestJamb01" type="StaticBody3D" parent="."]
+position = Vector3(3.24000, 1.15300, 10.27750)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeWestJamb01"]
+shape = SubResource("BoxShape3D719")
+
+[node name="Solid_LoungeWestCasing0" type="StaticBody3D" parent="."]
+position = Vector3(3.24000, 2.32800, 9.49000)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeWestCasing0"]
+shape = SubResource("BoxShape3D720")
+
+[node name="LoungeWestEnd" type="MeshInstance3D" parent="."]
+position = Vector3(3.24000, 1.40000, 12.60000)
+mesh = SubResource("BoxMesh721")
+layers = 0
+cast_shadow = 0
+
 [node name="Solid_LoungeWestEnd" type="StaticBody3D" parent="."]
-position = Vector3(3.24000, 1.40000, 10.05000)
+position = Vector3(3.24000, 1.40000, 12.60000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_LoungeWestEnd"]
-shape = SubResource("BoxShape3D716")
+shape = SubResource("BoxShape3D722")
 
 [node name="ParentSouth0" type="MeshInstance3D" parent="."]
 position = Vector3(-0.35500, 1.40000, 11.05000)
-mesh = SubResource("BoxMesh717")
+mesh = SubResource("BoxMesh723")
 layers = 0
 cast_shadow = 0
 
@@ -6066,11 +6152,11 @@ cast_shadow = 0
 position = Vector3(-0.35500, 1.40000, 11.05000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentSouth0"]
-shape = SubResource("BoxShape3D718")
+shape = SubResource("BoxShape3D724")
 
 [node name="ParentSouthHeader0" type="MeshInstance3D" parent="."]
 position = Vector3(1.47000, 2.57500, 11.05000)
-mesh = SubResource("BoxMesh719")
+mesh = SubResource("BoxMesh725")
 layers = 0
 cast_shadow = 0
 
@@ -6078,11 +6164,11 @@ cast_shadow = 0
 position = Vector3(1.47000, 2.57500, 11.05000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentSouthHeader0"]
-shape = SubResource("BoxShape3D720")
+shape = SubResource("BoxShape3D726")
 
 [node name="ParentSouthApron0" type="MeshInstance3D" parent="."]
 position = Vector3(1.47000, 0.51000, 11.05000)
-mesh = SubResource("BoxMesh721")
+mesh = SubResource("BoxMesh727")
 layers = 0
 cast_shadow = 0
 
@@ -6090,7 +6176,7 @@ cast_shadow = 0
 position = Vector3(1.47000, 0.51000, 11.05000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentSouthApron0"]
-shape = SubResource("BoxShape3D722")
+shape = SubResource("BoxShape3D728")
 
 [node name="Solid_ParentSouthJamb0-1" type="StaticBody3D" parent="."]
 position = Vector3(0.63250, 1.67375, 11.05000)
@@ -6108,17 +6194,17 @@ shape = SubResource("BoxShape3D641")
 position = Vector3(1.47000, 2.32800, 11.05000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentSouthCasing0"]
-shape = SubResource("BoxShape3D723")
+shape = SubResource("BoxShape3D729")
 
 [node name="Solid_ParentSouthGlass0" type="StaticBody3D" parent="."]
 position = Vector3(1.47000, 1.68500, 11.05000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentSouthGlass0"]
-shape = SubResource("BoxShape3D724")
+shape = SubResource("BoxShape3D730")
 
 [node name="ParentSouthEnd" type="MeshInstance3D" parent="."]
 position = Vector3(2.82000, 1.40000, 11.05000)
-mesh = SubResource("BoxMesh725")
+mesh = SubResource("BoxMesh731")
 layers = 0
 cast_shadow = 0
 
@@ -6126,23 +6212,65 @@ cast_shadow = 0
 position = Vector3(2.82000, 1.40000, 11.05000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentSouthEnd"]
-shape = SubResource("BoxShape3D726")
+shape = SubResource("BoxShape3D732")
+
+[node name="LoungeEast0" type="MeshInstance3D" parent="."]
+position = Vector3(8.44000, 1.40000, 7.16000)
+mesh = SubResource("BoxMesh733")
+layers = 0
+cast_shadow = 0
+
+[node name="Solid_LoungeEast0" type="StaticBody3D" parent="."]
+position = Vector3(8.44000, 1.40000, 7.16000)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeEast0"]
+shape = SubResource("BoxShape3D734")
+
+[node name="LoungeEastHeader0" type="MeshInstance3D" parent="."]
+position = Vector3(8.44000, 2.57500, 9.47000)
+mesh = SubResource("BoxMesh735")
+layers = 0
+cast_shadow = 0
+
+[node name="Solid_LoungeEastHeader0" type="StaticBody3D" parent="."]
+position = Vector3(8.44000, 2.57500, 9.47000)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeEastHeader0"]
+shape = SubResource("BoxShape3D736")
+
+[node name="Solid_LoungeEastJamb0-1" type="StaticBody3D" parent="."]
+position = Vector3(8.44000, 1.15300, 8.84250)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeEastJamb0-1"]
+shape = SubResource("BoxShape3D719")
+
+[node name="Solid_LoungeEastJamb01" type="StaticBody3D" parent="."]
+position = Vector3(8.44000, 1.15300, 10.09750)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeEastJamb01"]
+shape = SubResource("BoxShape3D719")
+
+[node name="Solid_LoungeEastCasing0" type="StaticBody3D" parent="."]
+position = Vector3(8.44000, 2.32800, 9.47000)
+
+[node name="Shape" type="CollisionShape3D" parent="Solid_LoungeEastCasing0"]
+shape = SubResource("BoxShape3D737")
 
 [node name="LoungeEastEnd" type="MeshInstance3D" parent="."]
-position = Vector3(8.44000, 1.40000, 10.20000)
-mesh = SubResource("BoxMesh727")
+position = Vector3(8.44000, 1.40000, 12.51000)
+mesh = SubResource("BoxMesh738")
 layers = 0
 cast_shadow = 0
 
 [node name="Solid_LoungeEastEnd" type="StaticBody3D" parent="."]
-position = Vector3(8.44000, 1.40000, 10.20000)
+position = Vector3(8.44000, 1.40000, 12.51000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_LoungeEastEnd"]
-shape = SubResource("BoxShape3D728")
+shape = SubResource("BoxShape3D739")
 
 [node name="SouthBedDoor0" type="MeshInstance3D" parent="."]
 position = Vector3(8.49000, 1.40000, 5.50000)
-mesh = SubResource("BoxMesh729")
+mesh = SubResource("BoxMesh740")
 layers = 0
 cast_shadow = 0
 
@@ -6150,7 +6278,7 @@ cast_shadow = 0
 position = Vector3(8.49000, 1.40000, 5.50000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedDoor0"]
-shape = SubResource("BoxShape3D730")
+shape = SubResource("BoxShape3D741")
 
 [node name="SouthBedDoorHeader0" type="MeshInstance3D" parent="."]
 position = Vector3(9.23000, 2.57000, 5.50000)
@@ -6190,7 +6318,7 @@ shape = SubResource("BoxShape3D700")
 
 [node name="SouthBedDoorEnd" type="MeshInstance3D" parent="."]
 position = Vector3(11.20000, 1.40000, 5.50000)
-mesh = SubResource("BoxMesh731")
+mesh = SubResource("BoxMesh742")
 layers = 0
 cast_shadow = 0
 
@@ -6198,11 +6326,11 @@ cast_shadow = 0
 position = Vector3(11.20000, 1.40000, 5.50000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedDoorEnd"]
-shape = SubResource("BoxShape3D732")
+shape = SubResource("BoxShape3D743")
 
 [node name="SouthBedEastEnd" type="MeshInstance3D" parent="."]
 position = Vector3(12.48000, 1.40000, 10.20000)
-mesh = SubResource("BoxMesh727")
+mesh = SubResource("BoxMesh744")
 layers = 0
 cast_shadow = 0
 
@@ -6210,11 +6338,11 @@ cast_shadow = 0
 position = Vector3(12.48000, 1.40000, 10.20000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedEastEnd"]
-shape = SubResource("BoxShape3D728")
+shape = SubResource("BoxShape3D745")
 
 [node name="SouthBedWindow0" type="MeshInstance3D" parent="."]
 position = Vector3(8.98500, 1.40000, 14.90000)
-mesh = SubResource("BoxMesh733")
+mesh = SubResource("BoxMesh746")
 layers = 0
 cast_shadow = 0
 
@@ -6222,11 +6350,11 @@ cast_shadow = 0
 position = Vector3(8.98500, 1.40000, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedWindow0"]
-shape = SubResource("BoxShape3D734")
+shape = SubResource("BoxShape3D747")
 
 [node name="SouthBedWindowHeader0" type="MeshInstance3D" parent="."]
 position = Vector3(10.46000, 2.57500, 14.90000)
-mesh = SubResource("BoxMesh719")
+mesh = SubResource("BoxMesh725")
 layers = 0
 cast_shadow = 0
 
@@ -6234,11 +6362,11 @@ cast_shadow = 0
 position = Vector3(10.46000, 2.57500, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedWindowHeader0"]
-shape = SubResource("BoxShape3D720")
+shape = SubResource("BoxShape3D726")
 
 [node name="SouthBedWindowApron0" type="MeshInstance3D" parent="."]
 position = Vector3(10.46000, 0.51000, 14.90000)
-mesh = SubResource("BoxMesh721")
+mesh = SubResource("BoxMesh727")
 layers = 0
 cast_shadow = 0
 
@@ -6246,7 +6374,7 @@ cast_shadow = 0
 position = Vector3(10.46000, 0.51000, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedWindowApron0"]
-shape = SubResource("BoxShape3D722")
+shape = SubResource("BoxShape3D728")
 
 [node name="Solid_SouthBedWindowJamb0-1" type="StaticBody3D" parent="."]
 position = Vector3(9.62250, 1.67375, 14.90000)
@@ -6264,17 +6392,17 @@ shape = SubResource("BoxShape3D641")
 position = Vector3(10.46000, 2.32800, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedWindowCasing0"]
-shape = SubResource("BoxShape3D723")
+shape = SubResource("BoxShape3D729")
 
 [node name="Solid_SouthBedWindowGlass0" type="StaticBody3D" parent="."]
 position = Vector3(10.46000, 1.68500, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedWindowGlass0"]
-shape = SubResource("BoxShape3D724")
+shape = SubResource("BoxShape3D730")
 
 [node name="SouthBedWindowEnd" type="MeshInstance3D" parent="."]
 position = Vector3(11.93500, 1.40000, 14.90000)
-mesh = SubResource("BoxMesh733")
+mesh = SubResource("BoxMesh746")
 layers = 0
 cast_shadow = 0
 
@@ -6282,11 +6410,11 @@ cast_shadow = 0
 position = Vector3(11.93500, 1.40000, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthBedWindowEnd"]
-shape = SubResource("BoxShape3D734")
+shape = SubResource("BoxShape3D747")
 
 [node name="EastEndWindow0" type="MeshInstance3D" parent="."]
 position = Vector3(12.74000, 1.40000, 6.95000)
-mesh = SubResource("BoxMesh735")
+mesh = SubResource("BoxMesh748")
 layers = 0
 cast_shadow = 0
 
@@ -6294,11 +6422,11 @@ cast_shadow = 0
 position = Vector3(12.74000, 1.40000, 6.95000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_EastEndWindow0"]
-shape = SubResource("BoxShape3D736")
+shape = SubResource("BoxShape3D749")
 
 [node name="EastEndWindowHeader0" type="MeshInstance3D" parent="."]
 position = Vector3(13.82000, 2.57500, 6.95000)
-mesh = SubResource("BoxMesh737")
+mesh = SubResource("BoxMesh750")
 layers = 0
 cast_shadow = 0
 
@@ -6306,11 +6434,11 @@ cast_shadow = 0
 position = Vector3(13.82000, 2.57500, 6.95000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_EastEndWindowHeader0"]
-shape = SubResource("BoxShape3D738")
+shape = SubResource("BoxShape3D751")
 
 [node name="EastEndWindowApron0" type="MeshInstance3D" parent="."]
 position = Vector3(13.82000, 0.51000, 6.95000)
-mesh = SubResource("BoxMesh739")
+mesh = SubResource("BoxMesh752")
 layers = 0
 cast_shadow = 0
 
@@ -6318,7 +6446,7 @@ cast_shadow = 0
 position = Vector3(13.82000, 0.51000, 6.95000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_EastEndWindowApron0"]
-shape = SubResource("BoxShape3D740")
+shape = SubResource("BoxShape3D753")
 
 [node name="Solid_EastEndWindowJamb0-1" type="StaticBody3D" parent="."]
 position = Vector3(13.09250, 1.67375, 6.95000)
@@ -6336,17 +6464,17 @@ shape = SubResource("BoxShape3D641")
 position = Vector3(13.82000, 2.32800, 6.95000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_EastEndWindowCasing0"]
-shape = SubResource("BoxShape3D741")
+shape = SubResource("BoxShape3D754")
 
 [node name="Solid_EastEndWindowGlass0" type="StaticBody3D" parent="."]
 position = Vector3(13.82000, 1.68500, 6.95000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_EastEndWindowGlass0"]
-shape = SubResource("BoxShape3D742")
+shape = SubResource("BoxShape3D755")
 
 [node name="EastEndWindowEnd" type="MeshInstance3D" parent="."]
 position = Vector3(14.92000, 1.40000, 6.95000)
-mesh = SubResource("BoxMesh743")
+mesh = SubResource("BoxMesh756")
 layers = 0
 cast_shadow = 0
 
@@ -6354,11 +6482,11 @@ cast_shadow = 0
 position = Vector3(14.92000, 1.40000, 6.95000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_EastEndWindowEnd"]
-shape = SubResource("BoxShape3D744")
+shape = SubResource("BoxShape3D757")
 
 [node name="BalconyDoors0" type="MeshInstance3D" parent="."]
 position = Vector3(3.35500, 1.40000, 12.02000)
-mesh = SubResource("BoxMesh745")
+mesh = SubResource("BoxMesh758")
 layers = 0
 cast_shadow = 0
 
@@ -6366,11 +6494,11 @@ cast_shadow = 0
 position = Vector3(3.35500, 1.40000, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoors0"]
-shape = SubResource("BoxShape3D746")
+shape = SubResource("BoxShape3D759")
 
 [node name="BalconyDoorsHeader0" type="MeshInstance3D" parent="."]
 position = Vector3(4.02000, 2.57500, 12.02000)
-mesh = SubResource("BoxMesh747")
+mesh = SubResource("BoxMesh760")
 layers = 0
 cast_shadow = 0
 
@@ -6378,19 +6506,19 @@ cast_shadow = 0
 position = Vector3(4.02000, 2.57500, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsHeader0"]
-shape = SubResource("BoxShape3D748")
+shape = SubResource("BoxShape3D761")
 
 [node name="Solid_BalconyDoorsJamb0-1" type="StaticBody3D" parent="."]
 position = Vector3(3.42250, 1.15300, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsJamb0-1"]
-shape = SubResource("BoxShape3D749")
+shape = SubResource("BoxShape3D762")
 
 [node name="Solid_BalconyDoorsJamb01" type="StaticBody3D" parent="."]
 position = Vector3(4.61750, 1.15300, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsJamb01"]
-shape = SubResource("BoxShape3D749")
+shape = SubResource("BoxShape3D762")
 
 [node name="Solid_BalconyDoorsCasing0" type="StaticBody3D" parent="."]
 position = Vector3(4.02000, 2.32800, 12.02000)
@@ -6402,11 +6530,11 @@ shape = SubResource("BoxShape3D699")
 position = Vector3(3.46600, 1.15500, 11.45750)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsLeaf0"]
-shape = SubResource("BoxShape3D750")
+shape = SubResource("BoxShape3D763")
 
 [node name="BalconyDoors1" type="MeshInstance3D" parent="."]
 position = Vector3(4.68500, 1.40000, 12.02000)
-mesh = SubResource("BoxMesh745")
+mesh = SubResource("BoxMesh758")
 layers = 0
 cast_shadow = 0
 
@@ -6414,11 +6542,11 @@ cast_shadow = 0
 position = Vector3(4.68500, 1.40000, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoors1"]
-shape = SubResource("BoxShape3D746")
+shape = SubResource("BoxShape3D759")
 
 [node name="BalconyDoorsHeader1" type="MeshInstance3D" parent="."]
 position = Vector3(5.94000, 2.57500, 12.02000)
-mesh = SubResource("BoxMesh751")
+mesh = SubResource("BoxMesh764")
 layers = 0
 cast_shadow = 0
 
@@ -6426,11 +6554,11 @@ cast_shadow = 0
 position = Vector3(5.94000, 2.57500, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsHeader1"]
-shape = SubResource("BoxShape3D752")
+shape = SubResource("BoxShape3D765")
 
 [node name="BalconyDoorsApron1" type="MeshInstance3D" parent="."]
 position = Vector3(5.94000, 0.22000, 12.02000)
-mesh = SubResource("BoxMesh753")
+mesh = SubResource("BoxMesh766")
 layers = 0
 cast_shadow = 0
 
@@ -6438,35 +6566,35 @@ cast_shadow = 0
 position = Vector3(5.94000, 0.22000, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsApron1"]
-shape = SubResource("BoxShape3D754")
+shape = SubResource("BoxShape3D767")
 
 [node name="Solid_BalconyDoorsJamb1-1" type="StaticBody3D" parent="."]
 position = Vector3(4.75250, 1.38375, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsJamb1-1"]
-shape = SubResource("BoxShape3D755")
+shape = SubResource("BoxShape3D768")
 
 [node name="Solid_BalconyDoorsJamb11" type="StaticBody3D" parent="."]
 position = Vector3(7.12750, 1.38375, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsJamb11"]
-shape = SubResource("BoxShape3D755")
+shape = SubResource("BoxShape3D768")
 
 [node name="Solid_BalconyDoorsCasing1" type="StaticBody3D" parent="."]
 position = Vector3(5.94000, 2.32800, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsCasing1"]
-shape = SubResource("BoxShape3D756")
+shape = SubResource("BoxShape3D769")
 
 [node name="Solid_BalconyDoorsGlass1" type="StaticBody3D" parent="."]
 position = Vector3(5.94000, 1.39500, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsGlass1"]
-shape = SubResource("BoxShape3D757")
+shape = SubResource("BoxShape3D770")
 
 [node name="BalconyDoorsEnd" type="MeshInstance3D" parent="."]
 position = Vector3(7.76000, 1.40000, 12.02000)
-mesh = SubResource("BoxMesh758")
+mesh = SubResource("BoxMesh771")
 layers = 0
 cast_shadow = 0
 
@@ -6474,11 +6602,11 @@ cast_shadow = 0
 position = Vector3(7.76000, 1.40000, 12.02000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyDoorsEnd"]
-shape = SubResource("BoxShape3D759")
+shape = SubResource("BoxShape3D772")
 
 [node name="BalconyWindow0" type="MeshInstance3D" parent="."]
 position = Vector3(3.28000, 1.40000, 14.90000)
-mesh = SubResource("BoxMesh760")
+mesh = SubResource("BoxMesh773")
 layers = 0
 cast_shadow = 0
 
@@ -6486,11 +6614,11 @@ cast_shadow = 0
 position = Vector3(3.28000, 1.40000, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindow0"]
-shape = SubResource("BoxShape3D761")
+shape = SubResource("BoxShape3D774")
 
 [node name="BalconyWindowHeader0" type="MeshInstance3D" parent="."]
 position = Vector3(5.84000, 2.57500, 14.90000)
-mesh = SubResource("BoxMesh762")
+mesh = SubResource("BoxMesh775")
 layers = 0
 cast_shadow = 0
 
@@ -6498,11 +6626,11 @@ cast_shadow = 0
 position = Vector3(5.84000, 2.57500, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindowHeader0"]
-shape = SubResource("BoxShape3D763")
+shape = SubResource("BoxShape3D776")
 
 [node name="BalconyWindowApron0" type="MeshInstance3D" parent="."]
 position = Vector3(5.84000, 0.22000, 14.90000)
-mesh = SubResource("BoxMesh764")
+mesh = SubResource("BoxMesh777")
 layers = 0
 cast_shadow = 0
 
@@ -6510,35 +6638,35 @@ cast_shadow = 0
 position = Vector3(5.84000, 0.22000, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindowApron0"]
-shape = SubResource("BoxShape3D765")
+shape = SubResource("BoxShape3D778")
 
 [node name="Solid_BalconyWindowJamb0-1" type="StaticBody3D" parent="."]
 position = Vector3(3.41250, 1.38375, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindowJamb0-1"]
-shape = SubResource("BoxShape3D755")
+shape = SubResource("BoxShape3D768")
 
 [node name="Solid_BalconyWindowJamb01" type="StaticBody3D" parent="."]
 position = Vector3(8.26750, 1.38375, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindowJamb01"]
-shape = SubResource("BoxShape3D755")
+shape = SubResource("BoxShape3D768")
 
 [node name="Solid_BalconyWindowCasing0" type="StaticBody3D" parent="."]
 position = Vector3(5.84000, 2.32800, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindowCasing0"]
-shape = SubResource("BoxShape3D766")
+shape = SubResource("BoxShape3D779")
 
 [node name="Solid_BalconyWindowGlass0" type="StaticBody3D" parent="."]
 position = Vector3(5.84000, 1.39500, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindowGlass0"]
-shape = SubResource("BoxShape3D767")
+shape = SubResource("BoxShape3D780")
 
 [node name="BalconyWindowEnd" type="MeshInstance3D" parent="."]
 position = Vector3(8.40000, 1.40000, 14.90000)
-mesh = SubResource("BoxMesh760")
+mesh = SubResource("BoxMesh773")
 layers = 0
 cast_shadow = 0
 
@@ -6546,338 +6674,338 @@ cast_shadow = 0
 position = Vector3(8.40000, 1.40000, 14.90000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalconyWindowEnd"]
-shape = SubResource("BoxShape3D761")
+shape = SubResource("BoxShape3D774")
 
 [node name="Solid_TeaTable" type="StaticBody3D" parent="."]
-position = Vector3(5.20000, 0.23000, 7.57000)
+position = Vector3(5.46000, 0.23000, 7.57000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_TeaTable"]
-shape = SubResource("BoxShape3D768")
+shape = SubResource("BoxShape3D781")
 
 [node name="RemoteRest" type="Marker3D" parent="."]
-position = Vector3(5.33000, 0.42200, 7.40000)
+position = Vector3(5.56660, 0.42200, 7.40000)
 
 [node name="Solid_Fan" type="StaticBody3D" parent="."]
 position = Vector3(3.76000, 0.48000, 5.72000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_Fan"]
-shape = SubResource("BoxShape3D769")
+shape = SubResource("BoxShape3D782")
 
 [node name="Solid_ChinaCupboard" type="StaticBody3D" parent="."]
 position = Vector3(3.30000, 0.43500, -5.72000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ChinaCupboard"]
-shape = SubResource("BoxShape3D770")
+shape = SubResource("BoxShape3D783")
 
 [node name="Solid_SinkStand" type="StaticBody3D" parent="."]
 position = Vector3(0.78000, 0.39500, -5.70000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SinkStand"]
-shape = SubResource("BoxShape3D812")
+shape = SubResource("BoxShape3D825")
 
 [node name="Solid_KitchenCorner" type="StaticBody3D" parent="."]
 position = Vector3(-0.79700, 0.42750, -5.08150)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_KitchenCorner"]
-shape = SubResource("BoxShape3D772")
+shape = SubResource("BoxShape3D785")
 
 [node name="Solid_KitchenCornerTop" type="StaticBody3D" parent="."]
 position = Vector3(-0.78000, 0.87750, -5.08150)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_KitchenCornerTop"]
-shape = SubResource("BoxShape3D773")
+shape = SubResource("BoxShape3D786")
 
 [node name="Solid_FridgeSideCounter" type="StaticBody3D" parent="."]
 position = Vector3(-0.79700, 0.42750, -1.12500)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_FridgeSideCounter"]
-shape = SubResource("BoxShape3D774")
+shape = SubResource("BoxShape3D787")
 
 [node name="Solid_FridgeSideCounterTop" type="StaticBody3D" parent="."]
 position = Vector3(-0.78000, 0.87750, -1.12500)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_FridgeSideCounterTop"]
-shape = SubResource("BoxShape3D775")
+shape = SubResource("BoxShape3D788")
 
 [node name="Solid_SinkLeftReturn" type="StaticBody3D" parent="."]
 position = Vector3(-0.02500, 0.41700, -5.72600)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SinkLeftReturn"]
-shape = SubResource("BoxShape3D776")
+shape = SubResource("BoxShape3D789")
 
 [node name="Solid_SinkLeftReturnTop" type="StaticBody3D" parent="."]
 position = Vector3(-0.02500, 0.85650, -5.70900)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SinkLeftReturnTop"]
-shape = SubResource("BoxShape3D777")
+shape = SubResource("BoxShape3D790")
 
 [node name="Solid_SinkRightReturn" type="StaticBody3D" parent="."]
 position = Vector3(1.77500, 0.41700, -5.72600)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SinkRightReturn"]
-shape = SubResource("BoxShape3D778")
+shape = SubResource("BoxShape3D791")
 
 [node name="Solid_SinkRightReturnTop" type="StaticBody3D" parent="."]
 position = Vector3(1.77500, 0.85650, -5.70900)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SinkRightReturnTop"]
-shape = SubResource("BoxShape3D779")
+shape = SubResource("BoxShape3D792")
 
 [node name="Solid_GrannyBedBase" type="StaticBody3D" parent="."]
 position = Vector3(9.24000, 0.17000, -3.73000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_GrannyBedBase"]
-shape = SubResource("BoxShape3D813")
+shape = SubResource("BoxShape3D826")
 
 [node name="Solid_GrannyBedHead" type="StaticBody3D" parent="."]
 position = Vector3(8.22900, 0.47000, -3.73000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_GrannyBedHead"]
-shape = SubResource("BoxShape3D814")
+shape = SubResource("BoxShape3D827")
 
 [node name="Solid_GrannyCabinet" type="StaticBody3D" parent="."]
 position = Vector3(9.00000, 0.59500, 3.25000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_GrannyCabinet"]
-shape = SubResource("BoxShape3D782")
+shape = SubResource("BoxShape3D795")
 
 [node name="Solid_BlueBedBase" type="StaticBody3D" parent="."]
 position = Vector3(14.03000, 0.17000, -1.87000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BlueBedBase"]
-shape = SubResource("BoxShape3D815")
+shape = SubResource("BoxShape3D828")
 
 [node name="Solid_BlueBedHead" type="StaticBody3D" parent="."]
 position = Vector3(15.03600, 0.47000, -1.87000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BlueBedHead"]
-shape = SubResource("BoxShape3D816")
+shape = SubResource("BoxShape3D829")
 
 [node name="Solid_SchoolChest" type="StaticBody3D" parent="."]
 position = Vector3(14.38000, 0.87000, 3.26000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SchoolChest"]
-shape = SubResource("BoxShape3D785")
+shape = SubResource("BoxShape3D798")
 
 [node name="Solid_BrotherBedBase" type="StaticBody3D" parent="."]
 position = Vector3(11.31000, 0.17000, 12.88000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BrotherBedBase"]
-shape = SubResource("BoxShape3D817")
+shape = SubResource("BoxShape3D830")
 
 [node name="Solid_BrotherBedHead" type="StaticBody3D" parent="."]
 position = Vector3(12.33600, 0.47000, 12.88000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BrotherBedHead"]
-shape = SubResource("BoxShape3D818")
+shape = SubResource("BoxShape3D831")
 
 [node name="Solid_SouthWardrobe" type="StaticBody3D" parent="."]
 position = Vector3(11.47000, 0.88000, 5.89000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SouthWardrobe"]
-shape = SubResource("BoxShape3D788")
+shape = SubResource("BoxShape3D801")
 
 [node name="Solid_ParentsWardrobe" type="StaticBody3D" parent="."]
 position = Vector3(0.13000, 0.96500, 5.59000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentsWardrobe"]
-shape = SubResource("BoxShape3D789")
+shape = SubResource("BoxShape3D802")
 
 [node name="Solid_ParentsNorth" type="StaticBody3D" parent="."]
 position = Vector3(-0.91000, 0.26000, 7.38000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ParentsNorth"]
-shape = SubResource("BoxShape3D819")
+shape = SubResource("BoxShape3D832")
 
 [node name="Solid_SisterSouth" type="StaticBody3D" parent="."]
 position = Vector3(8.40000, 0.26000, -2.69000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SisterSouth"]
-shape = SubResource("BoxShape3D819")
+shape = SubResource("BoxShape3D832")
 
 [node name="Solid_ElderNorth" type="StaticBody3D" parent="."]
 position = Vector3(14.88000, 0.26000, -2.87000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ElderNorth"]
-shape = SubResource("BoxShape3D819")
+shape = SubResource("BoxShape3D832")
 
 [node name="Solid_ElderSouth" type="StaticBody3D" parent="."]
 position = Vector3(14.88000, 0.26000, -0.88000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ElderSouth"]
-shape = SubResource("BoxShape3D819")
+shape = SubResource("BoxShape3D832")
 
 [node name="Solid_YoungNorth" type="StaticBody3D" parent="."]
 position = Vector3(12.16000, 0.26000, 11.86000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_YoungNorth"]
-shape = SubResource("BoxShape3D819")
+shape = SubResource("BoxShape3D832")
 
 [node name="Solid_YoungSouth" type="StaticBody3D" parent="."]
 position = Vector3(12.16000, 0.26000, 13.89000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_YoungSouth"]
-shape = SubResource("BoxShape3D819")
+shape = SubResource("BoxShape3D832")
 
 [node name="Solid_DiningNorth" type="StaticBody3D" parent="."]
 position = Vector3(3.80000, 0.21900, -3.51000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DiningNorth"]
-shape = SubResource("BoxShape3D791")
+shape = SubResource("BoxShape3D804")
 
 [node name="Solid_DiningNorthBack" type="StaticBody3D" parent="."]
 position = Vector3(3.80000, 0.63300, -3.68700)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DiningNorthBack"]
-shape = SubResource("BoxShape3D792")
+shape = SubResource("BoxShape3D805")
 
 [node name="Solid_DiningSouth" type="StaticBody3D" parent="."]
 position = Vector3(3.80000, 0.21900, -1.29000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DiningSouth"]
-shape = SubResource("BoxShape3D791")
+shape = SubResource("BoxShape3D804")
 
 [node name="Solid_DiningSouthBack" type="StaticBody3D" parent="."]
 position = Vector3(3.80000, 0.63300, -1.11300)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DiningSouthBack"]
-shape = SubResource("BoxShape3D792")
+shape = SubResource("BoxShape3D805")
 
 [node name="Solid_TeaNorth" type="StaticBody3D" parent="."]
-position = Vector3(5.20000, 0.21900, 5.97000)
+position = Vector3(5.46000, 0.21900, 5.59000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_TeaNorth"]
-shape = SubResource("BoxShape3D793")
+shape = SubResource("BoxShape3D806")
 
 [node name="Solid_TeaNorthBack" type="StaticBody3D" parent="."]
-position = Vector3(5.20000, 0.63300, 5.75800)
+position = Vector3(5.46000, 0.63300, 5.37800)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_TeaNorthBack"]
-shape = SubResource("BoxShape3D794")
+shape = SubResource("BoxShape3D807")
 
 [node name="Solid_TeaSouth" type="StaticBody3D" parent="."]
-position = Vector3(5.20000, 0.21900, 9.17000)
+position = Vector3(5.46000, 0.21900, 9.93000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_TeaSouth"]
-shape = SubResource("BoxShape3D793")
+shape = SubResource("BoxShape3D806")
 
 [node name="Solid_TeaSouthBack" type="StaticBody3D" parent="."]
-position = Vector3(5.20000, 0.63300, 9.38200)
+position = Vector3(5.46000, 0.63300, 10.14200)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_TeaSouthBack"]
-shape = SubResource("BoxShape3D794")
+shape = SubResource("BoxShape3D807")
 
 [node name="Solid_LoungePlant" type="StaticBody3D" parent="."]
-position = Vector3(3.90000, 0.10000, 8.87000)
+position = Vector3(7.94000, 0.10000, 11.57000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_LoungePlant"]
-shape = SubResource("BoxShape3D795")
+shape = SubResource("BoxShape3D808")
 
 [node name="Solid_Treadle" type="StaticBody3D" parent="."]
 position = Vector3(-0.64000, 0.36000, 6.79000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_Treadle"]
-shape = SubResource("BoxShape3D796")
+shape = SubResource("BoxShape3D809")
 
 [node name="Solid_GrannyStool" type="StaticBody3D" parent="."]
 position = Vector3(8.40000, 0.24500, -4.78000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_GrannyStool"]
-shape = SubResource("BoxShape3D797")
+shape = SubResource("BoxShape3D810")
 
 [node name="ShowerTray" type="MeshInstance3D" parent="."]
 position = Vector3(7.59000, 0.03100, -5.38000)
-mesh = SubResource("BoxMesh799")
+mesh = SubResource("BoxMesh812")
 
 [node name="Solid_ShowerTray" type="StaticBody3D" parent="."]
 position = Vector3(7.59000, 0.03100, -5.38000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ShowerTray"]
-shape = SubResource("BoxShape3D800")
+shape = SubResource("BoxShape3D813")
 
 [node name="Solid_WetCurtain" type="StaticBody3D" parent="."]
 position = Vector3(7.80000, 1.13500, -4.84000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_WetCurtain"]
-shape = SubResource("BoxShape3D801")
+shape = SubResource("BoxShape3D814")
 
 [node name="Solid_CassetteLedge" type="StaticBody3D" parent="."]
 position = Vector3(12.28400, 1.24000, 6.44000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_CassetteLedge"]
-shape = SubResource("BoxShape3D802")
+shape = SubResource("BoxShape3D815")
 
 [node name="Solid_SpiderPot" type="StaticBody3D" parent="."]
 position = Vector3(7.01000, 0.11000, 14.39000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SpiderPot"]
-shape = SubResource("BoxShape3D803")
+shape = SubResource("BoxShape3D816")
 
 [node name="Solid_Lavatory" type="StaticBody3D" parent="."]
 position = Vector3(7.70000, 0.26000, -3.31000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_Lavatory"]
-shape = SubResource("BoxShape3D804")
+shape = SubResource("BoxShape3D817")
 
 [node name="Solid_Vanity" type="StaticBody3D" parent="."]
 position = Vector3(7.79000, 0.35000, 2.17000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_Vanity"]
-shape = SubResource("BoxShape3D805")
+shape = SubResource("BoxShape3D818")
 
 [node name="Solid_ShoeCupboard" type="StaticBody3D" parent="."]
 position = Vector3(-0.18000, 0.36500, 1.97000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_ShoeCupboard"]
-shape = SubResource("BoxShape3D806")
+shape = SubResource("BoxShape3D819")
 
 [node name="Solid_MintCrown" type="StaticBody3D" parent="."]
 position = Vector3(7.68000, 0.24000, 14.47000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_MintCrown"]
-shape = SubResource("BoxShape3D807")
+shape = SubResource("BoxShape3D820")
 
 [node name="Solid_BalsamCrown" type="StaticBody3D" parent="."]
 position = Vector3(5.50000, 0.24000, 14.48000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BalsamCrown"]
-shape = SubResource("BoxShape3D807")
+shape = SubResource("BoxShape3D820")
 
 [node name="Solid_MarigoldCrown" type="StaticBody3D" parent="."]
 position = Vector3(4.76000, 0.24000, 14.48000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_MarigoldCrown"]
-shape = SubResource("BoxShape3D807")
+shape = SubResource("BoxShape3D820")
 
 [node name="Solid_DryCloth0" type="StaticBody3D" parent="."]
 position = Vector3(4.25000, 1.92000, 14.54000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DryCloth0"]
-shape = SubResource("BoxShape3D808")
+shape = SubResource("BoxShape3D821")
 
 [node name="Solid_DryCloth1" type="StaticBody3D" parent="."]
 position = Vector3(5.10000, 2.07000, 14.54000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DryCloth1"]
-shape = SubResource("BoxShape3D809")
+shape = SubResource("BoxShape3D822")
 
 [node name="Solid_DryCloth2" type="StaticBody3D" parent="."]
 position = Vector3(5.38000, 2.07000, 14.54000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DryCloth2"]
-shape = SubResource("BoxShape3D809")
+shape = SubResource("BoxShape3D822")
 
 [node name="Solid_DryCloth3" type="StaticBody3D" parent="."]
 position = Vector3(6.47000, 1.96000, 14.54000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DryCloth3"]
-shape = SubResource("BoxShape3D810")
+shape = SubResource("BoxShape3D823")
 
 [node name="Solid_DryCloth4" type="StaticBody3D" parent="."]
 position = Vector3(6.78000, 1.90500, 14.54000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_DryCloth4"]
-shape = SubResource("BoxShape3D811")
+shape = SubResource("BoxShape3D824")
 
 [node name="FillKitchen" type="OmniLight3D" parent="."]
 position = Vector3(0.82000, 2.48000, -1.45000)
@@ -6937,55 +7065,55 @@ omni_range = 4.1
 position = Vector3(7.02000, 0.31600, 8.40300)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_HiFiCabinet"]
-shape = SubResource("BoxShape3D820")
+shape = SubResource("BoxShape3D833")
 
 [node name="Solid_WaterDispenser" type="StaticBody3D" parent="."]
-position = Vector3(8.08000, 0.60600, 9.23000)
+position = Vector3(8.08000, 0.60600, 10.92000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_WaterDispenser"]
-shape = SubResource("BoxShape3D821")
+shape = SubResource("BoxShape3D834")
 
 [node name="Solid_TapeShelf" type="StaticBody3D" parent="."]
 position = Vector3(7.02000, 0.31000, 6.29000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_TapeShelf"]
-shape = SubResource("BoxShape3D822")
+shape = SubResource("BoxShape3D835")
 
 [node name="Solid_Radio" type="StaticBody3D" parent="."]
 position = Vector3(7.03500, 0.76200, 6.33000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_Radio"]
-shape = SubResource("BoxShape3D823")
+shape = SubResource("BoxShape3D836")
 
 [node name="Solid_LampFoot" type="StaticBody3D" parent="."]
-position = Vector3(3.77000, 0.04500, 9.73000)
+position = Vector3(6.78000, 0.04500, 11.18000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_LampFoot"]
-shape = SubResource("BoxShape3D824")
+shape = SubResource("BoxShape3D837")
 
 [node name="Solid_LampStem" type="StaticBody3D" parent="."]
-position = Vector3(3.77000, 0.67000, 9.73000)
+position = Vector3(6.78000, 0.67000, 11.18000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_LampStem"]
-shape = SubResource("BoxShape3D825")
+shape = SubResource("BoxShape3D838")
 
 [node name="Solid_LampShade" type="StaticBody3D" parent="."]
-position = Vector3(3.77000, 1.39000, 9.73000)
+position = Vector3(6.78000, 1.39000, 11.18000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_LampShade"]
-shape = SubResource("BoxShape3D826")
+shape = SubResource("BoxShape3D839")
 
 [node name="Solid_SideDrape" type="StaticBody3D" parent="."]
 position = Vector3(5.12000, 1.49000, 11.61000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_SideDrape"]
-shape = SubResource("BoxShape3D827")
+shape = SubResource("BoxShape3D840")
 
 [node name="Solid_BambooBlind" type="StaticBody3D" parent="."]
 position = Vector3(6.03000, 2.15000, 11.74000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_BambooBlind"]
-shape = SubResource("BoxShape3D828")
+shape = SubResource("BoxShape3D841")
 
 [node name="RoomName0" type="Label3D" parent="."]
 position = Vector3(9.55000, 1.43000, 3.69200)
@@ -7021,25 +7149,25 @@ modulate = Color(0.27,0.23,0.17,1)
 position = Vector3(10.71000, 0.67700, 0.04000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyTop0"]
-shape = SubResource("BoxShape3D832")
+shape = SubResource("BoxShape3D845")
 
 [node name="Solid_StudyEnd00" type="StaticBody3D" parent="."]
 position = Vector3(10.72000, 0.32700, -0.71000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyEnd00"]
-shape = SubResource("BoxShape3D833")
+shape = SubResource("BoxShape3D846")
 
 [node name="Solid_StudyEnd10" type="StaticBody3D" parent="."]
 position = Vector3(10.72000, 0.32700, 0.79000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyEnd10"]
-shape = SubResource("BoxShape3D833")
+shape = SubResource("BoxShape3D846")
 
 [node name="Solid_PCTower0" type="StaticBody3D" parent="."]
 position = Vector3(10.74500, 0.22000, 0.59000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_PCTower0"]
-shape = SubResource("BoxShape3D834")
+shape = SubResource("BoxShape3D847")
 
 [node name="PCSwitch0" type="Marker3D" parent="."]
 position = Vector3(10.61964, 0.83000, 0.31505)
@@ -7051,25 +7179,25 @@ position = Vector3(10.69098, 0.98200, 0.19449)
 position = Vector3(11.69000, 0.67700, -4.99000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyTop1"]
-shape = SubResource("BoxShape3D832")
+shape = SubResource("BoxShape3D845")
 
 [node name="Solid_StudyEnd01" type="StaticBody3D" parent="."]
 position = Vector3(11.68000, 0.32700, -4.24000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyEnd01"]
-shape = SubResource("BoxShape3D833")
+shape = SubResource("BoxShape3D846")
 
 [node name="Solid_StudyEnd11" type="StaticBody3D" parent="."]
 position = Vector3(11.68000, 0.32700, -5.74000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyEnd11"]
-shape = SubResource("BoxShape3D833")
+shape = SubResource("BoxShape3D846")
 
 [node name="Solid_PCTower1" type="StaticBody3D" parent="."]
 position = Vector3(11.65500, 0.22000, -5.54000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_PCTower1"]
-shape = SubResource("BoxShape3D834")
+shape = SubResource("BoxShape3D847")
 
 [node name="PCSwitch1" type="Marker3D" parent="."]
 position = Vector3(11.78036, 0.83000, -5.26505)
@@ -7081,25 +7209,25 @@ position = Vector3(11.70902, 0.98200, -5.14449)
 position = Vector3(8.93000, 0.67700, 10.92000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyTop2"]
-shape = SubResource("BoxShape3D832")
+shape = SubResource("BoxShape3D845")
 
 [node name="Solid_StudyEnd02" type="StaticBody3D" parent="."]
 position = Vector3(8.92000, 0.32700, 11.67000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyEnd02"]
-shape = SubResource("BoxShape3D833")
+shape = SubResource("BoxShape3D846")
 
 [node name="Solid_StudyEnd12" type="StaticBody3D" parent="."]
 position = Vector3(8.92000, 0.32700, 10.17000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_StudyEnd12"]
-shape = SubResource("BoxShape3D833")
+shape = SubResource("BoxShape3D846")
 
 [node name="Solid_PCTower2" type="StaticBody3D" parent="."]
 position = Vector3(8.89500, 0.22000, 10.37000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_PCTower2"]
-shape = SubResource("BoxShape3D834")
+shape = SubResource("BoxShape3D847")
 
 [node name="PCSwitch2" type="Marker3D" parent="."]
 position = Vector3(9.02036, 0.83000, 10.64495)
@@ -7129,7 +7257,7 @@ omni_range = 2.65
 position = Vector3(-4.60000, 0.42500, 4.12000)
 
 [node name="Shape" type="CollisionShape3D" parent="Solid_KioskCounter"]
-shape = SubResource("BoxShape3D835")
+shape = SubResource("BoxShape3D848")
 
 [node name="ChangeTarget" type="Marker3D" parent="."]
 position = Vector3(4.15000, 0.79000, -1.67000)

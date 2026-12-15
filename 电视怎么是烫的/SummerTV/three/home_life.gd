@@ -109,7 +109,7 @@ func usable(r,id):
 	if r>=0:
 		if id=="remote":return free_action(r) and hand[r]=="" and remote_owner<0 and not kids.any(func(k):return k.act=="take_remote") and sight(r,target_for(r,id),1.08,.87)
 		if id=="sofa":return free_action(r) and slot[r]<0 and nearest_cushion(r)>=0
-		if id=="tv":return free_action(r) and facing_tube(r,4.8 if hand[r]=="remote" else 1.18,.82)
+		if id=="tv":return free_action(r) and hand[r]=="" and facing_tube(r,1.18,.82)
 		if id in ["desk","game","ice"] and (hand[r]!="" or slot[r]>=0):return false
 	return super.usable(r,id)
 func item_for(r):
@@ -165,7 +165,7 @@ func action(r,cmd,arg=""):
 			if not free_action(r):return
 			if hand[r]=="ice":bite(r)
 			elif hand[r]=="remote":
-				if usable(r,"tv"):toggle(r)
+				if remote_owner==r and facing_tube(r,4.8,.82):toggle(r)
 				else:tips[r+1]="遥控器要对着电视正面。"
 			return
 		if cmd=="put_remote":
@@ -277,7 +277,7 @@ func step(dt):
 				settle(i)
 				if not humans[i] and hand[i]=="ice":step_to(i,"snackwalk")
 		elif k.act=="snackwalk":
-			var dst=layout.marks.LoungePatrol+Vector2(i*.19,0)
+			var dst=layout.marks.LoungePatrol+Vector2(0.,(i-1)*.36)
 			approach(i,Space.units(dst),170,dt)
 			if point(i).distance_to(dst)<.06:settle(i);bite(i)
 		elif k.act=="take_remote":
